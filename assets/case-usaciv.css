@@ -1,0 +1,7 @@
+.guide-story .usaciv-yields table { min-width: 0; }
+.usaciv-yields th[scope="row"] { white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .usaciv-yields th,
+  .usaciv-yields td { padding: 10px; }
+}
