@@ -1,0 +1,59 @@
+.recovery-model {
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.recovery-model h3 { margin: 0 0 .45rem; }
+.recovery-model .recovery-caption { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+.recovery-model code { font-size: .9em; overflow-wrap: anywhere; }
+.recovery-model fieldset { min-width: 0; margin: 0 0 1rem; padding: 0; border: 0; }
+.recovery-model legend { margin-bottom: .4rem; font-weight: 700; }
+.recovery-model fieldset > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; }
+.recovery-model label { font-size: .9rem; color: var(--muted); }
+.recovery-model select {
+  display: block;
+  width: 100%;
+  min-height: 2.8rem;
+  margin-top: .25rem;
+  padding: .4rem .55rem;
+  border: 1px solid var(--muted);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.recovery-model select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.recovery-model .recovery-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .4rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style-position: inside;
+}
+.recovery-model .recovery-stages li {
+  padding: .55rem .45rem;
+  margin: 0;
+  background: var(--surface-2);
+  border-top: 2px dashed var(--muted);
+  font-size: .86rem;
+}
+.recovery-model .recovery-stages li.recovery-complete { border-top: 2px solid var(--ink); }
+.recovery-model .recovery-stages small { display: block; color: var(--muted); font-size: .8rem; }
+.recovery-model .recovery-rules { margin: 0; padding: 0; list-style: none; }
+.recovery-model .recovery-rules li { margin: 0; padding: .8rem 0; border-top: 1px solid var(--line); }
+.recovery-model .recovery-rules strong, .recovery-model .recovery-condition { display: block; }
+.recovery-model .recovery-condition { font-size: .88rem; color: var(--muted); }
+.recovery-model .recovery-count { margin: 0 0 .35rem; font-size: .9rem; font-weight: 700; }
+.recovery-model [hidden], .recovery-model[data-interactive] .recovery-condition { display: none; }
+@media (max-width: 560px) {
+  .recovery-model .recovery-stages { grid-template-columns: 1fr; gap: .2rem; }
+  .recovery-model .recovery-stages li { padding: .35rem .65rem; border: 0; }
+  .recovery-model .recovery-stages small { float: right; margin-left: .5rem; }
+}
+@media print {
+  .recovery-model [data-recovery-controls], .recovery-model .recovery-stages, .recovery-model .recovery-count { display: none; }
+  .recovery-model .recovery-rules li[hidden], .recovery-model[data-interactive] .recovery-condition { display: block; }
+}

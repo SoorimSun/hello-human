@@ -1,0 +1,188 @@
+.recovery-issue .news-article-header h1 {
+  max-width: 56rem;
+  font-size: clamp(2.25rem, 5.7vw, 4.25rem);
+  word-break: keep-all;
+}
+.recovery-issue h1 span { white-space: nowrap; }
+.recovery-issue h1 em { display: block; }
+.recovery-issue .news-deck span {
+  display: inline-block;
+  max-width: 100%;
+  word-break: keep-all;
+}
+.recovery-issue .news-story h2,
+.recovery-issue .news-story h3 { word-break: keep-all; text-wrap: balance; }
+.recovery-issue .news-story h3 { margin: 1.7rem 0 .65rem; }
+.recovery-issue .issue-figure,
+.recovery-issue .issue-journey {
+  margin: 1.65rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.recovery-issue figcaption { font-size: 1.1rem; font-weight: 750; }
+.recovery-issue .figure-note { margin: .65rem 0 0; color: var(--muted); font-size: .88rem; }
+.referral-comparison {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.referral-comparison th, .referral-comparison td {
+  padding: .65rem .45rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  word-break: keep-all;
+}
+.referral-comparison thead { color: var(--muted); font-size: .85rem; }
+.referral-comparison tbody th { font-size: .95rem; }
+.referral-comparison td { font-weight: 650; }
+.referral-comparison td i {
+  display: block;
+  width: calc(var(--amount) / 130 * 100%);
+  height: .28rem;
+  margin-top: .25rem;
+  border-radius: .25rem;
+  background: var(--muted);
+}
+.referral-comparison td:last-child i { background: var(--accent); }
+.recovery-issue .issue-journey dl { display: grid; gap: .9rem; margin: 1rem 0 0; }
+.recovery-issue .issue-journey dt,
+.recovery-issue .record-types dt { font-weight: 700; }
+.recovery-issue .issue-journey dd { margin: .25rem 0 0; }
+.qwen-flow { word-break: keep-all; overflow-wrap: anywhere; }
+.qwen-flow-start, .qwen-flow li {
+  padding: .65rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--surface);
+}
+.qwen-flow-start {
+  position: relative;
+  max-width: 28rem;
+  margin: 1rem auto 0;
+  background: var(--surface-2);
+}
+.qwen-flow strong, .qwen-flow span { display: block; }
+.qwen-flow span { margin-top: .2rem; font-size: .92rem; line-height: 1.5; }
+.qwen-flow-branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.6rem;
+}
+.qwen-flow-start::after, .qwen-flow-branches::before, .qwen-flow-branch::before {
+  content: "";
+  position: absolute;
+  border-color: var(--muted);
+  border-style: solid;
+  border-width: 0;
+}
+.qwen-flow-start::after, .qwen-flow-branch::before {
+  left: 50%;
+  height: .8rem;
+  border-left-width: 1px;
+}
+.qwen-flow-start::after { top: 100%; }
+.qwen-flow-branches::before {
+  top: .8rem;
+  inset-inline: calc(25% - .25rem);
+  border-top-width: 1px;
+}
+.qwen-flow-branch { position: relative; }
+.qwen-flow-branch::before { bottom: 100%; }
+.recovery-issue .qwen-flow h3 { margin: 0 0 .45rem; font-size: 1rem; text-align: center; }
+.qwen-flow ol { margin: 0; padding: 0; list-style: none; }
+.qwen-flow li { position: relative; }
+.qwen-flow li + li { margin-top: 1rem; }
+.qwen-flow li + li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -.8rem;
+  width: .4rem;
+  height: .4rem;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+.qwen-flow .qwen-flow-stopped { border-style: dashed; }
+.qwen-flow .qwen-flow-complete { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 590px) {
+  .qwen-flow-start { max-width: none; }
+  .qwen-flow-start::after { display: none; }
+  .qwen-flow-branches {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    padding: .75rem 0 0 1.3rem;
+  }
+  .qwen-flow-branches::before { display: none; }
+  .qwen-flow-branch::before {
+    left: -.9rem;
+    top: -.75rem;
+    bottom: auto;
+    width: .65rem;
+    height: 1.5rem;
+    border-bottom-width: 1px;
+  }
+  .qwen-flow-branch:first-child::before { bottom: -2rem; height: auto; border-bottom: 0; }
+  .qwen-flow-branch:first-child::after {
+    content: "";
+    position: absolute;
+    top: .75rem;
+    left: -.9rem;
+    width: .65rem;
+    border-top: 1px solid var(--muted);
+  }
+  .recovery-issue .qwen-flow h3 { text-align: left; }
+}
+.hermes-timeline table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hermes-timeline th, .hermes-timeline td { padding: .65rem .8rem; }
+.hermes-timeline thead th { border-bottom: 2px solid var(--ink); }
+.hermes-timeline thead small { display: inline-block; color: var(--muted); font-family: var(--mono); }
+.hermes-timeline tbody th { background: var(--surface-2); font-size: .9rem; }
+.hermes-timeline td { vertical-align: top; }
+.hermes-timeline td + td { border-left: 1px solid var(--line); }
+.hermes-timeline td strong {
+  display: inline-block;
+  padding: .08rem .55rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.hermes-timeline td span { display: block; margin-top: .3rem; }
+.recovery-issue .qwen-changes { padding-left: 1.25rem; }
+.qwen-changes li + li { margin-top: .55rem; }
+.recovery-issue .record-types { margin: 1.25rem 0 .5rem; }
+.recovery-issue .record-types > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 3fr;
+  gap: .35rem 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.recovery-issue .record-types dd { margin: 0; }
+.recovery-issue .issue-details {
+  margin: 1.25rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+}
+.recovery-issue .issue-details summary { font-weight: 650; cursor: pointer; }
+.recovery-issue .issue-details pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
+.recovery-issue #product-recovery { scroll-margin-top: 7rem; }
+@media (max-width: 520px) {
+  .recovery-issue .news-article-header h1 { font-size: clamp(2rem, 8.7vw, 2.65rem); }
+  .recovery-issue .record-types > div { grid-template-columns: 1fr; }
+  .referral-comparison th, .referral-comparison td { padding-inline: .2rem; }
+}
