@@ -1,7 +1,162 @@
 .guide-story .usaciv-yields table { min-width: 0; }
 .usaciv-yields th[scope="row"] { white-space: nowrap; }
 
+.usaciv-experiment {
+  margin: 28px 0;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.usaciv-experiment figcaption { font-size: 19px; font-weight: 750; line-height: 1.4; }
+.usaciv-experiment figcaption small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.usaciv-experiment .usaciv-metrics {
+  min-width: 0;
+  margin: 18px 0 22px;
+  padding: 0;
+  border: 0;
+}
+.usaciv-metrics legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 650; color: var(--muted); }
+.usaciv-metrics label { position: relative; display: inline-flex; cursor: pointer; }
+.usaciv-metrics input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.usaciv-metrics label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.usaciv-metrics label span::before { content: ""; width: 12px; height: 12px; border: 1px solid currentColor; border-radius: 50%; }
+.usaciv-metrics input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.usaciv-metrics input:checked + span::before { border-width: 4px; }
+.usaciv-metrics input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.usaciv-experiment:not(:has(input[value="alternate"]:checked)) .usaciv-alternate-view,
+.usaciv-experiment:has(input[value="alternate"]:checked) .usaciv-primary-view { display: none; }
+.usaciv-experiment .usaciv-reading { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+.usaciv-bars {
+  --bar-label: 92px;
+  --bar-value: 45px;
+  --bar-gap: 12px;
+  display: grid;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.usaciv-bar-row { display: grid; grid-template-columns: var(--bar-label) minmax(0, 1fr) var(--bar-value); align-items: center; gap: var(--bar-gap); }
+.usaciv-bar-label { display: grid; line-height: 1.4; }
+.usaciv-bar-label strong { font-size: 15px; }
+.usaciv-bar-label small { font-size: 12px; color: var(--muted); }
+.usaciv-track { height: 13px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.usaciv-track i { display: block; height: 100%; width: var(--count-width); background: var(--accent); }
+.usaciv-experiment:has(input[value="alternate"]:checked) .usaciv-track i { width: var(--rate-width); }
+.usaciv-bar-value { text-align: right; font-size: 17px; }
+.usaciv-bar-axis {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: -4px calc(var(--bar-value) + var(--bar-gap)) 0 calc(var(--bar-label) + var(--bar-gap));
+  color: var(--muted);
+  font-size: 12px;
+}
+.usaciv-bar-axis > :last-child { text-align: right; }
+@media (max-width: 520px) {
+  .usaciv-bars { gap: 12px; }
+  .usaciv-bar-row { grid-template-columns: 1fr auto; gap: 4px 8px; }
+  .usaciv-bar-label { display: flex; align-items: baseline; gap: 7px; }
+  .usaciv-bar-value { grid-area: 1 / 2; }
+  .usaciv-track { grid-column: 1 / -1; }
+  .usaciv-bar-axis { margin: -4px 0 0; }
+}
+
 @media (max-width: 520px) {
   .usaciv-yields th,
   .usaciv-yields td { padding: 10px; }
+}
+
+.usaciv-scatter {
+  margin: 22px 0 18px;
+  font-variant-numeric: tabular-nums;
+}
+.usaciv-scatter-axis {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.usaciv-scatter-grid {
+  position: relative;
+  height: clamp(170px, 23vw, 220px);
+  margin: 14px 14px 0 38px;
+  border: 1px solid var(--line);
+  border-left-color: var(--muted);
+  border-bottom-color: var(--muted);
+  background-color: var(--surface);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+                    linear-gradient(to top, var(--line) 1px, transparent 1px);
+  background-size: 20% 100%, 100% 50%;
+}
+.usaciv-scatter-tick,
+.usaciv-income-ticks {
+  position: absolute;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.usaciv-scatter-tick {
+  right: calc(100% + 6px);
+  transform: translateY(50%);
+}
+.usaciv-income-ticks {
+  inset: calc(100% + 8px) 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+.usaciv-income-ticks > span {
+  display: flex;
+  width: 0;
+  justify-content: center;
+}
+.usaciv-income-axis { margin: 29px 0 0 24px; text-align: center; }
+.usaciv-scatter-dot {
+  position: absolute;
+  bottom: var(--sales-height);
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, 50%);
+}
+.usaciv-scatter-dot::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.usaciv-region-a { left: 20%; --sales-height: 60%; --ratio-height: 75%; }
+.usaciv-region-b { left: 80%; --sales-height: 80%; --ratio-height: 50%; }
+.usaciv-region-b::before {
+  border-radius: 2px;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+.usaciv-experiment:has(input[name="usaciv-sales"][value="alternate"]:checked) .usaciv-scatter-dot {
+  bottom: var(--ratio-height);
+}
+.usaciv-point-label {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
 }

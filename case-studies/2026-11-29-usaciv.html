@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="../assets/news.css?v=10">
 <link rel="stylesheet" href="../assets/guide.css?v=4">
 <link rel="stylesheet" href="../assets/case-studies.css?v=3">
-<link rel="stylesheet" href="../assets/case-usaciv.css?v=1">
+<link rel="stylesheet" href="../assets/case-usaciv.css?v=2">
 <link rel="stylesheet" href="../assets/content-updates.css?v=1">
 </head>
 <body>
@@ -37,7 +37,7 @@
 <p class="news-kicker">HELLO, HUMAN! <span aria-hidden="true">/</span> CASE STUDY 11</p>
 <h1>미국을 <em>문명처럼</em> 읽다</h1>
 <p class="news-deck">카파시의 usaciv가 보여준 AI 개발과 데이터 설계</p>
-<div class="news-article-meta"><time datetime="2026-11-29">2026년 11월 29일</time><span>헬로우 휴먼 AI 사례연구</span><span>약 8분</span></div>
+<div class="news-article-meta"><time datetime="2026-11-29">2026년 11월 29일</time><span>헬로우 휴먼 AI 사례연구</span><span>약 9분</span></div>
 <div class="case-actions"><a href="https://karpathy.ai/usaciv/" target="_blank" rel="noopener noreferrer">usaciv 지도 열기 ↗</a><a href="https://x.com/karpathy/status/2125779541952246039" target="_blank" rel="noopener noreferrer">카파시의 제작기와 예고편 ↗</a></div>
 </header>
 <div class="news-article-shell guide-shell wrap">
@@ -48,7 +48,7 @@
 <a href="#explorer"><span>04</span>지도에서 표와 산점도로</a>
 <a href="#community"><span>05</span>자기 동네를 열어 본 사람들</a>
 <a href="#limits"><span>06</span>육각형 한 칸이 뜻하는 것</a>
-<a href="#commerce"><span>07</span>배송권역에 적용해 본다면</a>
+<a href="#commerce"><span>07</span>출고 지연과 상품군별 매출</a>
 <a href="#sources"><span>08</span>자료와 확인 범위</a>
 </nav>
 <div class="news-story guide-story case-story">
@@ -131,12 +131,56 @@
 
 <section class="guide-section case-section" id="commerce" aria-labelledby="commerce-title">
 <h2 id="commerce-title">커머스 운영 화면으로 옮겨 보면</h2>
-<p>우리 업무에서 같은 방식을 시험한다면, 도시 대신 배송권역을 놓고 ‘오늘 어느 권역의 출고부터 살펴볼까’를 물어볼 수 있습니다. 주문·가용재고·출고 기록을 권역과 날짜로 연결합니다. 화면의 색을 주문량에서 출고 지연율로 바꾸고, 권역을 누르면 어느 상품군의 주문이 늦었는지 원래 표를 열어 보는 실험입니다.</p>
-<aside class="case-note"><strong>두 배송권역으로 해 보는 가상 실험</strong>
-<p>어제 출고를 약속한 주문이 가 권역에 100건, 나 권역에 20건 있었다고 해 보겠습니다. 같은 마감 시각에 집계한 지연 건수는 각각 10건과 4건입니다. <strong>건수로 보면 가 권역</strong>이 먼저 보이고, <strong>지연율로 보면 나 권역</strong>이 20%로 가 권역의 10%보다 높습니다. 출고 예정 주문이 0건인 권역은 ‘대상 없음’으로 표시합니다.</p></aside>
-<p>AI에는 표를 연결하고 지표를 바꾸는 화면의 초안을 맡길 수 있습니다. 운영자가 먼저 정할 것은 ‘지연’의 분모와 마감 시각입니다. 가용재고를 더한다면 예약된 수량과 이동 중인 수량을 어떻게 셀지도 정해야 합니다. 숫자를 누르면 그 기준과 계산에 들어간 주문을 함께 확인할 수 있어야 합니다.</p>
+<h3>어느 배송권역의 출고를 먼저 살펴볼까</h3>
+<p>도시 대신 배송권역을 지도에 놓고, 주문·가용재고·출고 기록을 권역과 날짜로 연결합니다. 화면의 색을 주문량에서 출고 지연율로 바꾸고, 권역을 누르면 어느 상품군의 주문이 늦었는지 원래 표를 열어 보는 실험입니다.</p>
+<figure class="usaciv-experiment" id="delivery-experiment">
+<figcaption>두 배송권역의 출고 지연 <small>가상 주문 · 같은 날 마감 기준</small></figcaption>
+<fieldset class="usaciv-metrics"><legend>비교할 지표</legend>
+<label><input type="radio" name="usaciv-delivery" value="primary" checked><span>지연 건수</span></label>
+<label><input type="radio" name="usaciv-delivery" value="alternate"><span>지연율</span></label>
+</fieldset>
+<div class="usaciv-bars">
+  <div class="usaciv-bar-row" style="--count-width: 100%; --rate-width: 50%">
+    <div class="usaciv-bar-label"><strong>가 권역</strong><small>출고 예정 100건</small></div>
+    <div class="usaciv-track" aria-hidden="true"><i></i></div>
+    <strong class="usaciv-bar-value"><span class="usaciv-primary-view">10건</span><span class="usaciv-alternate-view">10%</span></strong>
+  </div>
+  <div class="usaciv-bar-row" style="--count-width: 40%; --rate-width: 100%">
+    <div class="usaciv-bar-label"><strong>나 권역</strong><small>출고 예정 20건</small></div>
+    <div class="usaciv-track" aria-hidden="true"><i></i></div>
+    <strong class="usaciv-bar-value"><span class="usaciv-primary-view">4건</span><span class="usaciv-alternate-view">20%</span></strong>
+  </div>
+  <div class="usaciv-bar-axis" aria-hidden="true"><span>0</span><span><span class="usaciv-primary-view">5건</span><span class="usaciv-alternate-view">10%</span></span><span><span class="usaciv-primary-view">10건</span><span class="usaciv-alternate-view">20%</span></span></div>
+</div>
+<p class="usaciv-reading" aria-live="polite"><span class="usaciv-primary-view">밀린 주문을 많이 처리하려면 <strong>가 권역</strong>부터 봅니다. 마감을 넘긴 주문이 6건 더 많습니다.</span><span class="usaciv-alternate-view">지연이 잦은 곳은 <strong>나 권역</strong>입니다. 20건 중 4건이 늦어 지연율이 가 권역의 두 배입니다.</span></p>
+</figure>
+<p>AI에는 표를 연결하고 지표를 바꾸는 화면의 초안을 맡길 수 있습니다. 운영자는 마감 시각과 지연율의 분모부터 정합니다. 출고 예정 주문이 0건인 날에는 ‘대상 없음’으로 표시해야 0%와 구별할 수 있습니다. 가용재고를 더한다면 예약된 수량과 이동 중인 수량을 어떻게 셀지도 정합니다.</p>
 <p>실험에서는 담당자가 이미 원인을 아는 지연 사례와 정상 사례를 골라, 기존 표와 지도에서 각각 찾아봅니다. 의심할 권역을 찾는 데 걸린 시간, 근거가 된 주문까지 맞게 짚었는지, 소량 주문의 높은 비율을 보고 잘못 판단한 사례가 있었는지를 비교합니다. 그래야 화면 하나를 더 만드는 일이 실제로 살펴볼 곳을 고르는 데 도움이 되었는지 알 수 있습니다.</p>
-<p>카파시의 실험은 지도를 만든 뒤에야 물을 수 있는 질문을 남겼습니다. 산호세의 사람 아이콘을 보고 직업과 산업의 차이를 묻게 되듯, 배송이 늦다고 칠해진 권역을 보고 어떤 주문이 그 색을 만들었는지 되짚을 수 있다면 그 지도는 제 역할을 합니다.</p>
+<h3 id="income-sales">지역 소득과 함께 보면 어떤 상품군이 눈에 띌까</h3>
+<p>상품기획자라면 usaciv의 소득 렌즈를 매출 지도와 겹쳐 볼 수 있습니다. 가구소득 중위값이 공개된 행정구역에 맞춰 배송지별 주문을 묶고, 같은 기간의 상품군별 순매출과 구매 비율을 계산합니다. 산점도의 점 하나를 지역 하나로 두고, 가로축에는 지역의 가구소득 중위값을, 세로축에는 선택한 상품군의 순매출이나 구매 비율을 놓습니다.</p>
+<p>가령 월 가구소득 중위값이 350만 원인 가 지역과 500만 원인 나 지역을 비교해 보겠습니다. 같은 달 구매가 확정된 주문 중 커피용품이 담긴 주문은 가 지역 1,000건 중 120건, 나 지역 2,000건 중 160건이라고 가정합니다. 순매출은 판매액에서 취소·반품액을 뺀 금액입니다.</p>
+<figure class="usaciv-experiment" id="sales-experiment">
+<figcaption>지역 소득과 커피용품 판매 <small>가상 데이터 · 같은 달 구매 확정 주문</small></figcaption>
+<fieldset class="usaciv-metrics"><legend>세로축 지표</legend>
+<label><input type="radio" name="usaciv-sales" value="primary" checked> <span>순매출</span></label>
+<label><input type="radio" name="usaciv-sales" value="alternate"> <span>구매 비율</span></label>
+</fieldset>
+<div class="usaciv-scatter" aria-hidden="true">
+<div class="usaciv-scatter-axis"><span class="usaciv-primary-view">커피용품 순매출 (만 원)</span><span class="usaciv-alternate-view">커피용품 구매 비율 (%)</span></div>
+<div class="usaciv-scatter-grid">
+<span class="usaciv-scatter-tick" style="bottom:100%"><span class="usaciv-primary-view">1,000</span><span class="usaciv-alternate-view">16</span></span>
+<span class="usaciv-scatter-tick" style="bottom:50%"><span class="usaciv-primary-view">500</span><span class="usaciv-alternate-view">8</span></span>
+<span class="usaciv-scatter-tick" style="bottom:0">0</span>
+<span class="usaciv-scatter-dot usaciv-region-a"><span class="usaciv-point-label">가 지역 <b class="usaciv-primary-view">600</b><b class="usaciv-alternate-view">12%</b></span></span>
+<span class="usaciv-scatter-dot usaciv-region-b"><span class="usaciv-point-label">나 지역 <b class="usaciv-primary-view">800</b><b class="usaciv-alternate-view">8%</b></span></span>
+<span class="usaciv-income-ticks"><span>300</span><span>350</span><span>400</span><span>450</span><span>500</span><span>550</span></span>
+</div>
+<div class="usaciv-scatter-axis usaciv-income-axis">월 가구소득 중위값 (만 원)</div>
+</div>
+<p class="usaciv-reading" aria-live="polite"><span class="usaciv-primary-view">나 지역의 커피용품 순매출은 <strong>800만 원</strong>으로 가 지역의 600만 원보다 많습니다.</span><span class="usaciv-alternate-view">가 지역에서는 주문의 <strong>12%</strong>에 커피용품이 담겼습니다. 나 지역에서는 8%였습니다.</span></p>
+</figure>
+<p>판매 규모와 주문에서 차지하는 비중을 함께 본 상품기획자는 ‘가 지역에서 커피용품 기획전을 시험해 볼까’라는 가설을 세울 수 있습니다. 먼저 한쪽에서만 할인했거나 인기 상품이 품절된 날을 확인하고, 판매 조건이 비슷한 주에도 차이가 이어지는지 살펴봅니다.</p>
+<p>여기서 소득은 배송지가 속한 지역의 통계입니다. 개별 구매자의 소득이나 구매 이유까지 알려주지는 않습니다. 대신 소득 수준이 비슷한 지역끼리 골라 커피용품, 주방가전, 식품으로 렌즈를 바꿔 보면, 어느 지역에서 어떤 상품군을 유독 자주 담는지 살펴볼 수 있습니다.</p>
 </section>
 
 <div class="guide-resources" id="sources"><h2>자료와 확인 범위</h2>
