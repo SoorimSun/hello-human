@@ -1,0 +1,139 @@
+.portability-issue .news-article-header h1 {
+  max-width: 100%;
+  font-size: clamp(30px, 6.3vw, 68px);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.portability-issue h1 span,
+.portability-issue h1 em {
+  display: block;
+}
+
+.portability-issue .news-deck span {
+  display: inline-block;
+  max-width: 100%;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.portability-issue .news-article-visual figcaption {
+  display: block;
+}
+
+.portability-issue .port-wallet {
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+.port-migrations,
+.port-routes,
+.port-chart,
+.port-plan {
+  margin: 1.8rem 0;
+}
+
+.port-migrations > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr);
+  gap: 6px 20px;
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.port-migrations dt,
+.port-files dt,
+.port-routes figcaption,
+.port-plan figcaption {
+  font-weight: 700;
+}
+
+.port-routes > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.portability-issue .port-routes p {
+  margin: 0;
+  padding: 18px;
+  border-top: 3px solid var(--ink);
+  background: var(--surface-2);
+}
+
+.port-routes strong { display: block; margin-bottom: 6px; }
+
+.port-migrations dd,
+.port-files dd {
+  margin: 0;
+}
+
+.port-chart,
+.port-plan {
+  padding: clamp(16px, 4vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.port-chart table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 18px 0 12px;
+}
+
+.port-chart th,
+.port-chart td {
+  padding: 9px 5px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+
+.port-chart thead,
+.port-chart th[scope="row"] {
+  font-size: .9rem;
+}
+
+.port-chart td {
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.port-chart i {
+  display: block;
+  width: var(--bar);
+  height: 6px;
+  margin: 5px 0;
+  border-radius: 3px;
+  background: var(--muted);
+}
+
+.port-chart td:last-child i { background: var(--accent); }
+
+.port-chart p,
+.portability-issue .port-note,
+.port-files dd {
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.port-plan ol {
+  margin: 1rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.port-plan li { padding: .6rem 0 .6rem .25rem; }
+.port-plan li::marker { color: var(--accent); font-weight: 700; }
+.port-plan strong { display: block; }
+.port-plan li + li { border-top: 1px solid var(--line); }
+.port-files { margin: 1.25rem 0; }
+.port-files summary { cursor: pointer; font-weight: 700; }
+.port-files dl { padding-left: 1rem; }
+.port-files dl div + div { margin-top: .75rem; }
+
+@media (max-width: 550px) {
+  .port-migrations > div,
+  .port-routes > div { grid-template-columns: 1fr; }
+}
