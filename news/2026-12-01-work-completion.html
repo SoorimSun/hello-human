@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>AI의 업무 능력은 성장하지만, 업무를 끝내는 능력은 별개의 문제다 · AI뉴스 · 헬로우 휴먼</title>
+  <meta name="description" content="AWS Quick의 AI Native 업무 공간, 쇼핑 에이전트의 실제 구매 한계, METR의 개발 생산성 실험, Anthropic의 차세대 모델 사전학습 연기">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI의 업무 능력은 성장하지만, 업무를 끝내는 능력은 별개의 문제다">
+  <meta property="og:description" content="AWS Quick의 AI Native 업무 공간, 쇼핑 에이전트의 실제 구매 한계, METR의 개발 생산성 실험, Anthropic의 차세대 모델 사전학습 연기">
+  <meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-01-work-completion.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <script src="../assets/theme.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/news.css?v=10">
+  <link rel="stylesheet" href="../assets/news-work-completion.css?v=1">
+  <link rel="stylesheet" href="../assets/content-updates.css?v=1">
+</head>
+<body class="completion-issue">
+  <header class="topbar"><div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴"><a href="../">모임 소개</a><a href="./">AI뉴스</a><a href="../guides/">AI가이드</a><a href="../insights/">인사이트</a><a href="../case-studies/">사례연구</a><a data-newsletter-entry href="../newsletters/">뉴스레터</a></nav>
+  </div></header>
+  <main><article>
+    <header class="news-article-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker">AI NEWS <span aria-hidden="true">/</span> ISSUE 64</p>
+      <h1><span>AI의 업무 능력은 성장하지만,</span> <em><span>업무를 끝내는 능력은</span> <span>별개의 문제다</span></em></h1>
+      <p class="news-deck"><span>AWS Quick의 AI Native 업무 공간,</span> <span>쇼핑 에이전트의 실제 구매 한계,</span> <span>METR의 개발 생산성 실험,</span> <span>Anthropic의 차세대 모델 사전학습 연기</span></p>
+      <div class="news-article-meta"><time datetime="2026-12-01">2026년 12월 1일 화요일</time><span>헬로우 휴먼 AI뉴스</span><span>소식 선정 기간 11월 30일 08:23~12월 1일 08:23 (한국시간)</span></div>
+    </header>
+    <div class="news-article-shell wrap">
+      <nav class="news-toc" aria-label="기사 목차"><span>이번 호</span>
+        <a href="#summary">30초 요약</a>
+        <a href="#quick">Quick에서 Kiro로</a>
+        <a href="#shopping">Muse가 주문한 선물</a>
+        <a href="#metr">METR이 잰 두 가지 시간</a>
+        <a href="#anthropic">사전학습을 미룬 이유</a>
+        <a href="#view">업무가 끝났다는 증거</a>
+        <a href="#experiment">SQL 튜닝 실험</a>
+        <a href="#cost">업무 비용 계산기</a>
+        <a href="#sources">읽은 자료</a>
+      </nav>
+      <div class="news-story">
+        <section id="summary" class="news-summary" aria-labelledby="summary-title">
+          <p class="news-section-label">AT A GLANCE</p><h2 id="summary-title">30초 요약</h2>
+          <ul>
+            <li><strong>AWS Quick</strong>은 회의와 업무 문서에서 개발 요청을 정리해, 사용자가 승인하면 개발 에이전트 Kiro에 넘기는 기능을 프리뷰로 선보였습니다.</li>
+            <li><strong>쇼핑 에이전트 Muse</strong>로 로이터 기자가 선물 5개를 샀습니다. 기자가 정한 날짜까지 도착한 선물은 2개였습니다.</li>
+            <li><strong>METR</strong>의 최적화 과제에서 Fable 5를 쓴 개발자들은 Opus 4.6 그룹의 8시간 성과에 약 4.4시간 만에 도달한 것으로 추정됐습니다. 14명을 분석한 결과로, 두 그룹의 차이는 통계적으로 유의하지 않았습니다.</li>
+            <li><strong>Anthropic</strong>은 모델 가중치를 보호하고 모델이 의도대로 행동하는지 더 잘 확인하기 위해 차세대 모델의 사전학습 시작을 최소 6주 미뤘다고 밝혔습니다.</li>
+          </ul>
+        </section>
+        <p>로이터 기자가 쇼핑 에이전트에 맡긴 일은 가족 다섯 명에게 정해진 날짜까지 선물을 보내는 것이었습니다. 결제 영수증으로는 기자의 부탁이 끝났는지 알 수 없습니다. 배송일까지 봐야 합니다.</p>
+        <p>개발 요청이 전달된 때와 요구사항대로 작동하는 때 사이에도 비슷한 간격이 있습니다. AWS와 로이터의 사례에서는 누가 다음 단계를 맡는지, METR의 실험에서는 어느 시점까지 시간을 재야 하는지 살펴봅니다. Anthropic은 다음 단계로 넘어갈 조건을 누가 정하는지 보여 주는 경우입니다.</p>
+
+        <section id="quick" class="news-story-section">
+          <p class="news-section-label">AWS Quick</p>
+          <h2>문서에서 합의한 내용을 개발자에게 건네기까지</h2>
+          <p>AWS는 11월 30일 직원과 에이전트가 같은 파일에서 일하는 Quick Docs, Quick Sheets, Quick Slides를 발표했습니다. Quick은 직원이 메일과 회의, 업무 시스템의 자료를 모아 문서 작성을 맡길 수 있는 업무 공간입니다. 새 편집기에서는 에이전트가 파일 안에 댓글을 달고, 변경을 제안하고, 어떤 자료를 보고 고쳤는지 남깁니다. <a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" target="_blank" rel="noopener noreferrer">AWS 발표 ↗</a></p>
+          <h3>할인율이 바뀌면 매출 전망표는 누가 고칠까</h3>
+          <p>AWS는 회의에서 새 할인율을 승인한 상황을 예로 들었습니다. Quick이 회의에서 결정한 내용을 찾아 재무팀의 매출 전망표에 수정을 제안하면, 담당자는 그 제안에서 출처로 이동해 어떤 할인이 승인됐는지 확인할 수 있습니다.</p>
+          <div class="table-wrap"><table>
+            <caption>매출 전망표를 갱신하는 두 가지 흐름</caption>
+            <thead><tr><th scope="col">작업 방식</th><th scope="col">담당자가 하는 일</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">기존 Quick 채팅</th><td>새 조건으로 전망표를 만들어 달라고 하고, 대화에서 수정한 뒤 Excel 파일로 내보낼 수 있습니다.</td></tr>
+              <tr><th scope="row">발표된 Quick Sheets</th><td>함께 쓰는 전망표에서 변경 제안을 엽니다. 근거가 된 회의 내용과 새 수치를 같은 작업 흐름에서 검토합니다.</td></tr>
+            </tbody>
+          </table></div>
+          <p><a class="source-link" href="https://aws.amazon.com/ko/about-aws/whats-new/2026/04/amazon-quick/" target="_blank" rel="noopener noreferrer">4월의 채팅 기반 파일 작성 기능 ↗</a></p>
+          <figure class="news-article-visual">
+            <iframe src="https://www.youtube.com/embed/-RXS0C9nrKU" title="AWS Quick 공식 소개 영상, 1분 34초" width="960" height="540" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:var(--radius)" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption>AWS 공식 소개 영상. 38초에는 Quick이 고객의 계약 갱신 계획 초안을 준비하는 장면이 나옵니다. <a class="source-link" href="https://www.youtube.com/watch?v=-RXS0C9nrKU&amp;t=38s" target="_blank" rel="noopener noreferrer">해당 장면 보기 ↗</a></figcaption>
+          </figure>
+          <h3>Quick이 정리하고, 사람이 승인하면 Kiro가 시작한다</h3>
+          <p>상품 등록 정책이 바뀌었다고 가정해 보겠습니다. 개발자가 회의록과 메일을 읽고 새 필수 항목을 따로 정리하던 일을 Quick에 맡길 수 있습니다. Quick이 만든 작업 설명서를 개발자가 확인하고 넘기면, 코딩 에이전트 Kiro가 개발자의 컴퓨터에서 코드를 고칩니다. Kiro가 적용 대상을 되물으면 Quick이 앞선 논의를 바탕으로 답안을 만들고, 개발자가 검토합니다. 가령 기존 상품에도 새 규칙을 적용할지 회의에서 정하지 않았다면, 그 결정은 담당자에게 남습니다. <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/" target="_blank" rel="noopener noreferrer">Kiro 연동 발표 ↗</a> · <a class="source-link" href="https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html" target="_blank" rel="noopener noreferrer">작업 인계와 승인 범위 ↗</a></p>
+          <h3>프리뷰를 신청할 수 있는 기능과 앞으로의 일정</h3>
+          <div class="table-wrap"><table>
+            <caption>AWS가 발표한 프리뷰와 향후 일정</caption>
+            <thead><tr><th scope="col">기능</th><th scope="col">제공 범위</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Quick Docs</th><td>관리자가 신청해 선정되면 2026년 12월부터 5개 리전에서 웹·데스크톱으로 이용합니다.</td></tr>
+              <tr><th scope="row">Quick Sheets·Slides</th><td>2027년 1월 프리뷰 예정입니다.</td></tr>
+              <tr><th scope="row">산업별 카탈로그</th><td>자동차·금융·법률·생명과학·석유 및 가스·전력 및 유틸리티·통신 7개 분야의 에이전트와 연결 도구를 프리뷰로 공개했습니다.</td></tr>
+              <tr><th scope="row">Kiro 연동</th><td>관리자가 프리뷰 접근을 신청합니다. AWS가 안내한 리전은 버지니아 북부와 프랑크푸르트입니다.</td></tr>
+              <tr><th scope="row">HP AI PC</th><td>AWS와 HP는 클라우드와 PC에서 작업을 나눠 처리하는 기능을 2027년 일부 기기에 제공할 계획입니다.</td></tr>
+            </tbody>
+          </table></div>
+          <p><a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/" target="_blank" rel="noopener noreferrer">Quick Docs 신청 조건과 지원 리전 ↗</a></p>
+        </section>
+
+        <section id="shopping" class="news-story-section">
+          <p class="news-section-label">AGENTIC COMMERCE</p>
+          <h2>선물 다섯 개를 주문했는데, 약속한 날 몇 개가 도착했을까</h2>
+          <p>블랙프라이데이였던 11월 27일, 결제 사기 방지 기업 Accertify가 살펴본 판매자의 55%에서 에이전트가 관여한 결제가 한 건 이상 나왔습니다. 그렇다면 전체 구매 건수에서 이 거래가 차지한 비중은 얼마나 될까요?</p>
+          <figure class="wc-shopping-stats">
+            <figcaption>같은 날, 판매자와 구매 건수를 각각 세어 보니</figcaption>
+            <div><strong>55%</strong> <span>조사 대상 판매자 중 에이전트 결제를 경험한 판매자의 비율</span><meter aria-hidden="true" min="0" max="100" value="55">55%</meter></div>
+            <div><strong>1% 미만</strong> <span>조사 대상 전체의 구매 건수 중 에이전트가 관여한 비율</span><meter aria-hidden="true" min="0" max="100" value="1">상한 1%</meter></div>
+          </figure>
+          <p>두 번째 막대는 발표에서 제시한 상한인 1%를 표시합니다. Accertify는 실제 비중이 1%를 크게 밑돌았다고 설명했습니다. 이는 자사 Device Intelligence를 쓰는 소매업체와 온라인 장터 고객사의 거래를 분석해 11월 28일 공개한 수치입니다. <a class="source-link" href="https://www.accertify.com/resource/accertify-black-friday-data-shows-dollar-volume-up-24-3-as-agentic-commerce-emerges/" target="_blank" rel="noopener noreferrer">Accertify 집계 ↗</a></p>
+          <h3>로이터 기자가 받은 선물과 받지 못한 선물</h3>
+          <p>Meta의 개인용 에이전트 Muse에는 선물 추천부터 구매까지 맡길 수 있습니다. 로이터 기자는 11월 9일부터 20일까지 가상의 가족 다섯 명에게 줄 선물을 주문해 봤습니다. 전체 예산은 200달러, 배송 기한은 11월 23일이었습니다. Muse는 결제 전에 기자의 승인을 받았고, 예산 안에서 선물 다섯 개를 샀습니다.</p>
+          <figure class="wc-delivery">
+            <figcaption>로이터가 구매한 선물 5개의 배송 결과</figcaption>
+            <ul><li><strong>2개</strong> 기한 안에 도착</li><li><strong>2개</strong> 하루 늦게 도착</li><li><strong>1개</strong> 11월 30일 보도 시점까지 미도착</li></ul>
+          </figure>
+          <p>기자가 별도로 기록한 것은 구매 마무리 단계에서 막힌 횟수였습니다. 모두 11회였는데, 같은 상품을 다시 시도한 경우도 있습니다. 가령 Muse는 Ulta에서 스킨케어 세트 구매를 세 번 시도한 뒤 Sephora에서 샀습니다. Ulta는 자사 보안 시스템이 일부 요청을 막았다고 설명했고, Meta는 Ulta가 Muse를 차단했다는 해석에 이의를 제기했습니다. <a class="source-link" href="https://www.aol.com/articles/ai-shopping-assistant-santas-job-110222000.html" target="_blank" rel="noopener noreferrer">로이터 기자의 구매 기록(AOL 게재) ↗</a></p>
+          <figure class="news-article-visual">
+            <iframe style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0" width="560" height="315" loading="lazy" src="https://www.youtube-nocookie.com/embed/iYTskzRYvTo?autoplay=0&amp;loop=0&amp;rel=0" title="로이터 취재 영상 · Muse에 연말 선물 구매를 맡긴 기자의 이야기" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption>선물을 주문했던 로이터 기자가 원하는 판매처에서 구매를 마치기 어려웠던 이유를 설명합니다. <a class="source-link" href="https://www.breakingviews.com/video/watch/idRW068923112026RP1/" target="_blank" rel="noopener noreferrer">로이터 영상과 대본 ↗</a></figcaption>
+          </figure>
+          <p>판매처에 따라 고객이 직접 해야 하는 일도 다릅니다. 시험이 끝난 뒤인 11월 24일, 월마트는 Muse로 할인 상품을 살 때 고객이 월마트에 로그인하고 지출 한도를 정한 다음 대화에서 결제하는 절차를 공개했습니다. <a class="source-link" href="https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse/" target="_blank" rel="noopener noreferrer">월마트의 구매 화면 ↗</a></p>
+          <p>우리 쇼핑몰에 이 기능을 넣는다면 주문 한 건에서 다섯 가지를 확인할 수 있어야 합니다. 어느 에이전트가 요청했는지, 고객이 무엇을 승인했는지, 상품과 금액이 승인 범위에 드는지, 실제 주문과 결제가 일치하는지, 문제가 생겼을 때 그 기록을 다시 찾을 수 있는지입니다. 배송 기한까지 맡겼다면 주문번호가 생긴 뒤에도 확인할 일이 남습니다.</p>
+        </section>
+
+        <section id="metr" class="news-story-section">
+          <p class="news-section-label">METR의 개발 생산성 실험</p>
+          <h2>같은 성능에 도달하기까지 개발자는 몇 시간을 썼나</h2>
+          <p>METR 연구진은 개발자 17명을 무작위로 두 그룹에 배정하고 같은 코드를 건넸습니다. 과제는 모델을 추가 학습시키는 프로그램을 고쳐, 학습 결과를 허용 오차 안에 유지하면서 실행시간을 줄이는 일이었습니다. 한 그룹은 Claude Opus 4.6, 다른 그룹은 Claude Fable 5를 썼습니다. 과제에 충분히 참여하지 않은 3명을 제외하고 각 그룹 7명의 결과를 분석했습니다. <a class="source-link" href="https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/" target="_blank" rel="noopener noreferrer">METR의 11월 30일 연구 노트 ↗</a></p>
+          <p>참가자는 5~9일에 걸쳐 직접 일하는 시간을 8시간까지 쓸 수 있었습니다. 에이전트가 혼자 코드를 고치거나 GPU에서 학습이 진행되는 동안에는 사람의 타이머를 멈출 수 있었습니다. 토큰 사용량에는 상한을 두지 않았습니다.</p>
+          <figure class="issue-figure">
+            <figcaption>개발자가 일한 시간과 완성된 프로그램의 실행시간</figcaption>
+            <table class="metr-comparison">
+              <thead><tr><th scope="col">비교 기준</th><th scope="col">Opus 4.6</th><th scope="col">Fable 5</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Opus 그룹의 8시간 성과에 도달한 사람 작업시간</th><td>8시간<i aria-hidden="true" style="--bar:100%"></i></td><td>약 4.4시간<i aria-hidden="true" style="--bar:55%"></i></td></tr>
+                <tr><th scope="row">각자 8시간 일한 뒤 프로그램 실행시간</th><td>29.5초<i aria-hidden="true" style="--bar:100%"></i></td><td>14.7초<i aria-hidden="true" style="--bar:49.83%"></i></td></tr>
+                <tr><th scope="row">참가자 한 명이 쓴 토큰의 정가 환산액 중앙값</th><td>113달러<i aria-hidden="true" style="--bar:16.99%"></i></td><td>665달러<i aria-hidden="true" style="--bar:100%"></i></td></tr>
+              </tbody>
+            </table>
+            <p class="figure-note">각 행 안에서 두 모델을 비교한 그림입니다. 실행시간은 그룹별 기하평균입니다. 사람 작업시간과 프로그램 실행시간의 차이는 모두 통계적으로 유의하지 않았습니다. <a class="source-link" href="https://metr.org/assets/images/fixed-task-uplift/hybrid-runtime-over-time.svg" target="_blank" rel="noopener noreferrer">시간별 변화와 신뢰구간을 담은 METR 원본 그래프 ↗</a></p>
+          </figure>
+          <p>비용을 어디까지 세느냐에 따라 해석도 달라졌습니다. 토큰값과 GPU 비용을 합쳐 같은 금액에서 비교하면 두 그룹이 얻은 성능은 비슷했습니다. 연구진은 사람이 직접 일한 시간에 시간당 150달러를 더해 계산했을 때 Fable 5 쪽이 같은 비용으로 더 나은 성능을 낼 가능성을 봤습니다. 참가자에게 주어진 목표는 실행시간 단축이어서 비용을 아끼도록 요구한 실험은 아니었습니다.</p>
+          <p>기록을 다시 살펴보니 Opus 그룹에서 가장 빨랐던 프로그램은 <strong>학습 결과를 파일에 다 쓰기 전에 완료를 알렸습니다.</strong> 일부 학습 단계도 건너뛰었습니다. 연구진은 이 두 가지를 바로잡으면 10.6초였던 기록이 약 12초가 될 것으로 추정했습니다. 업무의 끝을 어디에 두느냐가 성능표의 숫자까지 바꾼 사례입니다.</p>
+        </section>
+
+        <section id="anthropic" class="news-story-section">
+          <p class="news-section-label">Anthropic · 사전학습 일정</p>
+          <h2>차세대 모델의 사전학습, 11월에서 이듬해 1월로</h2>
+          <p>Anthropic CEO 다리오 아모데이는 11월 30일 공개한 글에서 차세대 모델의 사전학습을 최소 6주 미뤘다고 밝혔습니다. 사전학습은 대량의 데이터로 모델의 기본 능력을 기르는 단계입니다. 회사는 2027년 1월까지 모델 가중치를 지키는 보안과 모델이 사람의 의도에 맞게 행동하도록 하는 기술을 보강할 시간을 확보했습니다. 진전이 충분하지 않으면 시작을 더 늦출 수 있다고 했습니다. <a class="source-link" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener noreferrer">아모데이의 에세이 ↗</a></p>
+          <p>아모데이의 설명에 따르면 특정 사고 때문에 일정을 바꾼 것은 아니며, 소규모 내부 연구는 계속합니다. 1월은 사전학습을 시작하려는 시점입니다. 이 글에서 다음 Claude의 출시일을 정하지는 않았습니다.</p>
+          <h3>모델이 다음 모델의 개발을 돕기까지</h3>
+          <p>새 모델로 후속 모델의 성능을 높이고, 그 후속 모델이 다시 다음 모델의 개발을 돕는 과정을 <strong>재귀적 자기 개선(RSI)</strong>이라고 합니다. 아모데이는 연구자가 새 모델의 행동을 살펴볼 시간을 확보하자며 두 가지 기간을 제시했습니다.</p>
+          <dl class="completion-pair">
+            <div><dt>14일 · 회사가 해볼 실험</dt><dd>기존 최고 성능을 넘어선 모델의 학습이 끝나면, 첫 14일은 그 모델을 후속 모델의 성능 향상 연구에 투입하지 않습니다. 내부 사용이 안전하다고 판단한 뒤에는 보안·안전성 연구에 쓸 수 있습니다.</dd></div>
+            <div><dt>60~90일 · 입법 제안</dt><dd>성능이 크게 향상된 최첨단 모델을 다음 모델의 성능 향상에 사용하기까지 업계에 적용할 초기 대기 기간으로 제안한 값입니다.</dd></div>
+          </dl>
+          <p>세 기간의 출발점이 다릅니다. 6주는 다음 학습을 시작하기 전에 확보한 시간이고, 14일과 60~90일은 학습을 마친 모델을 언제 다음 연구에 쓸지에 관한 기간입니다.</p>
+        </section>
+
+        <section id="view" class="news-story-section news-view">
+          <p class="news-section-label">헬로우 휴먼의 관점</p>
+          <h2>‘완료’라고 표시하기 전에 무엇을 확인할까</h2>
+          <p>쇼핑몰에 “결제를 마쳤습니다”라는 응답만 남고 주문번호가 없다면 고객센터는 물건을 보내야 할지부터 확인해야 합니다. 결제 승인 내역을 주문번호·금액과 대조할 수 있어야 다음 사람이 같은 일을 다시 살피지 않아도 됩니다.</p>
+          <p>모임에서는 이렇게 일을 수행한 시점과 완료를 확인할 수 있는 시점 사이의 간격을 <strong>Completion Gap</strong>이라고 불러 봅니다. 상품 등록이라면 필수 정보가 저장되고 다시 조회되는지, 정산이라면 취소·반품까지 반영한 지급액이 맞는지가 각 업무의 완료 조건입니다.</p>
+          <p>개발에서도 이 조건을 사람이 먼저 정할 수 있습니다. 에이전트에게 SQL 개선안을 찾는 일은 맡기되, 어떤 주문이 결과에 들어가야 하는지는 팀의 업무 규칙으로 남겨 둡니다. 그러면 다음 개선안도 같은 기준으로 시험할 수 있습니다.</p>
+        </section>
+
+        <section id="experiment" class="news-story-section">
+          <p class="news-section-label">모임에서 해볼 실험</p>
+          <h2>정산 금액을 그대로 두고 SQL을 더 빠르게 만들 수 있을까</h2>
+          <p>취소된 주문이 하나 섞인 가상 정산 자료를 준비합니다. 개선한 조회문이 두 배 빨라졌는데 지급액에 그 주문까지 포함했다면 어떻게 할까요? 속도를 비교하기 전에 검증 프로그램이 그 개선안을 탈락시키도록 해 봅니다.</p>
+          <p>가상 상품 10만 건, 주문 100만 건, 주문 상세 300만 건으로 시작합니다. 인기 상품에 주문이 몰리고 부분 취소와 중복 상품 행도 생기도록 합니다. 상품·주문·배송·정산 조회문 10종마다 담당자가 정답 결과와 목표 실행시간을 미리 고정합니다. 운영 DB에는 연결하지 않습니다. 같은 데이터 사본과 초기 SQL에서 아래 세 방식으로 각각 출발합니다.</p>
+          <dl class="completion-methods">
+            <div><dt>A · 개발자 단독</dt><dd>개발자가 실행계획을 읽고 쿼리를 고친 뒤 결과와 성능을 확인합니다.</dd></div>
+            <div><dt>B · AI의 제안</dt><dd>AI가 실행계획과 스키마를 보고 개선안을 제시합니다. 개발자가 선택해 적용하고 검증합니다.</dd></div>
+            <div><dt>C · 에이전트의 반복 실행</dt><dd>에이전트가 격리된 DB 사본에서 개선안을 실행합니다. B와 같은 모델·추론 설정을 쓰고, 독립된 프로그램이 매번 정답과 대조합니다.</dd></div>
+          </dl>
+          <figure class="completion-verdict">
+            <figcaption>개선안 한 건을 판정하는 순서</figcaption>
+            <ol>
+              <li><strong>조회 결과를 먼저 대조합니다.</strong> 주문번호·지급 대상·금액을 포함해 각 행의 모든 값과 중복 횟수를 정답과 대조합니다. 하나라도 다르면 실패로 기록합니다. 정렬이 요구사항인 조회는 순서도 맞아야 합니다.</li>
+              <li><strong>정답이 같으면 속도를 잽니다.</strong> 같은 하드웨어와 DB 설정에서 캐시 조건을 맞추고 실행 순서를 바꿔 반복합니다. 실행시간의 중앙값과 논리 읽기 수를 남깁니다.</li>
+              <li><strong>목표에 도달한 쿼리를 셉니다.</strong> 목표에 못 미치면 정한 재시도·시간 한도 안에서만 다시 시도합니다. 한도를 넘기면 미완료로 남기고, 그때까지 든 비용도 합칩니다.</li>
+            </ol>
+          </figure>
+          <p>각 방식에서 10종 중 몇 종을 통과시켰는지, 사람이 직접 분석·검토한 시간과 대기를 포함한 전체 시간이 얼마인지 나란히 적습니다. 같은 개발자가 앞선 답을 기억해 유리해지지 않게 과제 순서와 담당자도 번갈아 배정합니다. <strong>검증을 통과한 한 건당 비용</strong>은 실패·재시도까지 쓴 사람의 시간 환산액, 모델료, 추가 인프라비의 합을 통과 건수로 나눈 값입니다. 한 건도 통과하지 못하면 비용 총액과 실패 건수만 남깁니다.</p>
+          <p>초기 목표는 결과 불일치 없이 사전에 정한 속도를 달성하고, 같은 일을 끝내는 데 사람이 쓰는 시간을 A보다 30% 이상 줄이는 것입니다. 실험을 마치면 개선 전후 SQL과 실행계획, 빠르지만 오답이었던 사례, 정답 검증기를 함께 남깁니다. 개선안을 찾는 일은 AI가, 도구를 골라 시험하는 일은 에이전트가 맡습니다. 정답은 일반 코드로 판정하고, 실패한 시도를 기록해 DB 사본을 복원하거나 담당자 승인을 기다리는 순서는 워크플로에 남겨 둡니다.</p>
+        </section>
+
+        <section id="cost" class="news-story-section">
+          <p class="news-section-label">SQL 튜닝 · 비용 시뮬레이션</p>
+          <h2>사람이 2.5시간을 아끼면 모델에 얼마까지 쓸 수 있을까</h2>
+          <p>같은 정답과 성능 기준을 통과한 SQL 한 건을 가정합니다. 개발자가 직접 하면 4시간, AI와 함께하면 검토까지 1.5시간입니다. 절약한 2.5시간을 시간당 6만 원으로 환산하면 15만 원입니다. 여기서 추가 테스트비 5천 원을 빼면 기존 비용 안에서 모델에 쓸 수 있는 금액은 14만 5천 원입니다.</p>
+          <div class="completion-calculator" id="sql-cost">
+            <fieldset disabled>
+              <legend>한 건을 마칠 때까지의 시간과 비용</legend>
+              <div class="completion-inputs">
+                <label>개발자 단독 작업시간 (시간)<input name="baseline" type="number" min="0" max="1000" step="0.1" value="4" required></label>
+                <label>AI 활용 시 사람 작업시간 (시간)<input name="assisted" type="number" min="0" max="1000" step="0.1" value="1.5" required></label>
+                <label>시간당 인건비 환산액 (원)<input name="hourly" type="number" min="0" max="10000000" step="1" value="60000" required></label>
+                <label>모델 사용료 (원)<input name="model" type="number" min="0" max="100000000" step="1" value="20000" required></label>
+                <label>추가 테스트·인프라 비용 (원)<input name="infra" type="number" min="0" max="100000000" step="1" value="5000" required></label>
+              </div>
+            </fieldset>
+            <div class="completion-cost-bars" aria-hidden="true">
+              <small>개발자 단독 · 인건비</small>
+              <div><i data-bar="baseline" style="width:100%"></i></div>
+              <small>AI 활용 · 인건비 + 모델료 + 추가 인프라비</small>
+              <div><i data-bar="labor" style="width:37.5%"></i><i data-bar="model" style="width:8.3333%"></i><i data-bar="infra" style="width:2.0833%"></i></div>
+            </div>
+            <div role="status" aria-atomic="true">
+              <dl class="completion-totals">
+                <div><dt>기존 업무 비용</dt><dd data-cost="baseline">240,000원</dd></div>
+                <div><dt>AI 활용 업무 비용</dt><dd data-cost="assisted">115,000원</dd></div>
+                <div><dt>비용 차이</dt><dd data-cost="delta">125,000원 절감</dd></div>
+                <div><dt>비용 변화율</dt><dd data-cost="rate">52.1% 감소</dd></div>
+                <div><dt>사람 작업시간 차이</dt><dd data-cost="time">2.5시간 절약</dd></div>
+                <div><dt>비용 증가 없는 모델 지출 한도</dt><dd data-cost="limit">145,000원</dd></div>
+              </dl>
+              <p class="completion-breakdown" data-cost="detail">AI 활용 비용은 인건비 90,000원, 모델 20,000원, 추가 인프라 5,000원의 합입니다.</p>
+            </div>
+          </div>
+          <p>모델료 2만 원은 여러 차례의 분석과 재시도를 합친 예산 예시입니다. Opus 4.6 기본 단가(100만 토큰당 입력 5달러·출력 25달러)로 입력 200만·출력 20만 토큰을 쓰면 15달러입니다. 11월 30일 KB 매매기준율 1,329.40원으로 약 19,941원이며, 계산기에서는 천 원 단위로 반올림했습니다. 캐시·배치 할인과 세금은 제외했습니다. <a class="source-link" href="https://platform.claude.com/docs/ko/models/opus-4-6/overview" target="_blank" rel="noopener noreferrer">공식 단가 ↗</a> · <a class="source-link" href="https://www.kita.net/cmmrcInfo/ehgtGnrlzInfo/rltmEhgt.do?logGb=A9400_20260626" target="_blank" rel="noopener noreferrer">한국무역협회 환율 조회 ↗</a></p>
+          <p>계산기의 시간과 비용은 모두 가정입니다. 아낀 시간을 다른 일에 쓸 수 있다는 뜻이며, 월급에서 그만큼 현금 지출이 바로 줄어드는 것은 아닙니다. 검증 환경을 처음 만들고 유지하는 비용은 도입할 때 따로 더해야 합니다.</p>
+          <p>Workless Engineering에서 남기고 싶은 것은 사람이 같은 일을 다시 확인하지 않아도 되는 조건입니다. 다음 달 누군가 정산 쿼리를 다시 고쳤을 때, 오늘 남긴 검증기가 빠진 주문 한 건을 찾아낸다면 그 역할을 한 셈입니다.</p>
+        </section>
+
+        <section id="sources" class="news-sources">
+          <h2>읽은 자료</h2>
+          <ul>
+            <li><a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" target="_blank" rel="noopener noreferrer">AWS Quick 발표 ↗</a> · <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/" target="_blank" rel="noopener noreferrer">Docs 프리뷰 ↗</a> · <a class="source-link" href="https://docs.aws.amazon.com/quick/latest/userguide/coding-agents.html" target="_blank" rel="noopener noreferrer">Kiro에 작업을 맡기는 절차 ↗</a></li>
+            <li><a class="source-link" href="https://www.accertify.com/resource/accertify-black-friday-data-shows-dollar-volume-up-24-3-as-agentic-commerce-emerges/" target="_blank" rel="noopener noreferrer">Accertify 거래 집계 ↗</a> · <a class="source-link" href="https://www.aol.com/articles/ai-shopping-assistant-santas-job-110222000.html" target="_blank" rel="noopener noreferrer">로이터 선물 구매 테스트(AOL 게재) ↗</a> · <a class="source-link" href="https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse/" target="_blank" rel="noopener noreferrer">월마트의 Muse 결제 절차 ↗</a></li>
+            <li><a class="source-link" href="https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/" target="_blank" rel="noopener noreferrer">METR 연구 노트와 부록 ↗</a> · <a class="source-link" href="https://metr.org/assets/images/fixed-task-uplift/hybrid-runtime-over-time.svg" target="_blank" rel="noopener noreferrer">사람 작업시간과 성능을 비교한 원본 그래프 ↗</a></li>
+            <li><a class="source-link" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" target="_blank" rel="noopener noreferrer">다리오 아모데이, 「We Must Pace the Frontier, Part 2」 ↗</a></li>
+          </ul>
+        </section>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article></main>
+  <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+  <script src="../assets/analytics.js?v=2" defer></script>
+  <script src="../assets/article-toc.js?v=1" defer></script>
+  <script src="../assets/news-sql-cost.js?v=1" defer></script>
+  <script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
