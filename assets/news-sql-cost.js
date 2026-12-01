@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function update() {
     if ([...fields].some(input => !input.validity.valid)) {
       Object.values(totals).forEach(output => { output.textContent = '·'; });
-      totals.detail.textContent = '각 칸에 범위 안의 숫자를 입력해 주세요. 시간은 소수 첫째 자리까지, 금액은 원 단위로 입력할 수 있습니다.';
+      totals.detail.textContent = '시간은 소수 첫째 자리까지, 금액은 원 단위로 입력해 주세요. 건당 비용을 계산하려면 월 완료 건수가 1~10,000 사이의 정수여야 합니다.';
       chart.hidden = true;
       return;
     }
@@ -21,9 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const hourly = fields.hourly.valueAsNumber;
     const baseline = fields.baseline.valueAsNumber * hourly;
     const labor = fields.assisted.valueAsNumber * hourly;
-    const model = fields.model.valueAsNumber;
+    const monthlySeat = fields.monthlySeat.valueAsNumber;
+    const monthlyJobs = fields.monthlyJobs.valueAsNumber;
+    const seatPerJob = Math.round(monthlySeat / monthlyJobs);
     const infra = fields.infra.valueAsNumber;
-    const assisted = labor + model + infra;
+    const assisted = labor + seatPerJob + infra;
     const saved = Math.round((baseline - assisted) * 10) / 10;
     const timeSaved = Math.round((fields.baseline.valueAsNumber - fields.assisted.valueAsNumber) * 10) / 10;
     const limit = Math.round((baseline - labor - infra) * 10) / 10;
@@ -41,10 +43,10 @@ document.addEventListener('DOMContentLoaded', () => {
       totals.rate.textContent = rate + (saved > 0 ? ' 감소' : ' 증가');
     }
     totals.time.textContent = timeSaved === 0 ? '차이 없음' : number.format(Math.abs(timeSaved)) + (timeSaved > 0 ? '시간 절약' : '시간 추가');
-    totals.limit.textContent = limit >= 0 ? won(limit) : '모델료가 0원이어도 초과';
-    totals.detail.textContent = 'AI 활용 비용은 인건비 ' + won(labor) + ', 모델 ' + won(model) + ', 추가 인프라 ' + won(infra) + '의 합입니다.';
+    totals.limit.textContent = limit >= 0 ? won(limit) : '구독료가 0원이어도 초과';
+    totals.detail.textContent = `한 건에 든 비용은 인건비 ${won(labor)}, 구독료 ${won(seatPerJob)}(월 ${won(monthlySeat)} ÷ ${number.format(monthlyJobs)}건), 추가 인프라 ${won(infra)}의 합입니다.`;
     const scale = Math.max(baseline, assisted, 1);
-    const amounts = { baseline, labor, model, infra };
+    const amounts = { baseline, labor, model: seatPerJob, infra };
     for (const bar of chart.querySelectorAll('[data-bar]')) {
       bar.style.width = (amounts[bar.dataset.bar] / scale * 100) + '%';
     }
