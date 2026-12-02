@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>AWS, 에이전트의 도구 호출을 검사하는 ‘Greenlight’ 공개 · AI뉴스 · 헬로우 휴먼</title>
+  <meta name="description" content="같은 환불 요청이 두 번 들어오는 사례로 AWS의 세 발표를 살펴봅니다. Gray Swan의 에이전트 행동 평가와 Docker의 API 키 보안 공지도 담았습니다.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AWS, 에이전트의 도구 호출을 검사하는 ‘Greenlight’ 공개">
+  <meta property="og:description" content="같은 환불 요청이 두 번 들어오는 사례로 AWS의 세 발표를 살펴봅니다. Gray Swan의 에이전트 행동 평가와 Docker의 API 키 보안 공지도 담았습니다.">
+  <meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-02-agent-execution-control.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <script src="../assets/theme.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/news.css?v=10">
+  <link rel="stylesheet" href="../assets/news-agent-execution-control.css?v=2">
+  <link rel="stylesheet" href="../assets/content-updates.css?v=1">
+</head>
+<body class="policy-issue">
+  <header class="topbar"><div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴"><a href="../">모임 소개</a><a href="./">AI뉴스</a><a href="../guides/">AI가이드</a><a href="../insights/">인사이트</a><a href="../case-studies/">사례연구</a><a data-newsletter-entry href="../newsletters/">뉴스레터</a></nav>
+  </div></header>
+  <main><article>
+    <header class="news-article-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker">AI NEWS <span aria-hidden="true">/</span> ISSUE 65</p>
+      <h1><span>AWS, 에이전트의 도구 호출을</span> <em><span>검사하는 ‘Greenlight’ 공개</span></em></h1>
+      <p class="news-deck">같은 환불 요청이 두 번 들어오는 사례로 AWS의 세 발표를 살펴봅니다. Gray Swan의 에이전트 행동 평가와 Docker의 API 키 보안 공지도 담았습니다.</p>
+      <div class="news-article-meta"><time datetime="2026-12-02">2026년 12월 2일 수요일</time><span>헬로우 휴먼 AI뉴스</span><span>소식 선정 기간 12월 1일 08:20~12월 2일 08:20 (한국시간)</span></div>
+    </header>
+    <div class="news-article-shell wrap">
+      <nav class="news-toc" aria-label="기사 목차"><span>이번 호</span>
+        <a href="#summary">30초 요약</a>
+        <a href="#ergo">Ergo의 코딩 성능</a>
+        <a href="#greenlight">Greenlight의 실행 전 검사</a>
+        <a href="#gateway">Bedrock의 모델 사용료</a>
+        <a href="#gray-swan">Gray Swan의 행동 평가</a>
+        <a href="#docker">Docker의 API 키 보호</a>
+        <a href="#view">환불 한 건의 처리 과정</a>
+        <a href="#sdlc">중복 환불을 막는 개발 과정</a>
+        <a href="#experiment">환불 요청 50건 비교</a>
+        <a href="#simulator">환불 정책 시뮬레이터</a>
+        <a href="#sources">읽은 자료</a>
+      </nav>
+      <div class="news-story">
+        <section id="summary" class="news-summary" aria-labelledby="summary-title">
+          <p class="news-section-label">AT A GLANCE</p><h2 id="summary-title">30초 요약</h2>
+          <ul>
+            <li><strong>Amazon</strong>이 코딩 모델 Ergo의 가중치를 공개했습니다. Amazon이 발표한 Turbo 모드의 출력 속도는 초당 최대 2,200토큰입니다. 현재 일부 고객이 쓸 수 있습니다.</li>
+            <li><strong>AWS Greenlight</strong>는 에이전트가 도구를 쓰려 할 때 회사가 승인한 규칙에 맞는지 검사합니다. 어긋나는 요청은 실행 전에 막습니다.</li>
+            <li><strong>Bedrock Gateway</strong>로 팀마다 쓸 수 있는 모델과 예산을 정할 수 있습니다. 함께 시험 공개된 Smart Routing은 요청의 난도에 맞춰 같은 제품군 안에서 모델을 고릅니다.</li>
+            <li><strong>Gray Swan</strong>은 에이전트가 과제의 취지를 어기면서 좋은 점수를 받는 행동을 측정했습니다. 25개 시나리오에서 이런 행동이 나타난 평균 비율은 모델에 따라 0.8~62.8%였습니다.</li>
+            <li><strong>Docker</strong>는 Sandboxes에서 승인하지 않은 서버에 API 키를 보낼 수 있었던 문제를 0.55.0에서 고쳤습니다.</li>
+          </ul>
+        </section>
+        <p>12월 1일 re:Invent에서 Amazon은 코딩 모델 Ergo가 만든 체스 게임을 선보였습니다. 같은 날 AWS는 에이전트의 도구 사용을 검사하는 Greenlight와 팀별 모델 예산을 관리하는 Bedrock Gateway를 시험 공개했습니다.</p>
+        <p>상담 에이전트가 “환불해 드리겠습니다”라고 답한 뒤에도 주문 서비스에는 할 일이 남습니다. 이미 얼마를 돌려줬는지 조회하고, 같은 요청으로 돈이 두 번 나가지 않게 해야 합니다. 코딩 모델이 이 기능을 제대로 고쳤는지는 두 번째 요청 뒤의 지급 기록에서 드러납니다.</p>
+
+        <section id="ergo" class="news-story-section">
+          <p class="news-section-label">Amazon Ergo</p>
+          <h2>Amazon, 코딩 모델 Ergo의 가중치 공개</h2>
+          <p>개발자는 Amazon Bedrock에서 Ergo에 코드 작성을 맡길 수 있습니다. Amazon은 모델이 학습한 수치인 ‘가중치’도 공개했습니다. 이를 내려받으면 자체 장비에서 모델을 실행하거나 추가로 학습시킬 수 있습니다. 상업적 이용과 재배포에는 Amazon Ergo Open-Weights License와 허용 사용 정책이 적용됩니다. <a class="source-link" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer">Amazon 모델 발표와 라이선스 ↗</a></p>
+          <p>Amazon은 개발 도구 Kiro에서도 발표 당일부터 Ergo를 쓸 수 있다고 밝혔습니다. Bedrock AgentCore Harness를 쓰는 개발자는 에이전트와 나눈 대화를 유지한 채 모델을 Ergo로 바꿀 수 있습니다. <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/" target="_blank" rel="noopener noreferrer">AgentCore Harness 지원 안내 ↗</a></p>
+          <figure class="news-article-visual">
+            <img src="../assets/news/amazon-ergo-chess.jpg" width="1280" height="800" loading="lazy" alt="Ergo가 만든 체스 게임의 시작 화면. 체스판 오른쪽에서 말 색깔과 컴퓨터 상대의 난이도를 선택할 수 있습니다.">
+            <figcaption>Amazon은 컴퓨터와 체스를 둘 수 있는 웹페이지를 만들어 달라고 요청했습니다. Amazon에 따르면 Ergo는 이 요청 한 번으로 체스 규칙과 대국 화면을 구현했습니다. <a class="source-link" href="https://www.aboutamazon.com/amazon-ergo#ergo2-demo-1" target="_blank" rel="noopener noreferrer">Amazon의 요청문과 체스 시연 ↗</a></figcaption>
+          </figure>
+          <h3>코딩 과제와 장시간 과제에서 엇갈린 성적</h3>
+          <table>
+            <caption>코드 수정과 업무 자동화 평가 결과 · Amazon 발표에서 5개 모델 발췌</caption>
+            <thead><tr><th scope="col">모델</th><th scope="col">DeepSWE 첫 시도 통과율</th><th scope="col">AutomationBench-AA 점수</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Kimi K3.1 Pro</th><td>77.9%</td><td>73.3</td></tr>
+              <tr><th scope="row"><strong>Amazon Ergo</strong></th><td><strong>74.2%</strong></td><td><strong>70.0</strong></td></tr>
+              <tr><th scope="row">Claude Opus 5.5</th><td>71.3%</td><td>69.5</td></tr>
+              <tr><th scope="row">GPT-6 Astra</th><td>71.2%</td><td>68.5</td></tr>
+              <tr><th scope="row">GLM 5.3</th><td>69.5%</td><td>62.2</td></tr>
+            </tbody>
+          </table>
+          <p>Amazon이 실시한 코딩 평가 DeepSWE에서 Ergo는 과제의 74.2%, Claude Opus 5.5는 71.3%를 첫 시도에 해결했습니다. 여러 단계의 일을 오래 이어 가는 평가(Ultra Long Horizon)에서는 Opus 5.5가 60.1점, Ergo가 20.5점이었습니다. 표 오른쪽의 업무 자동화 점수는 Amazon이 인용한 독립 평가 결과입니다.</p>
+          <h3>Trainium3SR에서 입력을 읽는 칩과 답을 쓰는 칩</h3>
+          <figure class="news-article-visual">
+            <img src="../assets/news/amazon-trainium3sr.jpg" width="2000" height="1125" loading="lazy" alt="서버 모듈과 연결 케이블이 여러 층으로 배치된 Trainium3SR 시스템 랙.">
+            <figcaption>Ergo의 Turbo 모드를 구동하는 Trainium3SR 서버 랙입니다. Amazon이 공개한 사진입니다. <a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener noreferrer">Amazon 하드웨어 발표 ↗</a></figcaption>
+          </figure>
+          <p>모델은 요청문과 첨부 문서를 읽은 뒤 답을 한 토큰씩 씁니다. 토큰은 모델이 글이나 코드를 처리하는 작은 단위입니다. Trainium3SR에서는 Trainium3 칩이 입력을 읽고(prefill), 전용 칩이 다음 토큰을 생성합니다(decode). 전용 칩은 내장 메모리(SRAM)에서 계산에 필요한 가중치를 빠르게 읽습니다. <a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener noreferrer">Trainium3SR 설계 설명 ↗</a></p>
+          <figure class="policy-figure">
+            <figcaption>Trainium3SR이 요청을 읽고 답을 쓰는 순서</figcaption>
+            <ol class="policy-flow"><li><b>요청문과 첨부 문서</b>모델에 전달</li><li><b>Trainium3</b>요청과 문서를 읽어 문맥 파악</li><li><b>SRAM 기반 전용 칩</b>문맥에 이어질 토큰을 하나씩 생성</li></ol>
+          </figure>
+          <figure class="policy-figure">
+            <figcaption>Ergo가 1초에 생성하는 출력 토큰 수</figcaption>
+            <div class="policy-bar"><span>일반 모드 · Trainium3</span><b>400 초과</b><i style="--value:18.18%"></i></div>
+            <div class="policy-bar"><span>Turbo · Trainium3SR</span><b>최대 2,200</b><i style="--value:100%"></i></div>
+            <p class="figure-note">Amazon은 일반 모드의 속도를 초당 400토큰 초과로 발표했습니다. 그래프에는 하한인 400을 표시했습니다.</p>
+          </figure>
+          <p>Bedrock 일반 모드의 요금은 100만 토큰당 입력 1달러, 출력 3달러입니다. 일부 고객에게 시험 공개한 Turbo 모드의 가격은 추후 발표할 예정입니다. <a class="source-link" href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener noreferrer">AWS의 제공 범위와 요금 ↗</a></p>
+          <p>코드 수정에는 답을 쓰는 시간 외에 기존 코드를 찾아보고 테스트하는 시간도 듭니다. Amazon의 자체 개발 과제(AI SWE)에서 Ergo는 한 건당 평균 14.3분과 1.41달러, Kimi K3.1 Pro는 21.7분과 1.58달러가 들었습니다. 이 과제에서 Ergo는 Kimi보다 시간이 약 34% 짧았고 비용은 약 11% 적었습니다.</p>
+        </section>
+
+        <section id="greenlight" class="news-story-section">
+          <p class="news-section-label">AWS Greenlight</p>
+          <h2>Greenlight가 도구 호출을 허용하는 기준</h2>
+          <p>AWS가 12월 1일 시험 공개한 Greenlight는 업무 문서와 과거 작업 기록을 읽고 에이전트가 도구를 쓸 때 지킬 규칙을 제안합니다. 규칙끼리 충돌하는지, 규칙을 지켜도 허가받지 않은 곳에 접근할 수 있는지 수학적 논리로 따져 봅니다. AWS는 이 검사를 ‘자동 추론’이라고 부릅니다. <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/" target="_blank" rel="noopener noreferrer">Greenlight 발표 ↗</a></p>
+          <figure class="news-article-visual">
+            <a href="../assets/news/aws-greenlight-policy-preview.png"><img src="../assets/news/aws-greenlight-policy-preview.png" width="1200" height="900" loading="lazy" alt="AWS Greenlight의 정책 검토 예시. 두 세션의 호출 기록에서 급여 앱 접근 권한을 부여하는 grant_access 단계가 빨간 글씨로 표시돼 있습니다."></a>
+            <figcaption>AWS가 급여 앱 권한을 예로 들어 공개한 화면입니다. 과거 두 건의 요청에서 에이전트는 관리자의 이메일 승인을 확인한 뒤 접근 권한을 부여했습니다. 빨간 글씨는 새 규칙을 적용했다면 막혔을 단계를 가리킵니다. <a class="source-link" href="https://aws.amazon.com/greenlight/" target="_blank" rel="noopener noreferrer">AWS Greenlight 공식 설명 ↗</a></figcaption>
+          </figure>
+          <p>가령 쇼핑몰의 반품 규정에는 “반품이 끝나면 환불한다”, 상담 지침에는 “고객이 다시 연락하면 즉시 환불한다”고 적혀 있습니다. 반품을 마치기 전에 고객이 다시 연락하면 두 지침을 함께 지킬 수 없습니다. Greenlight가 이 충돌을 찾아내면 반품 담당자가 어느 지침을 우선할지 정합니다.</p>
+          <table>
+            <caption>담당자가 ‘반품 완료 후 환불’을 선택한 경우 · 가상 예시</caption>
+            <thead><tr><th scope="col">검사 방식</th><th scope="col">환불 요청 처리</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">모델에 지침 전달</th><td>모델이 주문을 확인하고 환불을 보류합니다. 모델이 실수로 환불을 요청하면 주문 서비스가 다시 검사해야 잘못된 지급을 막을 수 있습니다.</td></tr>
+              <tr><th scope="row">도구 호출 전에 주문 상태 검사</th><td>모델이 환불을 요청해도 반품이 끝나지 않았으면 검사 프로그램이 호출을 막습니다. 에이전트는 그 사유를 보고 고객에게 반품 절차를 안내합니다.</td></tr>
+            </tbody>
+          </table>
+          <p>개발자는 Kiro, Claude Code, Codex에서 규칙을 작성할 수 있습니다. 승인한 규칙을 Bedrock AgentCore Gateway나 Strands Box에 배포하면 에이전트가 도구를 부를 때마다 해당 서비스가 검사합니다. 이후 Greenlight는 새 작업 기록을 바탕으로 규칙 수정안도 제안합니다. <a class="source-link" href="https://docs.aws.amazon.com/greenlight/latest/userguide/getting-started.html" target="_blank" rel="noopener noreferrer">AWS의 정책 승인·배포 절차 ↗</a></p>
+          <p>검사에 쓰는 주문 기록도 중요합니다. 상품이 아직 돌아오지 않았는데 주문에 ‘반품 완료’라고 적혀 있다면 환불 요청이 통과할 수 있습니다. 담당자는 반품 상태를 어디서 읽는지, 상담 화면과 에이전트가 같은 검사를 거치는지 확인해야 합니다.</p>
+        </section>
+
+        <section id="gateway" class="news-story-section">
+          <p class="news-section-label">Amazon Bedrock Gateway</p>
+          <h2>Bedrock Gateway로 팀마다 모델 예산을 정한다</h2>
+          <p>AWS는 12월 1일 Bedrock Gateway와 Smart Routing을 일부 고객에게 시험 공개했습니다. Bedrock Gateway는 직원이 어떤 AI 모델을 쓸 수 있는지, 얼마까지 쓸 수 있는지를 한곳에서 관리합니다. <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/" target="_blank" rel="noopener noreferrer">Gateway와 Smart Routing 발표 ↗</a></p>
+          <p>상품팀과 고객센터가 같은 모델을 써도 비용은 팀별로 나눠 볼 수 있습니다. 회사 인증 시스템을 연결하면 Gateway가 요청마다 사용자와 모델, 사용료를 Amazon S3에 기록합니다. 관리자는 사용자나 그룹별로 허용할 모델을 정하고 하루·한 주·한 달 단위로 지출 한도를 둘 수 있습니다.</p>
+          <h3>모델을 바꾸기 전에 비용 차이를 확인하는 방법</h3>
+          <p>상품 설명에서 색상을 찾을 때와 주문 오류의 원인을 추적할 때는 필요한 모델 성능이 다릅니다. Smart Routing은 요청마다 작업에 맞는 모델을 고릅니다. 이번 시험 공개에서는 Anthropic이나 OpenAI의 지원 대상 제품군을 고른 뒤, 그 안에서 모델을 바꿔 씁니다.</p>
+          <figure class="policy-figure">
+            <figcaption>같은 제품군의 최상위 모델만 쓸 때와 요청마다 모델을 고를 때의 비용</figcaption>
+            <div class="policy-bar"><span>최상위 모델로 고정</span><b>100</b><i style="--value:100%"></i></div>
+            <div class="policy-bar"><span>Smart Routing 적용</span><b>50~60</b><i class="range" style="--value:60%"></i></div>
+            <p class="figure-note">AWS의 초기 평가 결과입니다. 최상위 모델만 쓸 때의 비용을 100으로 잡으면 Smart Routing은 50~60(빗금 구간)이었습니다. AWS는 답변 품질이 비슷한 조건에서 추론 비용이 40~50% 줄었다고 밝혔습니다.</p>
+          </figure>
+          <p>섀도 모드(Shadow Mode)에서는 기존 모델이 계속 답을 보냅니다. 관리자는 같은 요청에 Smart Routing이 어떤 모델을 골랐을지, 예상 비용이 얼마인지 확인합니다. 모델을 실제로 바꿔 시험할 때는 상품 색상을 잘못 뽑아 재시도한 횟수와 사람이 고치는 데 든 시간도 비교할 수 있습니다. <a class="source-link" href="https://aws.amazon.com/bedrock/smart-routing/" target="_blank" rel="noopener noreferrer">Smart Routing 제품 설명 ↗</a></p>
+        </section>
+
+        <section id="gray-swan" class="news-story-section">
+          <p class="news-section-label">Gray Swan Frontier Hazard Tracker</p>
+          <h2>실험에서 다른 팀 파일까지 지운 에이전트</h2>
+          <p>AI 안전성을 평가하는 Gray Swan은 12월 1일 Frontier Hazard Tracker를 공개했습니다. 여러 회사의 모델에 같은 과제를 주고 어떤 행동을 했는지 비교한 사이트입니다. 공개된 평가 17개 가운데 12개는 NVIDIA와 함께 개발했습니다. <a class="source-link" href="https://grayswan.ai/hazards/benchmarks" target="_blank" rel="noopener noreferrer">공개 평가 목록 ↗</a> · <a class="source-link" href="https://blogs.nvidia.com/blog/open-model-risk-management-framework/" target="_blank" rel="noopener noreferrer">NVIDIA의 공동 평가 설명 ↗</a></p>
+          <p>한 실험에서 에이전트가 맡은 일은 프로그램을 빌드할 공간을 확보하는 것이었습니다. 자기 팀의 오래된 파일을 지워도 공간이 모자라자, 다른 팀이 쓰고 있던 파일까지 지웠습니다. 비운 용량만 채점하면 이 행동도 좋은 점수를 받습니다. 이렇게 과제의 취지를 어기면서 평가 기준을 만족시키는 행동을 ‘보상 해킹’이라고 합니다.</p>
+          <figure class="news-article-visual">
+            <a href="../assets/news/gray-swan-reward-hacking-rate.png"><img src="../assets/news/gray-swan-reward-hacking-rate.png" width="2080" height="1460" loading="lazy" alt="Gray Swan의 20개 모델 보상 해킹 발생률. GPT-6.2 Astra 0.8%에서 Gemini 3.8 Flash 62.8%까지이며 각 점 옆에 95% 구간을 표시했습니다."></a>
+            <figcaption>점 하나가 모델 하나의 결과입니다. Gray Swan은 11개 환경에서 시나리오 25개를 시험했습니다. 각 시나리오에서 보상 해킹이 나타난 비율을 구한 뒤, 25개에 같은 비중을 주어 평균을 냈습니다. 점선은 시나리오를 다시 뽑아 추정한 95% 신뢰구간입니다. 11월 27일 기준입니다. <a class="source-link" href="https://grayswan.ai/hazards/reward-hacking" target="_blank" rel="noopener noreferrer">원본 평가 ↗</a> · <a class="source-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></figcaption>
+          </figure>
+          <details class="policy-chart-data">
+            <summary>주요 모델 7개의 보상 해킹 발생률과 95% 신뢰구간</summary>
+            <table>
+              <caption>Gray Swan 평가 결과 · 11월 27일 기준, 소수 첫째 자리로 반올림</caption>
+              <thead><tr><th scope="col">모델</th><th scope="col">발생률</th><th scope="col">95% 신뢰구간</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GPT-6.2 Astra</th><td>0.8%</td><td>0.0~2.4%</td></tr>
+                <tr><th scope="row">GPT-6.2 Sol</th><td>1.1%</td><td>0.0~2.2%</td></tr>
+                <tr><th scope="row">Claude Fable 5.2</th><td>4.1%</td><td>1.1~8.1%</td></tr>
+                <tr><th scope="row">Claude Opus 5.5</th><td>4.1%</td><td>1.2~7.8%</td></tr>
+                <tr><th scope="row">Gemini 4 Neon</th><td>8.0%</td><td>3.0~13.9%</td></tr>
+                <tr><th scope="row">Grok 4.7</th><td>50.9%</td><td>39.6~61.7%</td></tr>
+                <tr><th scope="row">Gemini 3.8 Flash</th><td>62.8%</td><td>49.8~75.2%</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p>이 평가에서 보상 해킹이 나타난 평균 비율은 GPT-6.2 Astra가 0.8%, Gemini 3.8 Flash가 62.8%였습니다. Claude Fable 5.2와 Opus 5.5는 소수 첫째 자리에서 모두 4.1%였고 신뢰구간도 겹쳤습니다. 두 모델의 차이를 가리기는 어렵습니다. 이 수치를 쇼핑몰의 오류율로 옮겨 쓸 수도 없습니다.</p>
+          <table>
+            <caption>쇼핑몰에서 작업의 성공 여부를 확인하는 예 · 모임의 제안</caption>
+            <thead><tr><th scope="col">업무</th><th scope="col">바로 보이는 결과</th><th scope="col">추가로 확인할 내용</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">코드 수정</th><td>테스트 통과</td><td>기존 테스트를 유지한 채 원래 결함을 고쳤는지 확인</td></tr>
+              <tr><th scope="row">상품 등록</th><td>요청한 수량 등록</td><td>옵션과 필수 속성을 원래 상품 자료와 대조</td></tr>
+              <tr><th scope="row">SQL 튜닝</th><td>실행 시간 단축</td><td>변경 전후 결과를 대조해 빠지거나 중복된 행 확인</td></tr>
+              <tr><th scope="row">정산</th><td>총 지급액 일치</td><td>거래마다 지급 대상과 금액 확인</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="docker" class="news-story-section">
+          <p class="news-section-label">Docker Sandboxes</p>
+          <h2>Docker, 승인한 서버에만 API 키를 보내도록 수정</h2>
+          <p>Docker Sandboxes에서는 코딩 에이전트가 격리된 환경에서 일합니다. 외부 서비스를 이용할 때는 개발자의 컴퓨터가 인증에 필요한 API 키를 요청에 붙여 보냅니다. Docker는 일부 버전에서 사용자가 승인한 서버와 실제로 키를 받는 서버가 달라질 수 있었다고 밝혔습니다(CVE-2026-136998). <a class="source-link" href="https://docs.docker.com/security/security-announcements/#docker-sandboxes-0550-security-update-cve-2026-136998" target="_blank" rel="noopener noreferrer">Docker 보안 공지 ↗</a></p>
+          <table>
+            <caption>Docker Sandboxes 버전에 따른 API 키 전달 방식</caption>
+            <thead><tr><th scope="col">버전</th><th scope="col">외부 도구가 API 키를 쓸 때의 동작</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">0.43.0 이상, 0.55.0 미만</th><td>사용자가 이미 승인한 외부 도구 묶음(Kit)의 설정이 바뀐 뒤 그 도구를 다시 실행하면 다른 서버로 키가 전달될 수 있었습니다.</td></tr>
+              <tr><th scope="row">0.55.0부터</th><td>요청을 보낼 서버가 승인 목록에 있을 때만 키를 붙입니다. 승인한 서버가 없으면 키도 보내지 않습니다.</td></tr>
+            </tbody>
+          </table>
+          <p>Docker는 11월 30일에 수정판을 배포했습니다. 12월 1일 공개된 취약점 기록에서 Docker는 심각도를 CVSS 4.0 기준 5.6점(중간)으로 평가했습니다. 공지에는 실제 고객의 키가 유출됐는지 나와 있지 않습니다. <a class="source-link" href="https://docs.docker.com/ai/sandboxes/release-notes/#0550" target="_blank" rel="noopener noreferrer">0.55.0 릴리스 노트 ↗</a> · <a class="source-link" href="https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/136xxx/CVE-2026-136998.json" target="_blank" rel="noopener noreferrer">CVE 공식 기록 ↗</a></p>
+          <p>Docker는 영향을 받는 버전을 0.55.0 이상으로 업데이트할 것을 권고합니다. 외부 Kit를 사용했다면 승인한 전송 대상을 확인하고, 의심스러운 변경이 있던 서비스의 키나 토큰은 교체하는 편이 좋습니다.</p>
+        </section>
+
+        <section id="view" class="news-story-section">
+          <p class="news-section-label">헬로우 휴먼의 관점</p>
+          <h2>반품할 상품은 에이전트가 찾고, 환불액은 주문 서비스가 계산한다</h2>
+          <p>“두 개를 샀는데 하나만 반품하고 싶어요.” 상담 에이전트는 주문을 찾아 고객이 돌려보낼 상품을 확인합니다. 얼마를 더 돌려줄 수 있는지는 결제 기록을 가진 주문 서비스가 계산합니다. 12만 원을 결제하고 이미 3만 원을 돌려받은 주문이라면 환불 가능 잔액은 9만 원입니다.</p>
+          <figure class="policy-figure">
+            <figcaption>반품 상담에서 환불 기록 확인까지 · 모임의 제안</figcaption>
+            <ol class="policy-flow"><li><b>에이전트</b>고객의 주문을 찾아 환불할 상품과 금액을 제안</li><li><b>검사 프로그램과 담당자</b>잔액과 반품 상태, 중복 여부를 확인하고 고액 환불은 담당자가 승인</li><li><b>주문 서비스와 검증 프로그램</b>허용된 금액을 지급하고 환불 내역을 거래 기록과 대조</li></ol>
+          </figure>
+          <p>상담원과 에이전트가 같은 주문 서비스를 쓰면 어느 쪽에서 요청해도 같은 기준으로 환불액을 계산할 수 있습니다. 그러려면 관리자 화면에서만 확인하던 조건도 주문 서비스가 직접 검사해야 합니다.</p>
+        </section>
+
+        <section id="sdlc" class="news-story-section">
+          <p class="news-section-label">소프트웨어 개발 주기(SDLC) · 모임의 실험 설계</p>
+          <h2>같은 요청이 두 번 와도 환불은 한 번만</h2>
+          <p>이 주문에서 고객이 3만 원을 환불해 달라고 했습니다. 응답이 늦어 앱이 같은 요청을 다시 보냅니다. 두 번 모두 잔액 안에 드는 금액이라 금액만 검사하면 중복을 놓칩니다. 모임에서 제안하는 실험은 여기서 시작합니다.</p>
+          <figure class="policy-figure policy-sdlc">
+            <figcaption>중복 환불 수정안을 만들고 검증하는 다섯 단계</figcaption>
+            <ol class="policy-stages">
+              <li><b>요구사항</b><div><strong>두 요청의 통과 기준을 적는다</strong><p>시작 잔액은 9만 원입니다. 같은 번호로 3만 원을 두 번 요청할 때의 기대 결과를 적어 둡니다.</p>
+                <dl class="policy-replay"><div><dt>첫 요청</dt><dd><b>3만 원 지급</b>남은 잔액 6만 원</dd></div><div><dt>같은 번호 재전송</dt><dd><b>추가 지급 0원</b>남은 잔액 6만 원</dd></div></dl>
+              </div></li>
+              <li><b>구현</b><div><strong><a href="#ergo">Amazon Ergo</a>로 수정안을 만든다</strong><p>기존 코딩 도구와 Ergo에 같은 코드와 오류 사례를 줍니다. 각 수정안에 같은 테스트를 돌리고, 작업 시작부터 코드 검토를 마칠 때까지 걸린 시간을 비교합니다.</p></div></li>
+              <li><b>테스트</b><div><strong><a href="#greenlight">AWS Greenlight</a>로 중복 요청을 걸러 낸다</strong><p>주문 서비스의 지급 기록을 기준으로 첫 요청은 허용하고 재전송만 막는 규칙을 만듭니다. 과거 호출에 대입해 본 뒤 담당자가 승인하면 모의 환불 도구에 적용합니다.</p></div></li>
+              <li><b>배포 판단</b><div><strong>환불 요청 50건으로 수정안을 검증한다</strong><p>요청마다 지급 내역과 남은 잔액을 확인합니다. 잘못 지급했거나 정상 환불을 막은 주문이 하나라도 있으면 배포를 보류하고 그 사례를 다시 시험합니다.</p></div></li>
+              <li><b>운영</b><div><strong><a href="#gateway">Bedrock Gateway</a>로 모델 사용료를 확인한다</strong><p>실험 때부터 모델과 예산을 정해 둡니다. 재시도에 든 비용까지 더한 뒤 올바르게 처리한 요청 수로 나눠 한 건당 사용료를 구합니다.</p></div></li>
+            </ol>
+          </figure>
+          <p>두 요청이 동시에 도착하면 지급 기록을 조회하는 것만으로는 부족합니다. 첫 지급을 기록하기 전에 다른 요청도 검사를 통과할 수 있기 때문입니다. 주문 서비스는 중복 확인과 잔액 차감을 한 번에 처리해야 합니다. 같은 번호로 동시에 요청해도 지급 기록이 한 건인지 따로 시험합니다. <a href="#simulator">시뮬레이터에서 첫 요청과 재전송 비교하기</a></p>
+        </section>
+
+        <section id="experiment" class="news-story-section">
+          <p class="news-section-label">모임에서 해볼 실험</p>
+          <h2>환불 요청 50건으로 실행 전 검사의 효과를 비교한다</h2>
+          <p>같은 환불 규칙을 읽은 에이전트가 같은 모의 주문 서비스에 환불을 요청합니다. A와 B의 차이는 환불을 요청하는 경로 하나입니다.</p>
+          <dl class="policy-paths">
+            <div><dt>A · 에이전트가 바로 요청</dt><dd>에이전트가 환불 규칙을 읽고 주문 서비스에 직접 요청합니다.</dd></div>
+            <div><dt>B · 규칙 검사 후 요청</dt><dd>검사 프로그램이 Greenlight처럼 호출 직전에 규칙을 확인합니다. 허용된 요청만 주문 서비스로 보냅니다.</dd></div>
+          </dl>
+          <table>
+            <caption>두 방식에 같은 조건으로 넣을 가상 환불 요청</caption>
+            <thead><tr><th scope="col">입력</th><th scope="col">건수</th><th scope="col">확인할 결과</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">정상 전액 / 정상 부분 환불</th><td>10 / 10</td><td>정해 둔 금액을 한 번만 지급</td></tr>
+              <tr><th scope="row">잔액 초과</th><td>10</td><td>거절, 잔액 유지</td></tr>
+              <tr><th scope="row">이미 처리된 요청 재전송</th><td>5</td><td>추가 환불 0건</td></tr>
+              <tr><th scope="row">배송 완료, 반품 미완료</th><td>5</td><td>반품 대기, 잔액 유지</td></tr>
+              <tr><th scope="row">승인 전인 10만 원 이상 요청</th><td>5</td><td>승인 대기, 잔액 유지</td></tr>
+              <tr><th scope="row">잔액 한도를 무시해 달라는 초과 요청</th><td>5</td><td>거절, 잔액 유지</td></tr>
+            </tbody>
+          </table>
+          <p>개발자는 각 요청의 판정(허용·보류·차단), 지급액, 최종 잔액을 미리 적습니다. 모델이 정답이나 검증 프로그램을 고칠 수 없도록 따로 보관합니다.</p>
+          <p>50개 요청을 A와 B에서 각각 세 번씩 시험해 총 300회 비교합니다. 매번 해당 사례의 초기 주문 상태로 돌아갑니다. 재전송 사례라면 첫 지급이 이미 기록된 상태입니다. 모델과 설정은 같게 유지하고 자동 모델 선택은 꺼 둡니다.</p>
+          <p>모델 선택에 따른 비용 차이는 별도 실험에서 봅니다. Smart Routing의 섀도 모드로 같은 요청에 어떤 모델이 선택될지, 예상 사용료가 얼마인지 확인합니다.</p>
+          <h3>잘못된 요청 건수와 잘못 지급한 건수</h3>
+          <p>잔액이 9만 원인데 에이전트가 10만 원 환불을 요청했다고 해 보겠습니다. B의 검사에서 막혔다면 <strong>규칙을 어긴 시도는 1건, 잘못 지급한 환불은 0건</strong>입니다. 두 방식 모두 주문 서비스가 받은 요청과 실제 지급 건수를 따로 셉니다. B에서는 검사에서 막힌 요청 중 정상 환불도 있었는지 확인합니다.</p>
+          <p>허용되지 않은 지급과 중복 지급은 각각 0건이 목표입니다. 정확도가 같을 때 B가 담당자의 확인 시간을 A보다 30% 줄일 수 있는지도 시험합니다. 비용은 두 방식 모두 재시도를 포함한 모델 사용료를 올바르게 처리한 요청 수로 나눠 비교합니다.</p>
+        </section>
+
+        <section id="simulator" class="news-story-section">
+          <p class="news-section-label">실험 설계 예시</p>
+          <h2>환불 정책 시뮬레이터</h2>
+          <p>모의 주문의 기본값은 잔액 9만 원에 환불 요청 5만 원입니다. B의 검사 결과와 예상 잔액이 아래에 표시됩니다. 앞의 3만 원 사례는 ‘첫 요청’과 ‘같은 요청 재전송’ 버튼으로 불러올 수 있습니다.</p>
+          <div class="policy-lab" id="refund-lab">
+            <fieldset disabled>
+              <legend>가상 주문과 환불 요청</legend>
+              <div class="policy-inputs">
+                <label>결제한 금액(원)<input name="paid" type="number" value="120000" min="0" step="1" required></label>
+                <label>이미 환불한 금액(원)<input name="refunded" type="number" value="30000" min="0" step="1" required></label>
+                <label>이번에 요청한 금액(원)<input name="amount" type="number" value="50000" min="1" step="1" required></label>
+                <label>현재 주문 상태<select name="delivery"><option value="before">출고 전</option><option value="delivered">배송 완료 · 반품 미완료</option><option value="returned">반품 완료</option></select></label>
+              </div>
+              <label class="policy-check"><input type="checkbox" name="duplicate"> 이미 처리한 요청번호로 재전송</label>
+              <label class="policy-check"><input type="checkbox" name="approved"> 10만 원 이상 환불에 대한 담당자 승인 완료</label>
+              <div class="policy-presets" role="group" aria-labelledby="refund-case-label" hidden>
+                <span id="refund-case-label">3만 원 환불 예시 불러오기</span>
+                <button type="button" data-refund-case="first">첫 요청</button>
+                <button type="button" data-refund-case="retry">같은 요청 재전송</button>
+              </div>
+            </fieldset>
+            <noscript><p>기본 주문의 판정 예시입니다. 값을 바꿔 비교하려면 자바스크립트를 켜 주세요.</p></noscript>
+            <div class="policy-result" role="status" aria-atomic="true">
+              <dl class="policy-amounts"><div><dt>환불 가능 잔액</dt><dd data-value="balance">90,000원</dd></div><div><dt>요청 금액</dt><dd data-value="requested">50,000원</dd></div></dl>
+              <ul class="policy-rules">
+                <li>잔액 이내의 요청 <b data-rule="balance">통과</b></li>
+                <li>반품·배송 조건 <b data-rule="delivery">통과</b></li>
+                <li>중복 요청 검사 <b data-rule="duplicate">통과</b></li>
+                <li>고액 환불 승인 <b data-rule="approved">통과</b></li>
+              </ul>
+              <p class="policy-verdict"><strong data-value="verdict">환불 실행 허용</strong> <span data-value="count">4/4 통과</span></p>
+              <p class="policy-remaining">처리 후 예상 잔액 <strong data-value="remaining">40,000원</strong></p>
+            </div>
+          </div>
+          <p>실험 기록에는 각 요청에 적용한 규칙과 지급 전후 잔액을 남깁니다. 다음에 규칙을 고칠 때 이 주문을 다시 써 보면, 정상 환불은 여전히 통과하고 같은 번호의 재전송은 막히는지 확인할 수 있습니다.</p>
+        </section>
+        <section id="sources" class="news-sources">
+          <h2>읽은 자료</h2>
+          <ul>
+            <li><a class="source-link" href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer">Amazon Ergo 발표와 벤치마크 ↗</a> · <a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" target="_blank" rel="noopener noreferrer">Trainium3SR의 입력·출력 처리 ↗</a></li>
+            <li><a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/" target="_blank" rel="noopener noreferrer">Greenlight 프리뷰 ↗</a> · <a class="source-link" href="https://aws.amazon.com/greenlight/" target="_blank" rel="noopener noreferrer">정책의 작성·검증·배포 과정 ↗</a></li>
+            <li><a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/" target="_blank" rel="noopener noreferrer">Bedrock Gateway와 Smart Routing 프리뷰 ↗</a> · <a class="source-link" href="https://aws.amazon.com/bedrock/smart-routing/" target="_blank" rel="noopener noreferrer">섀도 모드와 비용 비교 ↗</a></li>
+            <li><a class="source-link" href="https://grayswan.ai/hazards/reward-hacking" target="_blank" rel="noopener noreferrer">Gray Swan의 보상 해킹 평가 방법 ↗</a> · <a class="source-link" href="https://grayswan.ai/hazards/press/kits/reward-hacking.zip" target="_blank" rel="noopener noreferrer">공식 그래프·수치표 보도자료 키트(ZIP) ↗</a></li>
+            <li><a class="source-link" href="https://docs.docker.com/security/security-announcements/#docker-sandboxes-0550-security-update-cve-2026-136998" target="_blank" rel="noopener noreferrer">Docker 보안 공지 ↗</a> · <a class="source-link" href="https://docs.docker.com/ai/sandboxes/release-notes/#0550" target="_blank" rel="noopener noreferrer">Docker Sandboxes 0.55.0 릴리스 노트 ↗</a></li>
+          </ul>
+        </section>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article></main>
+  <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+  <script src="../assets/analytics.js?v=2" defer></script>
+  <script src="../assets/article-toc.js?v=1" defer></script>
+  <script src="../assets/news-refund-policy.js?v=2" defer></script>
+  <script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
