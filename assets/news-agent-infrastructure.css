@@ -1,0 +1,178 @@
+.infra-issue {
+  --infra-teal: light-dark(#166c67, #77d3c2);
+  --infra-tint: light-dark(#e5f2ec, #18332f);
+  --infra-wait: light-dark(#9d8a70, #c5af94);
+}
+.infra-issue .news-article-header h1 {
+  max-width: none;
+  font-size: clamp(27px, 5.3vw, 62px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.infra-issue h1 > span, .infra-issue h1 > em { display: block; }
+.infra-issue .news-deck { max-width: 48rem; }
+.infra-issue .news-deck > span { display: inline-block; max-width: 100%; }
+.infra-issue .news-story { overflow-wrap: break-word; }
+.infra-issue article { word-break: keep-all; }
+.infra-issue h2, .infra-issue h3 { text-wrap: balance; }
+.infra-issue .news-story h3 { margin: 2.2rem 0 .8rem; font-size: 1.25rem; }
+.infra-issue .news-story .infra-intro-end { margin-bottom: 3.3rem; }
+.infra-issue .news-story-section > p { max-width: 46rem; }
+.infra-issue .infra-links { margin-top: 1.5rem; }
+
+.infra-diagram, .infra-bench, .infra-lab {
+  margin: 1.8rem 0;
+  padding: clamp(16px, 3.2vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.infra-diagram figcaption, .infra-bench > h4, .infra-table caption {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 750;
+  text-align: left;
+}
+.infra-route {
+  display: grid;
+  grid-template-columns: 6.8rem minmax(0, 1fr);
+  gap: .8rem;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: .85rem 0;
+}
+.infra-route > b { color: var(--infra-teal); font-size: .9rem; }
+.infra-route ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+.infra-route li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 3.3rem;
+  padding: .5rem;
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-size: .87rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.infra-route li + li::before {
+  position: absolute;
+  left: -1rem;
+  width: 1rem;
+  align-self: center;
+  color: var(--muted);
+  content: "→";
+}
+.infra-route:last-of-type li:last-child { background: var(--infra-tint); color: var(--infra-teal); font-weight: 700; }
+.infra-issue .infra-note, .infra-original figcaption {
+  margin: .9rem 0 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.65;
+}
+.infra-original { margin: 1.8rem 0; }
+.infra-original > a { display: block; cursor: zoom-in; }
+.infra-original img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.infra-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.infra-pair > div { padding: .8rem 1rem 1rem; border-top: 3px solid var(--muted); background: var(--surface-2); }
+.infra-pair > div:last-child { border-color: var(--infra-teal); background: var(--infra-tint); }
+.infra-issue .infra-pair h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.infra-pair ul { padding-left: 1.2rem; margin: .4rem 0 .8rem; font-size: .94rem; }
+.infra-pair p, .infra-cycle li { font-size: .94rem; }
+.infra-cycle { margin: 0; padding: 0 0 0 1.2rem; }
+.infra-cycle li { padding: .6rem .1rem .6rem .2rem; border-top: 1px solid var(--line); }
+.infra-cycle li::marker { font-family: var(--mono); color: var(--infra-teal); font-weight: 700; }
+.infra-cycle strong { display: inline-block; margin-right: .7rem; }
+.infra-table {
+  margin: 2rem 0 1.1rem;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .96rem;
+  line-height: 1.65;
+}
+.infra-table th, .infra-table td { padding: .7rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.infra-table thead { background: var(--surface-2); border-top: 2px solid var(--ink); font-size: .86rem; }
+.infra-table tbody th { width: 25%; font-weight: 680; }
+.infra-bench > h4 { padding-bottom: .7rem; border-bottom: 2px solid var(--ink); }
+.infra-bench .infra-original { margin: 0; }
+.infra-scores { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.infra-scores h4 { margin: 0 0 .6rem; color: var(--muted); font-size: .86rem; }
+.infra-scores dl { margin: 0; }
+.infra-scores dl > div { display: grid; grid-template-columns: minmax(8rem, 35%) 1fr; gap: .8rem; align-items: center; margin: .4rem 0; }
+.infra-scores dt { font-size: .9rem; }
+.infra-scores dd { display: grid; grid-template-columns: 1fr 3.5rem; align-items: center; gap: .4rem; margin: 0; }
+.infra-scores i { display: block; height: .46rem; border-radius: 9px; background: var(--surface-2); }
+.infra-scores i::before { content: ""; display: block; width: var(--score); height: 100%; background: var(--muted); border-radius: inherit; }
+.infra-scores dl > div:first-child i::before { background: var(--infra-teal); }
+.infra-scores dd b { text-align: right; font-size: .91rem; font-variant-numeric: tabular-nums; }
+
+.infra-lab fieldset { margin: 0 0 1.25rem; padding: 0; min-width: 0; border: 0; }
+.infra-lab legend { margin: 0 0 .65rem; padding: 0; font-weight: 750; }
+.infra-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; }
+.infra-controls > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 .5rem; }
+.infra-controls label { font-size: .92rem; }
+.infra-controls output { color: var(--infra-teal); font-family: var(--mono); font-size: .9rem; font-weight: 700; }
+.infra-controls input { grid-column: 1 / -1; min-height: 30px; margin: 0; width: 100%; accent-color: var(--infra-teal); cursor: pointer; }
+.infra-result {
+  display: grid;
+  gap: .2rem;
+  padding: 1.1rem 1.4rem;
+  border-left: 4px solid var(--infra-teal);
+  background: var(--infra-tint);
+}
+.infra-result span { color: var(--ink); font-size: .9rem; }
+.infra-result strong { color: var(--infra-teal); font-size: clamp(1.4rem, 3.9vw, 2rem); line-height: 1.35; }
+.infra-key { display: flex; flex-wrap: wrap; gap: .35rem 1rem; padding: 0; margin: 1.2rem 0; list-style: none; }
+.infra-key li { display: flex; align-items: center; gap: .35rem; font-size: .84rem; }
+.infra-key i { width: .8rem; height: .8rem; border-radius: 2px; }
+.seg-dev { background: var(--muted); }
+.seg-test { background: var(--infra-teal); }
+.seg-prep { background: var(--accent); }
+.seg-wait { background: repeating-linear-gradient(125deg, var(--surface-2) 0 3px, var(--infra-wait) 3px 5px); }
+.infra-schedule { padding: .9rem 0; border-top: 1px solid var(--line); }
+.infra-sched-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 .65rem; }
+.infra-sched-head h4 { margin: 0; font-size: 1rem; }
+.infra-sched-head strong { font-family: var(--mono); font-size: 1.1rem; }
+.infra-lanes { margin: 0; padding: 0; list-style: none; }
+.infra-lanes li { display: grid; grid-template-columns: 3rem minmax(0,1fr) 3.4rem; align-items: center; gap: .5rem; margin: .32rem 0; font-size: .83rem; }
+.infra-lanes li > b { text-align: right; font-variant-numeric: tabular-nums; }
+.infra-track { height: .77rem; display: flex; overflow: hidden; background: var(--surface-2); border-radius: 3px; }
+.infra-track i { display: block; }
+.infra-issue .infra-wait { margin: .6rem 0 0; color: var(--muted); font-size: .86rem; }
+.infra-wait b { margin-left: .3rem; color: var(--ink); }
+@media (max-width: 860px) {
+  .infra-route { grid-template-columns: 1fr; gap: .5rem; }
+}
+@media (max-width: 540px) {
+  .infra-issue .news-back { margin-bottom: 2rem; }
+  .infra-issue .news-article-meta { gap: .4rem .7rem; }
+  .infra-issue .news-article-meta span:last-child { width: 100%; }
+  .infra-issue .news-article-meta span:last-child::before { display: none; }
+  .infra-issue .news-toc { gap: .3rem .6rem; }
+  .infra-issue .news-toc a { padding: .3rem; }
+  .infra-pair, .infra-controls { grid-template-columns: 1fr; }
+  .infra-table th, .infra-table td { padding: .6rem .4rem; }
+  .infra-table tbody th { width: 28%; }
+  .infra-scores dl > div { grid-template-columns: 1fr; gap: .15rem; margin: .5rem 0; }
+  .infra-route li { font-size: .82rem; padding: .4rem .2rem; }
+}
+@media (max-width: 360px) {
+  .infra-route ol { gap: .7rem; }
+  .infra-route li + li::before { left: -.7rem; width: .7rem; }
+  .infra-issue .news-article-header h1 { font-size: 25px; }
+}

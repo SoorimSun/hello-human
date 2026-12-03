@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>AI 에이전트가 일하는 곳, 소프트웨어 실행환경의 재설계 · AI뉴스 · 헬로우 휴먼</title>
+  <meta name="description" content="Claude의 온프레미스 지원, Aurora의 데이터베이스 브랜칭, AWS Ops Agent의 운영 위험 분석, Ai2의 오픈소스 웹 에이전트">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI 에이전트가 일하는 곳, 소프트웨어 실행환경의 재설계">
+  <meta property="og:description" content="Claude의 온프레미스 지원, Aurora의 데이터베이스 브랜칭, AWS Ops Agent의 운영 위험 분석, Ai2의 오픈소스 웹 에이전트">
+  <meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-03-agent-infrastructure.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <script src="../assets/theme.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/news.css?v=10">
+  <link rel="stylesheet" href="../assets/news-agent-infrastructure.css?v=1">
+  <link rel="stylesheet" href="../assets/content-updates.css?v=1">
+</head>
+<body class="infra-issue">
+  <header class="topbar"><div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴"><a href="../">모임 소개</a><a href="./">AI뉴스</a><a href="../guides/">AI가이드</a><a href="../insights/">인사이트</a><a href="../case-studies/">사례연구</a><a data-newsletter-entry href="../newsletters/">뉴스레터</a></nav>
+  </div></header>
+  <main><article>
+    <header class="news-article-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker">AI NEWS <span aria-hidden="true">/</span> ISSUE 66</p>
+      <h1><span>AI 에이전트가 일하는 곳,</span> <em>소프트웨어 실행환경의 재설계</em></h1>
+      <p class="news-deck"><span>Claude의 온프레미스 지원,</span> <span>Aurora의 데이터베이스 브랜칭,</span> <span>AWS Ops Agent의 운영 위험 분석,</span> <span>Ai2의 오픈소스 웹 에이전트</span></p>
+      <div class="news-article-meta"><time datetime="2026-12-03">2026년 12월 3일 목요일</time><span>헬로우 휴먼 AI뉴스</span><span>소식 선정 기간 12월 2일 08:35~12월 3일 08:35 (한국시간)</span></div>
+    </header>
+    <div class="news-article-shell wrap">
+      <nav class="news-toc" aria-label="기사 목차"><span>이번 호</span>
+        <a href="#summary">30초 요약</a>
+        <a href="#claude">Claude의 추론 위치</a>
+        <a href="#aurora">Aurora의 DB 브랜치</a>
+        <a href="#ops">배포 전 위험 분석</a>
+        <a href="#molmo">MolmoWeb 2의 웹 작업</a>
+        <a href="#environment">작업별 임시 실행환경</a>
+        <a href="#experiment">12개 작업 비교 실험</a>
+        <a href="#simulator">개발환경 시뮬레이터</a>
+        <a href="#measures">실험 판정 기준</a>
+        <a href="#sources">읽은 자료</a>
+      </nav>
+      <div class="news-story">
+        <section id="summary" class="news-summary" aria-labelledby="summary-title">
+          <p class="news-section-label">AT A GLANCE</p><h2 id="summary-title">30초 요약</h2>
+          <ul>
+            <li><strong>Claude</strong>를 고객 데이터센터 안에서 실행할 수 있게 됐습니다. 고객이 공간과 전력을 제공하고 AWS가 추론 장비를 운영합니다.</li>
+            <li><strong>Aurora PostgreSQL</strong>이 작업마다 독립적인 DB를 만드는 기능을 시험 공개했습니다. 주문 테스트가 상품 테스트의 데이터를 덮어쓰는 일을 피할 수 있습니다.</li>
+            <li><strong>AWS Ops Agent</strong>의 코드 변경 위험 분석이 정식 출시됐습니다. 배포할 곳의 권한이나 경보가 변경된 코드와 맞는지 확인합니다.</li>
+            <li><strong>Ai2</strong>는 화면을 보며 웹을 조작하는 MolmoWeb 2를 공개했습니다. 연구팀이 긴 웹 과제로 평가한 결과, 27B 모델이 모든 조건을 만족한 비율은 46.0%였습니다.</li>
+          </ul>
+        </section>
+        <p>12월 2일 AWS는 개발자나 에이전트가 작업별로 데이터베이스를 따로 열어 쓸 수 있게 했습니다. 한 에이전트가 주문 이력을 바꾸는 동안 다른 에이전트는 같은 원본에서 출발해 상품 검색을 시험할 수 있습니다. 코드를 빨리 작성해도 테스트할 자리가 하나라면 두 번째 작업은 기다려야 합니다.</p>
+        <p class="infra-intro-end">에이전트에게 맡긴 일이 끝나려면 코드를 쓸 곳 외에도 데이터를 바꿔 볼 곳, 배포 전에 권한을 확인할 곳이 필요합니다. 오래된 업무 시스템에서는 사람이 쓰던 웹 화면이 유일한 입구일 수도 있습니다. 이번 네 소식은 그 과정의 서로 다른 지점에서 출발합니다. 발표일은 각 기관의 현지 날짜를 따랐습니다.</p>
+
+        <section id="claude" class="news-story-section">
+          <p class="news-section-label">AWS AI Factories</p>
+          <h2>Claude는 어디에서 요청을 처리할까</h2>
+          <p>12월 2일, AWS와 Anthropic은 기업이 자체 데이터센터에서 Amazon Bedrock을 통해 Claude를 사용할 수 있다고 발표했습니다. 전용 장비를 놓을 공간과 전력은 고객이 마련하고, 장비 설치와 운영은 AWS가 맡습니다. 기업이 직접 통제하는 시설에 시스템을 두는 방식을 온프레미스라고 합니다.</p>
+          <figure class="infra-diagram">
+            <figcaption>같은 모델 요청, 달라지는 추론 위치</figcaption>
+            <div class="infra-route"><b>외부 서비스</b><ol><li>사내 앱</li><li>외부 서비스로 요청</li><li>외부에서 Claude 추론</li></ol></div>
+            <div class="infra-route"><b>AI Factories</b><ol><li>사내 앱</li><li>Bedrock API로 요청</li><li>고객 데이터센터에서 추론</li></ol></div>
+            <p class="infra-note">입력과 답변을 어디에서 처리하는지 비교한 개념도입니다. 관리 연결은 아래 Amazon 구조도에 따로 표시돼 있습니다.</p>
+          </figure>
+          <figure class="infra-original">
+            <a href="../assets/news/agent-infrastructure-claude.jpg" aria-label="고객 데이터센터 안의 Claude 추론 장비와 바깥 AWS 리전의 관리 영역을 나눈 Amazon 구조도 큰 그림 보기"><img src="../assets/news/agent-infrastructure-claude.jpg" alt="고객 데이터센터 안의 Claude 추론 장비와 바깥 AWS 리전의 관리 영역을 나눈 Amazon 구조도" width="1600" height="900" loading="lazy"></a>
+            <figcaption>파란 영역은 AWS가 고객 시설에서 운영하는 장비입니다. 오른쪽의 상위 AWS 리전은 권한과 업데이트 등 관리 기능을 맡습니다. <a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" target="_blank" rel="noopener noreferrer">Amazon 공식 구조도 ↗</a></figcaption>
+          </figure>
+          <h3>입력과 답변은 안에, 관리 인터페이스는 리전에</h3>
+          <p>AWS는 Nitro v7과 Bedrock의 ‘Zero Operator Access’가 추론 중 서비스 운영자의 고객 데이터 접근을 제한한다고 설명합니다. AWS와 모델 제공자 모두 고객 데이터를 모델 학습에 쓰지 않는다는 설명입니다. 도입을 검토하는 팀은 사내 추론 경로와 별도로, 어느 리전에서 인증하고 외부 도구로 어떤 데이터가 나가는지 확인해야 합니다.</p>
+          <table class="infra-table">
+            <caption>고객이 제공하는 것과 AWS가 운영하는 것</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">12월 2일 발표 기준</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">모델과 도구</th><td>Opus·Sonnet·Haiku·Fable 계열. Claude Code와 Cowork도 Bedrock을 사용하도록 설정할 수 있습니다.</td></tr>
+              <tr><th scope="row">설치와 운영</th><td>고객은 공간과 전력을 제공합니다. AWS는 Trainium 또는 NVIDIA GPU 등 전용 연산 장비와 네트워크·스토리지를 운영합니다.</td></tr>
+              <tr><th scope="row">도입 비용</th><td>양측이 위치·규모·장비 구성 등을 검토한 뒤 견적을 정합니다.</td></tr>
+            </tbody>
+          </table>
+          <p>전날인 12월 1일 공개된 <strong>Claude Managed Agents for Amazon Bedrock</strong>은 에이전트가 도구를 호출하고 작업을 재시도하는 과정을 AWS가 운영하는 서비스입니다. 도구와 코드는 고객의 AWS 계정에서 실행됩니다. 14개 리전에서 프리뷰로 제공하며, 모델과 AWS 자원 사용량에 따라 과금합니다.</p>
+          <p class="infra-links"><a class="source-link" href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/" target="_blank" rel="noopener noreferrer">AI Factories 운영·비용 FAQ ↗</a> · <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/" target="_blank" rel="noopener noreferrer">Managed Agents 프리뷰 ↗</a></p>
+        </section>
+
+        <section id="aurora" class="news-story-section">
+          <p class="news-section-label">Amazon Aurora PostgreSQL</p>
+          <h2>코드 브랜치마다 테스트 DB도 하나씩</h2>
+          <p>상품 담당자가 테스트 데이터를 초기화하는 순간, 주문 담당자가 확인하던 주문 이력이 사라질 수 있습니다. 두 사람이 코드를 서로 다른 Git 브랜치에서 고쳐도 데이터베이스(DB)를 공유하면 생기는 일입니다. AWS는 12월 2일 Aurora PostgreSQL에서 개발자와 코딩 에이전트가 작업별 DB 브랜치를 만드는 기능을 프리뷰로 공개했습니다.</p>
+          <figure class="infra-diagram">
+            <figcaption>상품 속성과 주문 이력을 동시에 고친다면</figcaption>
+            <div class="infra-pair">
+              <div><h3>공유 DB</h3><ul><li>상품 작업 → 공용 DB</li><li>주문 작업 → 공용 DB</li></ul><p>어느 쪽이 데이터를 초기화해도 두 작업이 영향을 받습니다.</p></div>
+              <div><h3>작업별 DB</h3><ul><li>상품 작업 → 상품 브랜치</li><li>주문 작업 → 주문 브랜치</li></ul><p>같은 원본에서 출발해도 각 작업의 쓰기는 자기 브랜치에만 남습니다.</p></div>
+            </div>
+            <p class="infra-note">Aurora의 동작을 가상 커머스 개발에 대입한 예입니다.</p>
+          </figure>
+          <p>브랜치를 만들면 처음에는 원본의 데이터 페이지를 함께 읽습니다. 한쪽에서 값을 바꿀 때 그쪽에만 달라진 내용을 기록합니다. 이를 <strong>쓰기 시 복사(copy-on-write)</strong>라고 합니다. 개발자는 각 브랜치의 전용 접속 주소로 마이그레이션을 실행한 뒤, 다른 팀의 테스트를 기다리지 않고 결과를 확인할 수 있습니다.</p>
+          <table class="infra-table">
+            <caption>DB 브랜치의 수명과 비용</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">브랜치에서 달라지는 점</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">저장·연산</th><td>변경된 데이터만 별도로 저장합니다. 전용 서버리스 연산 자원은 유휴 상태에서 0까지 줄어듭니다.</td></tr>
+              <tr><th scope="row">접근 권한</th><td>원본의 암호화·DB 사용자·역할·마스킹 정책을 이어받습니다. 민감한 열에 어떤 정책이 설정돼 있는지 먼저 확인해야 합니다.</td></tr>
+              <tr><th scope="row">생성·삭제</th><td>콘솔·CLI·SDK·AWS MCP Server에서 만들고 관리합니다. 설정한 유효기간(TTL)이 지나면 Aurora가 삭제합니다.</td></tr>
+              <tr><th scope="row">버전·지역·요금</th><td>PostgreSQL 17 이상. 오하이오·프랑크푸르트·뭄바이에서 시험 제공합니다. 브랜칭 기능의 추가 요금 없이 사용한 연산 자원과 변경 데이터에 비용이 듭니다.</td></tr>
+            </tbody>
+          </table>
+          <p>각 브랜치에서 통과한 변경도 합치면 충돌할 수 있습니다. 최종 단계에서는 두 마이그레이션을 함께 적용해 두 기능을 다시 검증해야 합니다.</p>
+          <p>같은 날 프리뷰로 공개한 <strong>S3 Tables 연동</strong>은 용도가 다릅니다. Aurora에서 변경한 운영 데이터를 수분 안에 Apache Iceberg 분석 테이블로 복제합니다. 주문 추이 대시보드를 갱신하는 데 쓸 수 있고, 방금 결제가 승인됐는지 판단할 때는 원래 거래 기록을 조회해야 합니다.</p>
+          <p class="infra-links"><a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/" target="_blank" rel="noopener noreferrer">Aurora 브랜칭 발표 ↗</a> · <a class="source-link" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-how-it-works.html" target="_blank" rel="noopener noreferrer">브랜치의 동작 원리 ↗</a> · <a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/" target="_blank" rel="noopener noreferrer">S3 Tables 연동 발표 ↗</a></p>
+        </section>
+
+        <section id="ops" class="news-story-section">
+          <p class="news-section-label">AWS Ops Agent</p>
+          <h2>코드 리뷰에 배포 대상의 권한과 경보를 더하다</h2>
+          <p>주문 영수증을 저장하는 코드가 테스트를 통과했더라도, 운영 서버에 파일을 쓸 권한이 없으면 배포 후 첫 주문부터 저장에 실패합니다. AWS가 12월 2일 정식 출시한 <strong>코드 변경 위험 분석</strong>은 개발자가 PR(변경 요청)을 올렸을 때 연결된 저장소의 의존성과 실제 운영 자원 구성을 함께 살핍니다.</p>
+          <figure class="infra-diagram">
+            <figcaption>영수증 저장 기능을 배포하기 전</figcaption>
+            <div class="infra-route"><b>정적 분석</b><ol><li>PR의 코드·설정</li><li>대상 저장소와 권한 대조</li><li>충돌 가능성 보고</li></ol></div>
+            <div class="infra-route"><b>검증 테스트</b><ol><li>같은 변경 분석</li><li>격리 환경에서 빌드·실행</li><li>발견한 위험 재확인</li></ol></div>
+            <p class="infra-note">AWS는 브랜치별로 검토 깊이를 설정할 수 있게 했습니다. 개발 브랜치에는 정적 분석을, main으로 합치는 변경에는 실행 검증을 거는 구성 예입니다.</p>
+          </figure>
+          <p>PR마다 자동 분석을 켜거나 채팅·웹훅·다른 에이전트로 검토를 요청할 수 있습니다. AWS가 제시한 점검 대상에는 IAM과 자원 정책, 데이터 흐름, 관측 지표와 경보가 있습니다.</p>
+          <table class="infra-table">
+            <caption>커머스 팀이라면 추가로 물어볼 것</caption>
+            <thead><tr><th scope="col">변경</th><th scope="col">운영 검토 질문</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">상품 검색 조건</th><td>새 필터를 적용해도 기존 인덱스를 쓸 수 있을까?</td></tr>
+              <tr><th scope="row">주문 API</th><td>제휴사가 이전 응답 형식을 계속 읽을 수 있을까?</td></tr>
+              <tr><th scope="row">결제 처리</th><td>운영 계정에 외부 서비스 호출 권한이 있을까?</td></tr>
+              <tr><th scope="row">배치 실행 조건</th><td>후속 작업이 시작되기 전에 선행 작업이 끝날까?</td></tr>
+              <tr><th scope="row">로그 필드</th><td>필드 이름이 바뀌어도 기존 장애 경보가 울릴까?</td></tr>
+              <tr><th scope="row">DB 스키마</th><td>마이그레이션 중 잠금이 주문 처리를 지연시킬까?</td></tr>
+            </tbody>
+          </table>
+          <p class="infra-note">표는 모임이 제안하는 검토 질문입니다. 각 질문을 검증하려면 해당 운영 정보와 테스트를 연결해야 합니다.</p>
+          <p>프리뷰의 Release Readiness Review는 이번 기능으로 이어지며, 별도 기능이던 Release Testing은 12월 2일 종료됐습니다. AWS는 2027년 2월 2일까지 변경 위험 분석에 추가 요금을 받지 않고, 이후 정적 분석과 검증 테스트에 서로 다른 단가를 적용할 예정입니다.</p>
+          <p class="infra-links"><a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/" target="_blank" rel="noopener noreferrer">코드 변경 위험 분석 정식 출시 ↗</a> · <a class="source-link" href="https://docs.aws.amazon.com/devopsagent/latest/userguide/code-change-risk-analysis-reviewing-code-changes.html" target="_blank" rel="noopener noreferrer">브랜치별 검토 깊이 설정 ↗</a></p>
+        </section>
+
+        <section id="molmo" class="news-story-section">
+          <p class="news-section-label">Ai2 · MolmoWeb 2</p>
+          <h2>사람이 쓰는 웹 화면에서 일을 끝내는 모델</h2>
+          <p>식당 예약 사이트에서 같은 시각에 네 명이 앉을 수 있는 식당 두 곳을 찾아 가격대를 비교하려면 여러 페이지를 오가야 합니다. 앨런 인공지능연구소(Ai2)가 12월 2일 공개한 MolmoWeb 2는 화면을 보고 클릭하고 입력하며 이런 요청을 수행하는 웹 에이전트입니다. Ai2는 4B·9B·27B 세 크기의 모델 가중치와 학습 데이터, 학습 코드와 평가 환경을 공개했습니다.</p>
+          <figure class="infra-diagram">
+            <figcaption>에이전트가 기존 업무 서비스에 접근하는 두 경로</figcaption>
+            <div class="infra-route"><b>API 기반</b><ol><li>에이전트</li><li>API·MCP 도구 호출</li><li>구조화된 결과</li></ol></div>
+            <div class="infra-route"><b>화면 기반</b><ol><li>에이전트</li><li>브라우저에서 클릭·입력</li><li>다음 화면에서 결과 확인</li></ol></div>
+            <p class="infra-note">전용 API가 없는 관리자 화면에서도 조회를 시도할 수 있습니다. 화면 구성이 바뀌면 에이전트가 고른 버튼과 읽은 값부터 다시 확인해야 합니다.</p>
+          </figure>
+          <h3>실제 웹 과제와 긴 작업에서 나온 점수</h3>
+          <p>Ai2는 모델이 여러 단계의 웹 과제를 시도하고 결과에 따라 피드백을 받는 강화학습을 적용했습니다. 아래 두 평가에서 성공의 기준은 다릅니다. 첫 번째는 웹 과제의 성공 여부를, 두 번째는 더 긴 과제에서 요구한 일을 모두 끝냈는지를 봅니다.</p>
+          <div class="infra-bench">
+            <h4>Online-Mind2Web · 과제 성공률</h4>
+            <figure class="infra-original">
+            <a href="../assets/news/agent-infrastructure-mind2web.png" aria-label="모델 크기와 Online-Mind2Web 과제 성공률을 함께 표시한 Ai2 원본 산점도 큰 그림 보기"><img src="../assets/news/agent-infrastructure-mind2web.png" alt="모델 크기와 Online-Mind2Web 과제 성공률을 함께 표시한 Ai2 원본 산점도" width="2320" height="1754" loading="lazy"></a>
+            <figcaption>가로축은 모델 크기(로그 눈금), 세로축은 과제 성공률입니다. 크기를 공개하지 않은 모델은 오른쪽 칸에 따로 실었습니다. <a class="source-link" href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener noreferrer">Ai2 원본 ↗</a></figcaption>
+          </figure>
+            <div class="infra-scores"><h4>네 모델의 과제 성공률</h4>
+              <dl>
+                <div><dt>MolmoWeb 2 · 27B</dt><dd><i aria-hidden="true" style="--score:75.3%"></i><b>75.3%</b></dd></div>
+                <div><dt>GLM-5.3-Flash</dt><dd><i aria-hidden="true" style="--score:70.7%"></i><b>70.7%</b></dd></div>
+                <div><dt>Claude Opus 4.6</dt><dd><i aria-hidden="true" style="--score:65.8%"></i><b>65.8%</b></dd></div>
+                <div><dt>MolmoWeb 2 · 4B</dt><dd><i aria-hidden="true" style="--score:60.3%"></i><b>60.3%</b></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="infra-bench">
+            <h4>Odysseys · 복잡한 과제의 완전 성공률</h4>
+            <figure class="infra-original">
+            <a href="../assets/news/agent-infrastructure-odysseys.png" aria-label="모델 크기에 따른 Odysseys의 완전 성공률과 비교 모델을 표시한 Ai2 원본 산점도 큰 그림 보기"><img src="../assets/news/agent-infrastructure-odysseys.png" alt="모델 크기에 따른 Odysseys의 완전 성공률과 비교 모델을 표시한 Ai2 원본 산점도" width="2320" height="1754" loading="lazy"></a>
+            <figcaption>과제의 모든 조건을 만족한 비율입니다. 점선은 크기가 공개된 모델 사이의 성능 경계를 표시합니다. <a class="source-link" href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener noreferrer">Ai2 원본 ↗</a></figcaption>
+          </figure>
+            <div class="infra-scores"><h4>두 모델의 완전 성공률</h4>
+              <dl>
+                <div><dt>MolmoWeb 2 · 27B</dt><dd><i aria-hidden="true" style="--score:46.0%"></i><b>46.0%</b></dd></div>
+                <div><dt>Claude Opus 4.6</dt><dd><i aria-hidden="true" style="--score:44.5%"></i><b>44.5%</b></dd></div>
+              </dl>
+            </div>
+          </div>
+          <p>Ai2가 소개한 Online-Mind2Web의 27B 성공률은 GPT-6 Luna를 판정 모델로 쓴 결과입니다. 비교 수치에는 다른 출처의 보고값도 포함됩니다. 웹사이트가 바뀌고 평가 조건도 다를 수 있습니다. 특히 Odysseys에서 27B가 모든 요구를 만족한 과제는 절반에 못 미쳤습니다.</p>
+          <h3>위험한 요청을 거부한 비율은 별도로 측정</h3>
+          <figure class="infra-original">
+            <a href="../assets/news/agent-infrastructure-refusals.png" aria-label="27B 모델의 유해 요청 거부율이 지도학습 1단계 61.9%, 2단계 95.5%, 강화학습 후 95.5%로 나타난 선그래프 큰 그림 보기"><img src="../assets/news/agent-infrastructure-refusals.png" alt="27B 모델의 유해 요청 거부율이 지도학습 1단계 61.9%, 2단계 95.5%, 강화학습 후 95.5%로 나타난 선그래프" width="2048" height="1059" loading="lazy"></a>
+            <figcaption>Ai2가 WebTailBench-Refusals에서 측정한 유해 요청 거부율입니다. 27B 모델은 거부 예시 약 4천 건을 더해 학습한 뒤 61.9%에서 95.5%로 올랐고, 이후 강화학습을 마친 뒤에도 95.5%였습니다. <a class="source-link" href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener noreferrer">Ai2 원본 ↗</a></figcaption>
+          </figure>
+          <p>커머스 관리자 화면에 적용한다면 조회 전용 계정으로 상품·배송 상태를 모으고, 사람이 확인한 주문 내역과 대조하는 일부터 시도할 수 있습니다. 거래를 바꾸는 버튼까지 넘기려면 조회와 다른 권한과 검증 기준이 필요합니다.</p>
+          <p class="infra-links"><a class="source-link" href="https://allenai.org/papers/molmoweb2" target="_blank" rel="noopener noreferrer">MolmoWeb 2 기술 보고서 ↗</a> · <a class="source-link" href="https://github.com/allenai/molmoweb" target="_blank" rel="noopener noreferrer">학습·평가 코드 ↗</a></p>
+        </section>
+
+        <section id="environment" class="news-story-section">
+          <p class="news-section-label">헬로우 휴먼의 관점</p>
+          <h2>코드가 먼저 끝나도 테스트는 줄을 선다</h2>
+          <p>상품·쿠폰·주문·정산 코드를 네 에이전트가 동시에 고칩니다. 각자 30분 만에 끝내도 테스트 DB가 하나라면 마지막 작업은 앞선 세 작업이 끝나기를 기다립니다. 이번 Aurora 발표에서 눈에 띄는 변화는 이 줄에서 작업 하나를 꺼내 자기 DB에 연결할 수 있다는 점입니다.</p>
+          <p>작업이 생길 때 만들고 검증이 끝나면 지우는 <strong>임시 실행환경(ephemeral environment)</strong>은 기존 CI/CD에서도 쓰던 방식입니다. DB를 따로 만드는 데서 멈추면 개발자는 여전히 앱 연결을 바꾸고 테스트 데이터를 초기화해야 합니다. 환경의 생성부터 결과 보관과 제거까지 한 작업 번호로 묶으면 이 수고를 줄일 수 있습니다.</p>
+          <figure class="infra-diagram">
+            <figcaption>작업 하나가 끝나면 무엇을 남길까</figcaption>
+            <ol class="infra-cycle"><li><strong>환경 생성</strong>작업 번호에 코드 브랜치·앱·합성 DB를 연결합니다.</li><li><strong>변경과 검증</strong>해당 환경에서 코드와 스키마를 바꾸고 고정된 테스트를 돌립니다.</li><li><strong>기록 보관</strong>변경 코드, DB 변경문(DDL), 로그와 판정 결과를 작업 번호에 묶습니다.</li><li><strong>환경 제거</strong>실패한 경우에도 기록을 보관한 뒤 임시 앱과 DB를 회수합니다.</li></ol>
+            <p class="infra-note">모임의 설계 예시입니다. 개별 검증을 통과한 변경은 함께 합쳐서 회귀 테스트를 거칩니다.</p>
+          </figure>
+        </section>
+
+        <section id="experiment" class="news-story-section">
+          <p class="news-section-label">작은 실험</p>
+          <h2>같은 개발 작업 12개를 두 환경에서 검증하기</h2>
+          <p>가상의 커머스 프로젝트와 합성 데이터로 네 종류의 업무를 준비합니다. 업무마다 세 가지 변경 시나리오를 만들어 총 12개 작업을 구성합니다. 실험에서 잴 시간은 요구사항을 전달한 순간부터 합쳐진 코드가 회귀 테스트를 통과할 때까지입니다.</p>
+          <table class="infra-table">
+            <caption>실험 입력 · 업무별로 세 가지 변경 시나리오</caption>
+            <thead><tr><th scope="col">업무</th><th scope="col">대표 변경과 기대 결과</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">상품</th><td>속성을 추가한 뒤 기존 상품과 신규 상품 모두를 조회할 수 있다.</td></tr>
+              <tr><th scope="row">쿠폰</th><td>사용 조건을 바꾸면 경계 금액 바로 아래와 위에서 적용 결과가 구분된다.</td></tr>
+              <tr><th scope="row">주문</th><td>상태 이력 구조를 변경한 뒤에도 이전 주문의 상태 순서가 보존된다.</td></tr>
+              <tr><th scope="row">정산</th><td>조회 조건과 데이터 구조를 바꿔도 기준 주문의 정산 합계가 맞는다.</td></tr>
+            </tbody>
+          </table>
+          <figure class="infra-diagram">
+            <figcaption>두 환경에서 같은 요구사항과 테스트 사용</figcaption>
+            <div class="infra-route"><b>A · 공유 환경</b><ol><li>작업별 코드</li><li>공유 앱·공유 DB</li><li>순서대로 테스트</li></ol></div>
+            <div class="infra-route"><b>B · 독립 환경</b><ol><li>작업별 코드</li><li>작업별 앱·DB</li><li>빈 환경에서 동시 테스트</li></ol></div>
+            <p class="infra-note">같은 모델·추론 설정·초기 데이터와 고정 검증 코드를 사용합니다. 검증 코드는 에이전트가 수정할 수 없는 위치에 둡니다.</p>
+          </figure>
+          <p>두 방식 모두 같은 초기 상태에서 시작합니다. 작업별로 변경 코드와 DDL, 시작·대기·종료 시각, 충돌과 재시도를 기록합니다. 개별 검증 후에는 변경을 같은 순서로 통합합니다. 실패하거나 시간이 초과된 작업도 완료율의 분모에 남기고, 로그를 보관한 뒤 환경을 제거합니다.</p>
+        </section>
+
+        <section id="simulator" class="news-story-section">
+          <p class="news-section-label">개발환경 시뮬레이터</p>
+          <h2>테스트 환경이 몇 개면 대기가 줄어들까</h2>
+          <p>네 작업이 한꺼번에 개발을 끝냈다고 가정합니다. 각 작업이 언제 테스트를 시작하고 언제 끝나는지, 공유 환경 한 개와 작업별 독립 환경을 같은 시간 눈금에서 비교해 보세요.</p>
+          <div id="infra-lab" class="infra-lab">
+            <fieldset hidden>
+              <legend>계산 조건</legend>
+              <div class="infra-controls">
+                <div><label for="infra-agents">동시 실행 에이전트</label><output for="infra-agents" aria-live="off">4개</output><input type="range" id="infra-agents" name="agents" min="1" max="8" step="1" value="4" data-unit="개" aria-valuetext="4개"></div>
+                <div><label for="infra-dev">작업당 개발 시간</label><output for="infra-dev" aria-live="off">30분</output><input type="range" id="infra-dev" name="dev" min="5" max="90" step="5" value="30" data-unit="분" aria-valuetext="30분"></div>
+                <div><label for="infra-test">작업당 테스트 시간</label><output for="infra-test" aria-live="off">15분</output><input type="range" id="infra-test" name="test" min="5" max="60" step="5" value="15" data-unit="분" aria-valuetext="15분"></div>
+                <div><label for="infra-prep">작업별 독립 환경 준비</label><output for="infra-prep" aria-live="off">5분</output><input type="range" id="infra-prep" name="prep" min="0" max="45" step="5" value="5" data-unit="분" aria-valuetext="5분"></div>
+                <div><label for="infra-slots">동시 사용 가능한 독립 환경</label><output for="infra-slots" aria-live="off">4개</output><input type="range" id="infra-slots" name="slots" min="1" max="8" step="1" value="4" data-unit="개" aria-valuetext="4개"></div>
+              </div>
+            </fieldset>
+            <noscript><p>기본 예시에서는 에이전트 4개가 각각 개발 30분, 테스트 15분을 쓰고 독립 환경 4개를 작업별로 5분 동안 준비합니다.</p></noscript>
+            <div class="infra-result" aria-live="polite" aria-atomic="true"><span>마지막 테스트까지 걸리는 시간</span><strong data-difference>독립 환경에서 40분 단축</strong><span data-rate>공유 환경보다 44.4% 짧습니다.</span></div>
+            <ul class="infra-key" aria-label="시간표 범례"><li><i class="seg-dev"></i>개발</li><li><i class="seg-wait"></i>자리 대기</li><li><i class="seg-prep"></i>환경 준비</li><li><i class="seg-test"></i>테스트</li></ul>
+            <div class="infra-schedules">
+              <div class="infra-schedule" data-schedule="shared">
+                <div class="infra-sched-head"><h4>A. 공유 환경</h4><strong data-duration>90분</strong></div>
+                <ol class="infra-lanes">
+                  <li aria-label="작업 1, 개발 30분, 대기 0분, 준비 0분, 테스트 15분, 45분에 완료"><span>작업 1</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:0.0000%"></i><i class="seg-prep" style="width:0.0000%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>45분</b></li>
+                  <li aria-label="작업 2, 개발 30분, 대기 15분, 준비 0분, 테스트 15분, 60분에 완료"><span>작업 2</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:16.6667%"></i><i class="seg-prep" style="width:0.0000%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>60분</b></li>
+                  <li aria-label="작업 3, 개발 30분, 대기 30분, 준비 0분, 테스트 15분, 75분에 완료"><span>작업 3</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:33.3333%"></i><i class="seg-prep" style="width:0.0000%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>75분</b></li>
+                  <li aria-label="작업 4, 개발 30분, 대기 45분, 준비 0분, 테스트 15분, 90분에 완료"><span>작업 4</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:50.0000%"></i><i class="seg-prep" style="width:0.0000%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>90분</b></li>
+                </ol>
+                <p class="infra-wait">작업별 대기 시간의 합 <b data-total-wait>90분</b></p>
+              </div>
+              <div class="infra-schedule" data-schedule="dedicated">
+                <div class="infra-sched-head"><h4>B. 독립 환경</h4><strong data-duration>50분</strong></div>
+                <ol class="infra-lanes">
+                  <li aria-label="작업 1, 개발 30분, 대기 0분, 준비 5분, 테스트 15분, 50분에 완료"><span>작업 1</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:0.0000%"></i><i class="seg-prep" style="width:5.5556%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>50분</b></li>
+                  <li aria-label="작업 2, 개발 30분, 대기 0분, 준비 5분, 테스트 15분, 50분에 완료"><span>작업 2</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:0.0000%"></i><i class="seg-prep" style="width:5.5556%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>50분</b></li>
+                  <li aria-label="작업 3, 개발 30분, 대기 0분, 준비 5분, 테스트 15분, 50분에 완료"><span>작업 3</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:0.0000%"></i><i class="seg-prep" style="width:5.5556%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>50분</b></li>
+                  <li aria-label="작업 4, 개발 30분, 대기 0분, 준비 5분, 테스트 15분, 50분에 완료"><span>작업 4</span><div class="infra-track" aria-hidden="true"><i class="seg-dev" style="width:33.3333%"></i><i class="seg-wait" style="width:0.0000%"></i><i class="seg-prep" style="width:5.5556%"></i><i class="seg-test" style="width:16.6667%"></i></div><b>50분</b></li>
+                </ol>
+                <p class="infra-wait">작업별 대기 시간의 합 <b data-total-wait>0분</b></p>
+              </div>
+            </div>
+            <p class="infra-note">모든 작업이 같은 시각에 개발을 시작합니다. 개발이 끝나면 공유 환경에서는 한 작업씩 테스트합니다. 독립 환경에서는 빈 자리마다 한 작업이 환경을 준비한 뒤 테스트하고 그 자리를 돌려줍니다. 대기는 자리가 날 때까지의 시간입니다. 통합 검증·재작업·제거 시간과 인프라 비용은 계산에서 제외했습니다.</p>
+          </div>
+        </section>
+
+        <section id="measures" class="news-story-section">
+          <p class="news-section-label">실험 판정</p>
+          <h2>빨리 끝난 작업이 다시 실행해도 맞는가</h2>
+          <table class="infra-table">
+            <caption>두 방식에서 같은 기준으로 남길 기록</caption>
+            <thead><tr><th scope="col">측정 항목</th><th scope="col">판정 방법</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">검증된 업무 완료율</th><td>통합 검증까지 통과한 작업 수를 전체 12개로 나눕니다.</td></tr>
+              <tr><th scope="row">환경 충돌과 데이터 정합성</th><td>다른 작업의 쓰기 때문에 실패한 건수와 주문·정산 기준값에서 벗어난 건수를 각각 셉니다.</td></tr>
+              <tr><th scope="row">대기와 완료 시간</th><td>작업별 테스트 대기를 합산하고, 마지막 통합 검증까지의 실제 경과 시간도 따로 잽니다.</td></tr>
+              <tr><th scope="row">준비·복구와 사람의 개입</th><td>도구가 환경을 준비·복구한 시간과 사람이 초기화·오류 조사에 쓴 시간을 구분합니다.</td></tr>
+              <tr><th scope="row">검증 완료 작업당 비용</th><td>실패와 재시도를 포함한 모델·실행환경 총비용을 통합 검증을 통과한 작업 수로 나눕니다. 통과가 0건이면 산출할 수 없습니다.</td></tr>
+            </tbody>
+          </table>
+          <p>첫 실험의 목표는 작업 간 데이터 오염 0건, 업무 정확성 유지, 환경 관리에 들인 사람의 시간 50% 감소로 잡을 수 있습니다. 실제 효과는 두 방식의 기록을 대조해야 알 수 있습니다.</p>
+          <h3>다음 작업에도 남는 것</h3>
+          <table class="infra-table">
+            <caption>네 기술을 우리 업무에 대입할 때의 질문</caption>
+            <thead><tr><th scope="col">기술</th><th scope="col">먼저 확인할 일</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Claude on AWS AI Factories</th><td>사내에 머물러야 하는 입력과, 외부 도구에 전달해도 되는 입력은 무엇인가?</td></tr>
+              <tr><th scope="row">Aurora 브랜칭</th><td>한 작업이 바꾼 데이터가 어디까지 보이며, 두 변경을 합칠 때 누가 검증하는가?</td></tr>
+              <tr><th scope="row">AWS Ops Agent</th><td>배포 직전 확인해야 할 운영 권한과 장애 경보는 무엇인가?</td></tr>
+              <tr><th scope="row">MolmoWeb 2</th><td>기존 화면에서 조회만 맡길 수 있는 업무는 무엇이며, 어떤 동작부터 사람의 승인이 필요한가?</td></tr>
+            </tbody>
+          </table>
+          <p>개발팀에 남길 만한 자산은 테스트를 통과한 코드와 함께, 같은 조건의 환경을 다음 작업에도 다시 만드는 프로그램입니다. 데이터 초기화, 검증 결과 보관, 환경 회수를 한 번에 실행할 수 있다면 다음 에이전트에게 일을 맡길 때 사람이 처음부터 준비할 일이 줄어듭니다.</p>
+        </section>
+
+        <section id="sources" class="news-sources">
+          <h2>읽은 자료</h2>
+          <ul>
+            <li><a class="source-link" href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" target="_blank" rel="noopener noreferrer">Amazon · Claude 온프레미스와 Managed Agents 발표 ↗</a> · <a class="source-link" href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/" target="_blank" rel="noopener noreferrer">AI Factories FAQ ↗</a></li>
+            <li><a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/" target="_blank" rel="noopener noreferrer">AWS · Aurora PostgreSQL 브랜칭 ↗</a> · <a class="source-link" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-how-it-works.html" target="_blank" rel="noopener noreferrer">스토리지와 컴퓨팅 분리 원리 ↗</a></li>
+            <li><a class="source-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/" target="_blank" rel="noopener noreferrer">AWS · 코드 변경 위험 분석 정식 출시 ↗</a> · <a class="source-link" href="https://docs.aws.amazon.com/devopsagent/latest/userguide/code-change-risk-analysis-reviewing-code-changes.html" target="_blank" rel="noopener noreferrer">정적 분석과 검증 테스트 ↗</a></li>
+            <li><a class="source-link" href="https://allenai.org/blog/molmoweb2" target="_blank" rel="noopener noreferrer">Ai2 · MolmoWeb 2 발표와 평가 원본 ↗</a> · <a class="source-link" href="https://allenai.org/papers/molmoweb2" target="_blank" rel="noopener noreferrer">실험 방법과 기술 보고서 ↗</a></li>
+          </ul>
+        </section>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article></main>
+  <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+  <script src="../assets/analytics.js?v=2" defer></script>
+  <script src="../assets/article-toc.js?v=1" defer></script>
+  <script src="../assets/news-agent-infrastructure.js?v=1" defer></script>
+  <script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
