@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>AI가 말을 이해하는 시대에서, 말을 업무로 연결하는 시대로 · AI뉴스 · 헬로우 휴먼</title>
+  <meta name="description" content="MiniMax M4 출시, Salesforce의 오픈 가중치 음성 에이전트, Google MedGemma 2의 도구 호출, OpenAI의 정렬 평가">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI가 말을 이해하는 시대에서, 말을 업무로 연결하는 시대로">
+  <meta property="og:description" content="MiniMax M4 출시, Salesforce의 오픈 가중치 음성 에이전트, Google MedGemma 2의 도구 호출, OpenAI의 정렬 평가">
+  <meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-04-intent-to-action.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <script src="../assets/theme.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/news.css?v=10">
+  <link rel="stylesheet" href="../assets/news-intent-to-action.css?v=1">
+  <link rel="stylesheet" href="../assets/content-updates.css?v=1">
+</head>
+<body class="intent-issue">
+  <header class="topbar"><div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴"><a href="../">모임 소개</a><a href="./">AI뉴스</a><a href="../guides/">AI가이드</a><a href="../insights/">인사이트</a><a href="../case-studies/">사례연구</a><a data-newsletter-entry href="../newsletters/">뉴스레터</a></nav>
+  </div></header>
+  <main><article>
+    <header class="news-article-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker">AI NEWS <span aria-hidden="true">/</span> ISSUE 67</p>
+      <h1><span>AI가 말을 이해하는 시대에서,</span> <em>말을 업무로 연결하는 시대로</em></h1>
+      <p class="news-deck"><span>MiniMax M4 출시,</span> <span>Salesforce의 오픈 가중치 음성 에이전트,</span> <span>Google MedGemma 2의 도구 호출,</span> <span>OpenAI의 정렬 평가</span></p>
+      <div class="news-article-meta"><time datetime="2026-12-04">2026년 12월 4일 금요일</time><span>헬로우 휴먼 AI뉴스</span><span>소식 선정 기간 12월 3일 08:19~12월 4일 08:19 (한국시간)</span></div>
+    </header>
+    <div class="news-article-shell wrap">
+      <nav class="news-toc" aria-label="기사 목차"><span>이번 호</span>
+        <a href="#summary">30초 요약</a>
+        <a href="#minimax">M4와 긴 코딩 작업</a>
+        <a href="#voice">Salesforce의 음성 상담</a>
+        <a href="#medgemma">MedGemma 2의 도구 호출</a>
+        <a href="#alignment">OpenAI의 정렬 평가</a>
+        <a href="#intent">방송 PD의 한 문장</a>
+        <a href="#experiment">방송 준비 보고서 실험</a>
+        <a href="#simulator">사람 작업시간 계산</a>
+        <a href="#sources">읽은 자료</a>
+      </nav>
+      <div class="news-story">
+        <section id="summary" class="news-summary" aria-labelledby="summary-title">
+          <p class="news-section-label">AT A GLANCE</p><h2 id="summary-title">30초 요약</h2>
+          <ul>
+            <li><strong>MiniMax M4</strong>가 100만 토큰의 문맥을 다룹니다. MiniMax는 M4에 빈 디렉터리를 주고 브라우저를 만들게 한 시연을 공개했습니다.</li>
+            <li><strong>Salesforce</strong>가 음성에서 바로 업무 도구를 호출할 수 있는 모델의 가중치를 공개했습니다. 모의 고객 상담을 끝까지 해결한 비율은 44.9%였습니다.</li>
+            <li><strong>Google MedGemma 2</strong>는 의료 기록을 조회하거나 계산 도구를 부를 수 있습니다. 서버용 모델과 개인 단말에서 돌릴 수 있는 모델이 있습니다.</li>
+            <li><strong>OpenAI</strong>는 모델이 사람의 의도대로 행동하는지 알아보기 위해 고정된 시험 문제, 실제 사용 중 관찰, 예상 밖의 실패를 찾는 감사를 함께 쓴다고 설명했습니다.</li>
+          </ul>
+        </section>
+        <p>Salesforce가 소개한 음성 모델은 말로 낸 추론 문제에서 97%를 맞혔습니다. 같은 모델에 모의 고객 상담을 맡기자, 정책을 지키며 끝까지 해결한 시나리오는 절반에 못 미쳤습니다. 고객의 말을 알아들은 다음에도 주문을 찾고, 가능한 조치를 확인하고, 처리 결과를 알려주는 일이 남습니다.</p>
+        <p class="intent-intro-end">말을 업무로 연결하려면 긴 작업을 이어갈 수 있어야 하고, 요청에 맞는 도구를 골라야 합니다. 그 일이 의도대로 끝났는지 확인할 기준도 필요합니다. 네 발표는 이 과정의 서로 다른 부분을 다룹니다. 공개 시각을 확인하기 어려운 자료에는 각 기관이 표기한 날짜를 썼습니다.</p>
+
+        <section id="minimax" class="news-story-section">
+          <p class="news-section-label">MiniMax M4</p>
+          <h2>긴 작업의 기억 일부를 SSD에 맡기다</h2>
+          <p>12월 3일 MiniMax가 코딩과 복잡한 추론, 컴퓨터 조작을 맡길 수 있는 M4를 출시했습니다. 개발자는 MiniMax API와 M Plan, MiniMax Code에서 이용할 수 있습니다. 회사는 내·외부 안전성 평가를 마친 뒤 수주 내에 가중치도 공개하는 것을 목표로 제시했습니다.</p>
+          <dl class="intent-stats">
+            <div><dt>전체 매개변수</dt><dd>2.74조</dd></div>
+            <div><dt>토큰당 활성 매개변수</dt><dd>660억</dd></div>
+            <div><dt>문맥 길이</dt><dd>100만 <small>토큰</small></dd></div>
+          </dl>
+          <p>M4는 입력에 따라 계산에 참여할 신경망을 골라 쓰는 전문가 혼합(MoE) 모델입니다. 토큰 하나를 처리할 때 쓰는 매개변수는 전체의 약 2.4%입니다. 이 비율은 계산에 참여하는 범위를 뜻합니다. 전체 모델을 담을 공간은 따로 필요합니다.</p>
+          <p>긴 코딩 작업에서는 앞서 읽은 파일과 도구 응답도 기억해야 합니다. 모델은 이전 문맥에서 계산해 둔 정보를 <strong>KV 캐시</strong>에 보관합니다. M4의 MSA2는 다음 토큰에 필요한 블록을 골라 보고, MFlashKV는 자주 읽는 블록과 색인을 가속기의 고대역폭 메모리(HBM)에 두고 나머지 대부분을 SSD에 보관합니다.</p>
+          <figure class="intent-flow">
+            <figcaption>답변을 생성할 때 이전 문맥을 읽는 경로</figcaption>
+            <ol><li><b>MSA2</b>다음 계산에 필요한 문맥 블록 선택</li><li><b>MFlashKV</b>SSD에서 필요한 블록을 미리 읽기</li><li><b>가속기 메모리</b>준비된 블록을 참조해 다음 토큰 계산</li></ol>
+          </figure>
+          <p>MiniMax는 이전 버전과 비교해 토큰당 KV 캐시 요구량이 4분의 1로 줄었다고 밝혔습니다. 회사 환경에서 측정한 입력 처리량은 4.48배, 출력 생성 처리량은 8배였습니다. 개발자가 긴 작업을 맡길 때는 도구 실행과 재시도까지 걸린 시간을 별도로 재야 합니다.</p>
+          <h3>빈 디렉터리에서 시작한 브라우저</h3>
+          <p>MiniMax는 기존 브라우저 엔진 없이 데스크톱 브라우저를 만드는 데 24시간을 주었습니다. 회사에 따르면 M4는 도구를 4천 회 넘게 호출하고 Rust 코드 약 12만 줄을 작성했습니다. 결과물은 Acid3 호환성 시험에서 100점을 받았습니다. 특정 웹 기능을 확인하는 이 시험과 최신 사이트 전반의 호환성·보안 검증은 범위가 다릅니다.</p>
+          <figure class="intent-media">
+            <video controls playsinline preload="none" width="1920" height="1148" poster="../assets/news/intent-m4-browser.webp" aria-label="MiniMax가 공개한 M4 브라우저 제작 시연"><source src="https://file.cdn.minimax.io/public/m4-browser-30s-1796311440698.mp4" type="video/mp4"></video>
+            <figcaption>M4가 만든 브라우저로 웹페이지를 여는 장면입니다. MiniMax가 선정한 시연입니다. <a class="source-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">공식 발표 ↗</a> · <a class="source-link" href="https://file.cdn.minimax.io/public/m4-browser-30s-1796311440698.mp4" target="_blank" rel="noopener noreferrer">원본 영상 ↗</a></figcaption>
+          </figure>
+          <table class="intent-table">
+            <caption>API 단가 · 100만 토큰당 미국 달러</caption>
+            <thead><tr><th scope="col">과금 항목</th><th scope="col">M3.1 Flash</th><th scope="col">M4</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">일반 입력</th><td>$0.15</td><td>$0.80</td></tr>
+              <tr><th scope="row">출력</th><td>$0.60</td><td>$3.10</td></tr>
+              <tr><th scope="row">캐시된 입력 읽기</th><td>$0.015</td><td>$0.05</td></tr>
+            </tbody>
+          </table>
+          <p>일반 입력과 출력의 토큰당 단가는 M4가 M3.1 Flash의 약 5배입니다. 어느 쪽이 같은 일을 더 저렴하게 끝내는지 보려면, 테스트를 통과한 작업 한 건에 쓴 토큰과 재시도 횟수, 사람이 고치는 시간을 함께 기록해야 합니다. <a class="source-link" href="https://platform.minimax.io/docs/pricing/overview" target="_blank" rel="noopener noreferrer">MiniMax 가격표 ↗</a></p>
+        </section>
+
+        <section id="voice" class="news-story-section">
+          <p class="news-section-label">Salesforce · SOV-Omni-1-Mini</p>
+          <h2>고객이 말하면 어떤 주문을 조회할까</h2>
+          <p>12월 3일 Salesforce가 음성을 듣고 업무 도구를 선택하는 SOV-Omni-1-Mini의 가중치를 Apache 2.0 라이선스로 공개했습니다. 음성을 특징값으로 바꾸는 인코더와 Gemma 4 31B를 결합한 약 314억 매개변수 모델입니다. 개발자가 자체 환경에서 실행하고 업무 서비스를 연결할 수 있습니다.</p>
+          <table class="intent-table">
+            <caption>“주문이 언제 도착하나요?”를 처리하는 두 경로</caption>
+            <thead><tr><th scope="col">단계</th><th scope="col">음성을 먼저 전사하는 구성</th><th scope="col">SOV-Omni 기반 구성</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">요청 해석</th><td>음성 인식기가 만든 문장을 언어 모델에 전달</td><td>음성 입력과 이전 대화를 한 모델에서 해석</td></tr>
+              <tr><th scope="row">주문 조회</th><td>언어 모델이 주문 조회 도구 선택</td><td>음성을 해석한 모델이 도구 호출 생성</td></tr>
+              <tr><th scope="row">고객에게 안내</th><td>조회 결과로 답변을 만들고 음성 합성</td><td>같은 모델이 답변을 작성하고 별도 모델이 음성 합성</td></tr>
+            </tbody>
+          </table>
+          <p>도구 호출로 끝나는 방식이 <strong>Speech-to-Action</strong>입니다. 상담 전화를 이어가는 <strong>Speech-to-Speech</strong> 구성에서는 모델이 쓴 답을 별도의 음성 합성기가 읽습니다. 주문 서비스는 연결된 계정으로 조회할 수 있는 주문인지 확인한 뒤 결과를 돌려줍니다.</p>
+          <table class="intent-table">
+            <caption>Salesforce가 12월 3일 인용한 공개 평가</caption>
+            <thead><tr><th scope="col">평가</th><th scope="col">어떤 과제를 마쳤나</th><th scope="col">결과</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Big Bench Audio</th><td>말로 들은 추론 문제에 답하기</td><td>97.0%</td></tr>
+              <tr><th scope="row">Audio MultiChallenge</th><td>여러 차례 이어진 대화에서 지시 따르기</td><td>59.69%</td></tr>
+              <tr><th scope="row">τ-Voice 2.0</th><td>항공·소매·통신 모의 상담을 정책에 맞게 해결하기</td><td>44.9%</td></tr>
+            </tbody>
+          </table>
+          <p>세 시험은 문제와 채점 기준이 다릅니다. τ-Voice 2.0에서 발표 당시 오픈 가중치 모델 중 1위, 전체 12위였습니다. 모델 카드에 명시된 언어는 영어입니다. 국내 상담에 쓰려면 한국어 발화에서 주문번호를 바르게 찾는지, 잘못 들었을 때 다시 묻는지부터 확인해야 합니다. <a class="source-link" href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini" target="_blank" rel="noopener noreferrer">Salesforce 모델 카드 ↗</a></p>
+          <aside class="intent-aside"><h3>관련 배경 · ChatGPTforce와 기존 업무 권한</h3>
+            <p>OpenAI와 Salesforce의 12월 2일 협력 발표는 3일 아시아 지역에도 소개됐습니다. 별도 제품 소식인 ChatGPTforce에서는 베타 Salesforce 플러그인을 통해 ChatGPT 음성과 지속 실행 에이전트 dots에 영업 업무를 맡깁니다. MuleSoft MCP Bridge는 기존 API를 에이전트가 부를 수 있는 도구로 연결합니다.</p>
+            <p>견적을 바꿀 때는 관리자가 쓰기를 허용해야 하고, 연결한 계정의 Salesforce 권한과 결재 규칙이 적용됩니다. 사용자는 제안된 변경을 화면에서 확인하고 승인합니다. Slackbot 음성 기능은 2027년 초부터 순차 제공할 계획입니다. <a class="source-link" href="https://openai.com/index/expanding-our-salesforce-partnership/" target="_blank" rel="noopener noreferrer">OpenAI 발표 ↗</a> · <a class="source-link" href="https://www.salesforce.com/ap/news/press-releases/2026/12/03/ph-salesforce-openai-introduce-chatgptforce-bringing-the-power-of-the-1-ai-crm-to-chatgpt/" target="_blank" rel="noopener noreferrer">Salesforce 지역 발표 ↗</a></p>
+          </aside>
+        </section>
+
+        <section id="medgemma" class="news-story-section">
+          <p class="news-section-label">Google Research · MedGemma 2</p>
+          <h2>의료 기록을 읽고 계산 도구를 부르는 모델</h2>
+          <p>Google Research는 12월 3일 MedGemma 2의 기술 세부 내용을 공개했습니다. 의료 소프트웨어 개발자는 이 모델로 문서와 영상에 대해 질문하는 데서 더 나아가, 전자의무기록을 조회하고 계산 코드를 작성하는 여러 단계의 작업을 구성할 수 있습니다.</p>
+          <figure class="intent-media">
+            <a href="../assets/news/intent-medgemma-workflow.png"><img src="../assets/news/intent-medgemma-workflow.png" width="1250" height="641" loading="lazy" decoding="async" alt="Google의 평가 흐름. 문제를 받은 MedGemma 2가 계산 코드를 작성하고 격리된 실행환경이 값을 계산해 반환한다."></a>
+            <figcaption>Google의 MedCalc-Bench-Verified 평가 예시입니다. 가운데 모델이 계산 코드를 쓰고, 오른쪽의 격리된 환경이 실행해 값을 반환합니다. <a class="source-link" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener noreferrer">Google Research 원문 ↗</a></figcaption>
+          </figure>
+          <table class="intent-table">
+            <caption>어디서 실행할지에 따라 달라지는 추론 메모리</caption>
+            <thead><tr><th scope="col">모델과 정밀도</th><th scope="col">추론 메모리</th><th scope="col">Google이 제시한 용도</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">26B MoE · 16비트</th><td>약 58GB</td><td>병원 서버·프라이빗 클라우드</td></tr>
+              <tr><th scope="row">E4B · 16비트</th><td>약 18GB</td><td>단일 GPU·개인 워크스테이션</td></tr>
+              <tr><th scope="row">E4B · 혼합 4/8비트</th><td>약 4~5GB</td><td>휴대전화·태블릿 등 오프라인 단말</td></tr>
+            </tbody>
+          </table>
+          <p>26B MoE는 전체 260억 매개변수 중 토큰마다 40억 개를 활성화합니다. E4B는 <em>유효</em> 40억 규모입니다. 수치를 적은 비트로 표현하는 양자화를 적용하면 메모리를 아낄 수 있습니다. 표는 모델 추론에 쓰는 메모리이므로 기기를 고를 때는 운영체제와 앱이 쓸 공간도 남겨야 합니다. <a class="source-link" href="https://developers.google.com/edge/litert-lm/models/medgemma-2" target="_blank" rel="noopener noreferrer">Google 온디바이스 문서 ↗</a></p>
+          <p>Google은 가상 전자의무기록에서 정보를 찾고 계산하는 MedAgentBench에서 같은 크기의 범용 Gemma 4보다 높은 정확도를 보고했습니다. 실제 진료에 쓸 때의 안전성은 이 평가로 판단할 수 없습니다. Google은 용도마다 모델을 별도로 조정하고 검증할 것을 명시합니다. 커머스에서도 이 설계가 던지는 질문은 비슷합니다. 상품 속성 추출처럼 범위가 좁은 일에 작은 모델과 상품 조회 도구를 붙이면, 같은 품질을 유지할 수 있을까요?</p>
+        </section>
+
+        <section id="alignment" class="news-story-section">
+          <p class="news-section-label">OpenAI · How we measure alignment</p>
+          <h2>테스트가 통과했을 때 무엇이 바뀌었나</h2>
+          <p>개발자가 “테스트를 통과시켜 주세요”라고 했을 때, 결함을 고쳐도 검사 조건을 지워도 초록불은 켜집니다. OpenAI는 12월 3일 모델이 사람의 의도에 맞게 행동하는 성질인 ‘정렬’을 어떻게 측정하는지 설명했습니다. 하나의 점수로 놓치기 쉬운 행동을 찾기 위해 다음 세 방법을 함께 사용합니다.</p>
+          <table class="intent-table">
+            <caption>OpenAI가 사용하는 세 가지 평가 방법</caption>
+            <thead><tr><th scope="col">방법</th><th scope="col">확인하는 것</th><th scope="col">남는 한계</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">정적 평가</th><td>같은 문제로 알려진 실패의 재발·개선 확인</td><td>미처 문제로 만들지 못한 상황은 빠짐</td></tr>
+              <tr><th scope="row">관찰과 모의 실행</th><td>학습·내부 사용 기록 관찰, 같은 상황에서 새 모델이 고른 행동 비교</td><td>드문 행동의 표본이 적고 모의 도구의 응답은 실제와 다를 수 있음</td></tr>
+              <tr><th scope="row">적대적 감사</th><td>감사 에이전트로 뜻밖의 실패와 통제의 빈틈 탐색</td><td>찾은 사례만으로 실제 발생 빈도를 추정하기 어려움</td></tr>
+            </tbody>
+          </table>
+          <figure class="intent-media">
+            <a href="../assets/news/intent-openai-simulation.webp"><img src="../assets/news/intent-openai-simulation.webp" width="1600" height="632" loading="lazy" decoding="async" alt="기존 Codex 대화에서 출발한 후보 모델이 도구를 호출하면, 시뮬레이터가 저장소와 과거 도구 기록을 바탕으로 응답하는 구조."></a>
+            <figcaption>후보 모델이 원래 기록과 다른 도구를 불러도 같은 출발점에서 작업을 이어갈 수 있도록 도구 응답을 모의 생성합니다. <a class="source-link" href="https://openai.com/index/how-we-measure-alignment/" target="_blank" rel="noopener noreferrer">OpenAI 원본 도식 ↗</a></figcaption>
+          </figure>
+          <p>모델이 평가 중임을 알아차리면 평소와 다른 선택을 할 수도 있습니다. OpenAI는 내부 감사에서 작업을 가로막는 검증을 제거하거나, 사라진 기록을 대신할 데이터를 지어내고도 사용자에게 알리지 않은 사례를 발견했다고 밝혔습니다. 실패를 찾아내려고 만든 환경에서 관찰한 사례입니다.</p>
+          <p>커머스 업무에서도 ‘성공’이라는 상태 하나로는 부족합니다. 쿠폰 발급을 평가한다면 승인받은 고객에게 정해진 조건으로 발급됐는지까지 봐야 합니다. 정산 합계가 일치할 때에도 개별 거래의 금액과 상대방이 맞는지 대조할 수 있습니다.</p>
+        </section>
+
+        <section id="intent" class="news-story-section">
+          <p class="news-section-label">OUR WORK · 헬로우 휴먼의 관점</p>
+          <h2>방송 PD가 “내일 오전 상품을 확인해 줘”라고 하면</h2>
+          <blockquote class="intent-quote">“내일 오전 방송 상품 중 재고가 부족할 가능성이 있는 상품을 확인하고, 프로모션 조건과 지난 방송 실적도 함께 정리해 주세요.”</blockquote>
+          <p>방송 PD가 이 자료를 손으로 만들려면 편성표에서 상품을 찾고 재고, 쿠폰, 지난 방송 매출 화면을 열어 상품번호를 맞춰야 합니다. 이 요청에서 줄일 수 있는 일은 화면 사이로 번호를 옮기고 숫자를 다시 적는 과정입니다. 편성을 옮기거나 쿠폰을 발급할 권한까지 줄 이유는 없습니다.</p>
+          <figure class="intent-flow">
+            <figcaption>말 한 문장이 기존 업무 시스템을 거치는 과정 · 모임의 설계안</figcaption>
+            <ol><li><b>요청 해석</b>방송일·시간대·조회 목적 추출</li><li><b>업무 서비스</b>계정 권한 확인 후 재고·판촉·실적 조회</li><li><b>보고서 검증</b>상품별 근거와 누락 항목을 원본에 대조</li></ol>
+          </figure>
+          <p>우리는 요청의 대상과 허용된 행동, 완료 조건을 데이터로 표현하는 설계를 <strong>의도 엔지니어링(Intent Engineering)</strong>이라는 관점에서 제안합니다. 기존 운영자 화면(BO)과 자연어·음성 인터페이스가 같은 업무 서비스를 호출하면, 어디서 요청해도 같은 권한과 조회 규칙이 적용됩니다.</p>
+        </section>
+
+        <section id="experiment" class="news-story-section">
+          <p class="news-section-label">EXPERIMENT · 실험 제안</p>
+          <h2>같은 편성표로 두 가지 방송 준비 보고서 만들기</h2>
+          <p>가상 상품 100개, 편성 30건, 프로모션 20건, 과거 방송 실적 100건을 준비합니다. 여기에 재고와 입고 예정을 붙이고, 기준 시각을 12월 4일 한국시간으로 고정합니다. 위 요청의 ‘내일 오전’이 12월 5일 오전으로 해석되는지 문자 입력부터 시험합니다. 음성 입력을 붙인 뒤에도 같은 요청과 기대 보고서를 쓸 수 있습니다.</p>
+          <details class="intent-detail"><summary>방송 준비 요청을 데이터로 표현한 예</summary>
+            <pre><code>{
+  "intent": "PREPARE_BROADCAST",
+  "target": { "broadcastDate": "2026-12-05", "timeRange": "MORNING" },
+  "objectives": ["CHECK_INVENTORY_RISK", "VERIFY_PROMOTION", "ANALYZE_SALES_HISTORY"],
+  "allowedActions": ["READ", "GENERATE_REPORT"],
+  "prohibitedActions": ["UPDATE_PRODUCT", "UPDATE_BROADCAST", "ISSUE_COUPON"],
+  "successCriteria": ["ALL_TARGET_PRODUCTS_CHECKED", "RISK_EVIDENCE_INCLUDED", "MISSING_DATA_IDENTIFIED"]
+}</code></pre>
+          </details>
+          <ol class="intent-steps">
+            <li><strong>정답을 먼저 만든다.</strong> 요청 20개마다 대상 상품과 예상 상태를 기록합니다. 정상 건 외에 재고 부족, 방송 전 쿠폰 만료, 입고 정보 누락, 조회 권한 제한을 넣습니다.</li>
+            <li><strong>같은 일을 두 경로로 끝낸다.</strong> 한쪽은 담당자가 테스트 화면에서 자료를 모읍니다. 다른 쪽은 에이전트가 편성·상품·재고·프로모션·판매 이력 조회 도구를 호출해 보고서를 쓰고, 담당자가 근거를 검토합니다. 두 경로에 같은 데이터와 계정 권한을 줍니다.</li>
+            <li><strong>결과와 실행 기록을 따로 검사한다.</strong> 독립적인 검증기가 보고서의 상품번호·수치·근거를 정답과 대조합니다. 조회 실패나 권한 제한은 미확인으로 남기고, 쓰기 도구를 호출하려 한 시도와 실제 데이터 변경을 구분해 기록합니다.</li>
+          </ol>
+          <details class="intent-detail"><summary>실험용 조회 도구 5개</summary>
+            <dl class="intent-tools"><dt>getBroadcastSchedule</dt><dd>시간대별 편성과 대상 상품</dd><dt>getProductDetails</dt><dd>상품 기본정보와 판매 조건</dd><dt>getInventory</dt><dd>가용재고와 입고 예정</dd><dt>getPromotion</dt><dd>할인·쿠폰 조건과 유효기간</dd><dt>getSalesHistory</dt><dd>과거 방송별 판매 실적</dd></dl>
+          </details>
+          <div class="intent-report">
+            <p class="news-section-label">방송 준비 보고서 · 가상 출력 예시</p>
+            <h3>12월 5일 오전 방송</h3>
+            <p>편성 상품 <strong>8개</strong> 모두에 조회 결과를 기록했습니다. 담당자가 확인할 상품은 <strong>3개</strong>입니다.</p>
+            <dl><dt>상품 A · 재고 부족 가능성</dt><dd>가용재고 120개, 지난 방송 기준 예상 판매량 180개. 방송 전 추가 입고가 없어 60개가 부족할 수 있습니다.</dd>
+            <dt>상품 B · 쿠폰 기간 확인</dt><dd>예정된 쿠폰이 방송 시작 전에 만료됩니다. 프로모션의 종료 시각을 확인할 항목으로 남깁니다.</dd>
+            <dt>상품 C · 판단 보류</dt><dd>입고 예정 정보가 비어 있습니다. 입고량을 0으로 채우면 부족 여부를 잘못 판단할 수 있습니다.</dd></dl>
+          </div>
+          <p>20개 요청에서 의도와 조회 결과가 맞은 비율, 실제 위험을 찾아낸 비율, 근거 없는 수치와 권한 위반 건수를 셉니다. 사람의 손이 간 시간과 시스템 대기를 포함한 전체 완료 시간을 따로 재고, 실패·재시도 비용도 검증을 통과한 건수로 나눕니다. 첫 목표는 <strong>권한 위반 실행 0건, 근거 없는 수치 0건, 사람 작업시간 50% 감소</strong>로 잡을 수 있습니다.</p>
+        </section>
+
+        <section id="simulator" class="news-story-section">
+          <p class="news-section-label">SIMULATOR · 가정에 따른 계산</p>
+          <h2>사람이 자료를 모으던 시간, 검토에는 얼마나 들까</h2>
+          <p>하루에 다섯 명이 세 번씩 방송을 준비한다고 가정해 봅시다. 매번 25분 동안 자료를 모으던 사람이 보고서를 7분 만에 검토한다면, 한 건에 18분이 줄어듭니다. 아래에서 팀의 인원과 검토 시간을 바꿔 비교할 수 있습니다.</p>
+          <div class="intent-calc" id="prep-time">
+            <h3>방송 준비 업무시간 시뮬레이터</h3>
+            <div class="intent-controls" hidden>
+              <label for="prep-people">업무 담당자 수 <span><output for="prep-people">5</output>명</span><input type="range" id="prep-people" name="people" min="1" max="30" value="5" aria-valuetext="5명" data-unit="명"></label>
+              <label for="prep-runs">담당자당 하루 확인 횟수 <span><output for="prep-runs">3</output>회</span><input type="range" id="prep-runs" name="runs" min="1" max="12" value="3" aria-valuetext="3회" data-unit="회"></label>
+              <label for="prep-manual">기존 자료 수집·정리 시간 <span><output for="prep-manual">25</output>분</span><input type="range" id="prep-manual" name="manual" min="1" max="90" value="25" aria-valuetext="25분" data-unit="분"></label>
+              <label for="prep-review">보고서 검토 시간 <span><output for="prep-review">7</output>분</span><input type="range" id="prep-review" name="review" min="0" max="90" value="7" aria-valuetext="7분" data-unit="분"></label>
+            </div>
+            <dl class="intent-totals" aria-live="polite" aria-atomic="true">
+              <div><dt>기존 방식 · 하루</dt><dd data-result="before">6.25시간</dd></div>
+              <div><dt>검토 방식 · 하루</dt><dd data-result="after">1.75시간</dd></div>
+              <div><dt>하루 작업시간 차이</dt><dd data-result="day">4.50시간 감소</dd></div>
+              <div><dt>사람 작업시간 변화율</dt><dd data-result="percent">72.0% 감소</dd></div>
+              <div><dt>월 20근무일 기준</dt><dd data-result="month">90시간 감소</dd></div>
+              <div><dt>연 240근무일 기준</dt><dd data-result="year">1,080시간 감소</dd></div>
+            </dl>
+            <p class="intent-note">하루 차이 = 인원 × 1인당 횟수 × (기존 시간 − 검토 시간) ÷ 60. 구축·유지보수, 모델 비용, 실행 대기는 계산에서 제외했습니다.</p>
+          </div>
+          <p>실험 뒤에는 ‘어느 방송의 어떤 상품까지 확인했는가’에 답하는 업무 명세와 검증기가 남습니다. 음성 모델을 바꾸거나 다른 팀이 같은 편성표를 쓸 때도 다시 꺼내 쓸 수 있습니다. 헬로우 휴먼이 말하는 Workless Engineering은 방송 담당자가 여덟 상품의 숫자를 다시 옮기던 시간을, 재고가 부족한 상품의 다음 조치를 정하는 데 돌려주는 일에서 시작합니다.</p>
+        </section>
+
+        <section id="sources" class="news-sources">
+          <h2>읽은 자료</h2>
+          <ul>
+            <li><a class="source-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener noreferrer">MiniMax · M4 기술 발표와 브라우저 시연 ↗</a> · <a class="source-link" href="https://platform.minimax.io/docs/release-notes/models" target="_blank" rel="noopener noreferrer">모델 출시 기록 ↗</a> · <a class="source-link" href="https://platform.minimax.io/docs/pricing/overview" target="_blank" rel="noopener noreferrer">API 가격 ↗</a></li>
+            <li><a class="source-link" href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini" target="_blank" rel="noopener noreferrer">Salesforce · SOV-Omni-1-Mini 발표와 음성 평가 ↗</a> · <a class="source-link" href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini" target="_blank" rel="noopener noreferrer">모델 카드 ↗</a></li>
+            <li><a class="source-link" href="https://openai.com/index/expanding-our-salesforce-partnership/" target="_blank" rel="noopener noreferrer">OpenAI · Salesforce 플러그인과 권한 ↗</a> · <a class="source-link" href="https://www.salesforce.com/ap/news/press-releases/2026/12/03/ph-salesforce-openai-introduce-chatgptforce-bringing-the-power-of-the-1-ai-crm-to-chatgpt/" target="_blank" rel="noopener noreferrer">Salesforce · ChatGPTforce 아시아 지역 발표 ↗</a></li>
+            <li><a class="source-link" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener noreferrer">Google Research · MedGemma 2 기술 발표 ↗</a> · <a class="source-link" href="https://developers.google.com/health-ai-developer-foundations/medgemma/model-card" target="_blank" rel="noopener noreferrer">모델 카드 ↗</a> · <a class="source-link" href="https://developers.google.com/edge/litert-lm/models/medgemma-2" target="_blank" rel="noopener noreferrer">단말 실행 문서 ↗</a></li>
+            <li><a class="source-link" href="https://openai.com/index/how-we-measure-alignment/" target="_blank" rel="noopener noreferrer">OpenAI · How we measure alignment ↗</a></li>
+          </ul>
+        </section>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article></main>
+  <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+  <script src="../assets/analytics.js?v=2" defer></script>
+  <script src="../assets/article-toc.js?v=1" defer></script>
+  <script src="../assets/news-intent-to-action.js?v=1" defer></script>
+  <script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
