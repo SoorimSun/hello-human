@@ -26,6 +26,60 @@
 .trust-inventory :is(th, td):nth-child(2), .trust-inventory :is(th, td):nth-child(3) { text-align: right; }
 .trust-issue .trust-note, .trust-original figcaption { color: var(--muted); font-size: .88rem; line-height: 1.65; }
 .trust-panel { margin: 1.7rem 0; padding: clamp(1rem, 3vw, 1.7rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.delivery-figure { container-type: inline-size; break-inside: avoid; }
+.delivery-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr) 3.75rem) minmax(0, 1fr);
+  align-items: center;
+  margin: 1.25rem 0;
+}
+.delivery-node, .payment-node {
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  gap: .25rem;
+  padding: .75rem .3rem;
+  text-align: center;
+  line-height: 1.4;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--ink);
+  border-radius: 6px;
+}
+.delivery-node small, .payment-node small, .delivery-hop, .payment-messages { color: var(--muted); font-size: .8rem; }
+.delivery-hop { position: relative; height: 1px; background: currentColor; }
+.delivery-hop span { position: absolute; bottom: .4rem; width: 100%; text-align: center; }
+.delivery-hop::after, .payment-messages span::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 50%;
+  width: .42rem;
+  height: .42rem;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.payment-figure { break-inside: avoid; }
+.payment-figure h4 { margin: 1.3rem 0 .55rem; font-size: 1rem; }
+.payment-figure .trust-note + h4 { padding-top: 1rem; border-top: 1px solid var(--line); }
+.payment-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6.25rem, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: .65rem;
+}
+.payment-messages { display: grid; gap: .45rem; text-align: center; line-height: 1.4; }
+.payment-messages span { position: relative; padding: 0 .25rem .18rem; border-bottom: 1px solid currentColor; }
+.payment-messages span::after { top: 100%; }
+.payment-messages .payment-reply::after { left: 1px; right: auto; transform: translateY(-50%) rotate(225deg); }
+@container (max-width: 34rem) {
+  .delivery-path { grid-template-columns: 1fr; }
+  .delivery-node { grid-template-columns: 1fr 1fr; align-items: center; padding: .65rem; }
+  .delivery-hop { justify-self: center; width: 1px; height: 2.1rem; }
+  .delivery-hop span { left: .65rem; bottom: 50%; width: max-content; transform: translateY(50%); }
+  .delivery-hop::after { top: auto; bottom: 1px; right: 50%; transform: translateX(50%) rotate(135deg); }
+}
 .trust-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; padding: 0; list-style: none; }
 .trust-flow li { position: relative; padding: .9rem; background: var(--surface-2); border-radius: 8px; }
 .trust-flow li + li::before { content: '→'; position: absolute; left: -1.2rem; color: var(--muted); }
