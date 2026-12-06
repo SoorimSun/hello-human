@@ -40,6 +40,7 @@ OpenAI 한국어 주소는 영문 성명으로 연결됐다. Cloudflare 한국�
 
 - 12월 2일 arXiv v1 등록, 12월 5일 BAIR 공동 연구진 해설. 48개 과제, 7개 모델, 재현한 비교 방법은 과제당 중앙값 10개다. 최적화 과제의 27개 방법·세 가지 모델 크기는 한 과제의 예다. 약 3,000 H100 GPU·시간은 모델 하나를 48개 과제 전체에서 평가하는 연산량이다. [FantasticML 논문](https://arxiv.org/abs/2612.03329) · [Berkeley AI Research의 FantasticML 해설](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/)
 - 연구진이 보고한 성과의 분모는 연구 과제다. 거의 모든 과제에서 한 모델 이상이 동일 환경에서 재현한 최고 공개 방법의 점수를 넘어섰다. 다수 상위 방법은 기존 기술의 조합, 일부는 전문가가 새롭다고 평가했다. 이 결과를 독립 재현하지 않았다. [Berkeley AI Research의 FantasticML 해설](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/)
+- 로봇의 연속 동작 제어 과제에서 Gemini 4 Carbon이 낸 방법은 다섯 평가 조건 모두에서 비교 대상인 기존 기법을 앞섰고, 동작 명령 간 변화도 더 부드러웠다. 이 다섯 조건은 로봇 과제 하나에 속한다. [연구진 해설의 로봇 제어 사례](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/#agents-surpass-the-human-state-of-the-art-on-nearly-every-task)
 - 논문 3절 및 그림 5에서 지정 코드의 편집, 제출 파일만 전달, 새 검증 컨테이너에서 보류 데이터와 채점 규칙으로 독립 실행하는 구조를 확인했다. ‘독립’은 환경 분리의 의미다. [논문 3절](https://arxiv.org/html/2612.03329v1#S3)
 
 ## 하네스 연구 두 편

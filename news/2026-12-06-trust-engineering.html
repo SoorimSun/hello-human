@@ -192,43 +192,46 @@
             <p>토큰의 수명을 줄이면 유출된 토큰이 통하는 시간도 짧아집니다. 새 토큰을 발급받을 권한이 어디에 남아 있는지는 따로 확인해야 합니다.</p>
           </details>
           <details><summary>별도 사례 · 11월 DoorDash 사고</summary><p>DoorDash는 자동화된 AI 도구를 이용한 비인가 접근으로 이름·연락처·배송지 등이 영향을 받았다고 밝혔습니다. 비밀번호와 전체 은행 계좌·결제 카드 정보에는 접근이 없었다는 것이 회사의 설명입니다. <a class="source-link" href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident" target="_blank" rel="noopener noreferrer">DoorDash의 11월 사고 안내 ↗</a></p></details>
-          <p>키를 교체할 때는 그 키를 쓰던 서비스도 찾아야 합니다. 이 조사를 에이전트에게 맡겼다고 해 봅니다. 보고서에 적힌 파일을 하나씩 열어 보면 에이전트가 찾아낸 연결은 확인할 수 있습니다. 그런데 목록에서 빠진 연결은 어떻게 발견할까요?</p>
+          <p>예를 들어 쇼핑몰의 주문 서버와 야간 정산 작업이 같은 API 키를 쓴다고 해 보겠습니다. 에이전트가 주문 서버만 사용처로 보고해 그곳의 키만 교체하면, 기존 키를 폐기한 뒤 첫 야간 정산 요청은 인증에 실패합니다. 담당자는 배포 설정에서 그 키를 참조하는 서비스와 예약 작업을 찾아 보고서에 빠진 사용처가 있는지 확인할 수 있습니다.</p>
         </section>
 
         <section id="fantasticml" class="news-story-section">
           <p class="news-section-label">Berkeley AI Research · FantasticML</p>
-          <h2>에이전트가 낸 코드를 다른 환경에서 채점하다</h2>
-          <p>에이전트가 ‘기존보다 나아졌다’고 보고할 때도 그 답을 확인할 별도의 기준이 필요합니다. 12월 5일 Berkeley AI Research 블로그에 소개된 FantasticML은 머신러닝 연구 과제에서 그런 기준을 마련한 사례입니다. 연구진은 과제마다 해당 분야 전문가 두 명 이상과 함께 기존 방법을 같은 조건에서 재현했습니다. 모델 학습에 쓸 최적화 기법을 찾는 과제 하나에서만 27개 기법을 세 가지 모델 크기로 비교했습니다. 논문은 12월 2일 arXiv에 등록됐습니다. <a class="source-link" href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" target="_blank" rel="noopener noreferrer">Berkeley AI Research의 FantasticML 해설 ↗</a> · <a class="source-link" href="https://arxiv.org/abs/2612.03329" target="_blank" rel="noopener noreferrer">FantasticML 논문 ↗</a></p>
-          <dl class="trust-stats">
-            <div><dt>전문가가 검토한 과제</dt><dd>48개</dd></div>
-            <div><dt>평가한 모델</dt><dd>7개</dd></div>
-            <div><dt>과제당 기존 방법 중앙값</dt><dd>10개</dd></div>
-            <div><dt>모델 하나의 전체 평가</dt><dd>약 3,000 <small>H100 GPU·시간</small></dd></div>
-          </dl>
-          <p>에이전트는 작업 환경에서 지정된 코드만 고칠 수 있습니다. 연구진은 제출된 파일을 새 컨테이너로 옮기고, 에이전트가 볼 수 없었던 평가 데이터와 채점 코드로 실행했습니다. 이렇게 하면 에이전트가 작업 중에 남긴 로그나 스스로 보고한 점수에 의존하지 않고 결과를 확인할 수 있습니다.</p>
+          <h2>에이전트의 개선안은 실제로 더 나았을까</h2>
+          <p>FantasticML 연구진은 코딩 에이전트에게 이미 논문이 여럿 나온 머신러닝 문제 48개를 주고, 더 나은 방법을 코드로 제출하게 했습니다. 12월 5일 연구진이 공개한 결과에 따르면, 거의 모든 과제에서 일곱 에이전트 중 적어도 하나가 같은 조건에서 다시 시험한 기존 방법의 최고 점수를 넘었습니다. 전문가들이 코드를 읽어 보니 상위권에 든 방법 대부분은 알려진 기술을 조합한 것이었고, 일부에서 새로운 아이디어가 나왔습니다. <a class="source-link" href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" target="_blank" rel="noopener noreferrer">Berkeley AI Research의 FantasticML 해설 ↗</a></p>
+          <p>로봇 제어 과제를 보면 무엇이 나아졌는지 알 수 있습니다. 로봇이 움직이는 동안 다음 동작 명령이 늦게 도착하면 두 동작이 매끄럽게 이어지지 않습니다. 한 에이전트는 로봇이 이미 실행 중인 동작에 맞춰 다음 명령을 조정하는 코드를 냈습니다. 연구진이 시험한 다섯 조건 모두에서 기존 기법보다 점수가 높았고, 동작 명령도 더 부드럽게 이어졌습니다.</p>
+          <p>그 차이를 확인하려고 연구진은 과제마다 분야 전문가 두 명 이상과 함께 비교할 기존 방법을 골라 직접 실행했습니다. 에이전트는 개선할 부분의 코드만 고칠 수 있었습니다. 연구진은 제출된 코드만 별도 환경으로 옮겨 에이전트가 보지 못한 데이터로 시험했습니다. ‘더 나아졌다’는 판단은 여기서 기존 방법과 개선안을 같은 조건으로 비교한 결과입니다. <a class="source-link" href="https://arxiv.org/abs/2612.03329" target="_blank" rel="noopener noreferrer">FantasticML 논문 ↗</a></p>
           <figure class="trust-original">
             <a href="../assets/news/2026-12-06-fantasticml-evaluation.png"><img src="../assets/news/2026-12-06-fantasticml-evaluation.png" alt="왼쪽은 에이전트가 수정할 수 있는 연구 코드이고, 오른쪽은 제출 파일만 별도 검증 컨테이너로 넘겨 보관된 평가 데이터로 실행하고 점수를 매기는 과정입니다." width="1250" height="532" loading="lazy"></a>
             <figcaption>오른쪽 위는 에이전트가 코드를 고치는 곳이고, 아래는 연구진이 제출 파일을 채점하는 곳입니다. Bohan Lyu 외 연구진의 FantasticML 논문 그림 5 원본. <a class="source-link" href="https://arxiv.org/html/2612.03329v1/workflow_eval.png" target="_blank" rel="noopener noreferrer">논문 그림 5 원본 ↗</a> · <a class="source-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0 ↗</a></figcaption>
           </figure>
-          <p>연구진에 따르면 48개 과제 가운데 거의 모든 과제에서 적어도 한 모델이 같은 환경에서 재현한 기존 최고 점수를 넘었습니다. 전문가들은 상위 제출물 대부분이 알려진 기술을 조합했다고 평가했고, 일부에서 새로운 아이디어를 찾았습니다.</p>
-          <p>이 채점 방식을 연동 조사에 빌려 올 수 있습니다. 검증자는 테스트 프로젝트에 넣어 둔 연결을 정답표에 적어 두고, 에이전트에게는 조사할 프로젝트만 건넵니다. 제출된 목록과 정답표를 맞춰 보면 에이전트가 놓친 연결까지 셀 수 있습니다.</p>
+          <details>
+            <summary>48개 과제를 평가하는 데 들인 연산량과 비교 기준</summary>
+            <dl class="trust-stats">
+              <div><dt>전문가가 검토한 과제</dt><dd>48개</dd></div>
+              <div><dt>평가한 모델</dt><dd>7개</dd></div>
+              <div><dt>과제당 기존 방법 수의 중앙값</dt><dd>10개</dd></div>
+              <div><dt>모델 하나로 48개 과제 전체를 평가한 연산량</dt><dd>약 3,000 <small>H100 GPU·시간</small></dd></div>
+            </dl>
+            <p>예를 들어 모델 학습에 쓸 최적화 기법을 찾는 과제에서는 기존 기법 27개를 세 가지 모델 크기에서 비교했습니다. 논문은 12월 2일 arXiv에 등록됐습니다.</p>
+          </details>
+          <p>앞서 예로 든 쇼핑몰도 키 사용처 조사를 맡기기 전에 에이전트의 실력을 시험해 볼 수 있습니다. 담당자가 테스트 프로젝트의 주문 서버와 야간 정산 작업에 같은 테스트용 키를 설정하고, 에이전트에게는 사용처가 몇 곳인지 알려 주지 않습니다. 그러면 보고서에 주문 서버만 적혀 있어도 담당자는 야간 정산 작업이 빠졌다는 사실을 알아낼 수 있습니다.</p>
         </section>
 
         <section id="harness" class="news-story-section">
           <p class="news-section-label">배경 연구 · HarnessTax와 Freehand</p>
           <h2>같은 모델인데 실행 비용은 왜 달랐을까</h2>
-          <p>두 에이전트가 빠짐없이 같은 목록을 제출해도 한쪽은 파일 전체를 여러 번 읽고 다른 쪽은 필요한 줄만 읽었을 수 있습니다. 어느 방식으로 다음 조사를 맡길지 정하려면 모델에 보낸 입력량과 실행 비용도 살펴야 합니다.</p>
-          <p>코딩 에이전트가 쓸 도구와 모델에 다시 보낼 대화 기록을 관리하는 소프트웨어를 <strong>하네스</strong>라고 합니다. 12월 3일 등록된 HarnessTax 논문에서 연구진은 모델 8개와 하네스 3종(Claude Code·Codex·Pi)을 비교했습니다. 네 가지 벤치마크에서 총 7,092회 실행했습니다. <a class="source-link" href="https://arxiv.org/abs/2612.05657" target="_blank" rel="noopener noreferrer">HarnessTax 논문 ↗</a></p>
+          <p>쇼핑몰 팀이 에이전트에게 API 키 사용처를 정기적으로 조사하게 한다면, 빠짐없는 보고서 한 건을 얻는 데 얼마가 들까요? 같은 모델을 써도 비용은 달라집니다. 모델이 다음 단계로 넘어갈 때마다 어떤 도구를 쓸 수 있고 앞서 읽은 자료를 얼마나 다시 받을지 정하는 프로그램이 있기 때문입니다. 이 프로그램을 <strong>하네스</strong>라고 합니다.</p>
+          <p>HarnessTax 연구진은 같은 모델(Claude Fable 5)에 같은 과제(Terminal-Bench 4.0)를 주고 하네스만 바꿨습니다. Claude Code를 썼을 때 한 번 실행하는 비용은 Pi를 썼을 때의 2.1배였지만, 성공률에서는 통계적으로 뚜렷한 차이를 찾지 못했습니다. 연구진이 실행 기록을 살펴보니 추가 비용의 상당 부분은 모델을 부를 때마다 다시 보낸 지시문과 도구 설명, 앞선 대화에서 나왔습니다. 한 번도 쓰지 않은 도구의 설명도 보낼 때마다 입력량에 포함됐습니다. <a class="source-link" href="https://arxiv.org/abs/2612.05657" target="_blank" rel="noopener noreferrer">HarnessTax 논문 ↗</a></p>
           <figure class="trust-panel trust-charts">
             <figcaption>조건을 하나 바꿨을 때의 실행당 비용</figcaption>
             <div>
               <h3>Claude Fable 5 · Terminal-Bench 4.0</h3>
-              <p>같은 모델을 쓰고, 하네스를 바꾼 비교</p>
+              <p>같은 모델을 쓰고, 하네스를 바꾼 비교 (Pi의 실행당 비용 = 100)</p>
               <dl class="trust-bars">
                 <div><dt>Pi</dt><dd><i style="--share:47.62%"></i><b>100</b></dd></div>
                 <div><dt>Claude Code</dt><dd><i style="--share:100%"></i><b>210</b></dd></div>
               </dl>
-              <p>Claude Code의 실행당 비용은 Pi의 2.1배였습니다. 이 조건에서 성공률 차이는 통계적으로 유의하지 않았습니다.</p>
             </div>
             <div>
               <h3>Codex · Terminal-Bench 2.0</h3>
@@ -239,20 +242,23 @@
               </dl>
               <p>15개 과제에서 다른 에이전트에게 위임을 허용하자 비용이 약 3배가 됐고, 성공률 개선은 관찰되지 않았습니다.</p>
             </div>
-            <p class="trust-note">논문 수치를 각 비교의 첫 조건이 100이 되도록 환산했습니다. 두 그래프의 100은 서로 다른 기준 비용입니다. <a class="source-link" href="https://arxiv.org/html/2612.05657v1" target="_blank" rel="noopener noreferrer">HarnessTax 실험 설계와 원자료 표 ↗</a></p>
+            <p class="trust-note">각 그래프에서 첫 번째 막대를 100으로 잡았습니다. 12월 3일 등록된 논문의 주 실험은 모델 8개와 하네스 3종을 네 가지 벤치마크에서 총 7,092회 실행한 비교입니다. 위임 지시를 바꾼 실험은 별도로 진행했습니다. <a class="source-link" href="https://arxiv.org/html/2612.05657v1" target="_blank" rel="noopener noreferrer">HarnessTax 실험 설계와 원자료 표 ↗</a></p>
           </figure>
-          <p>연구진이 실행 기록을 분석해 보니 모델을 호출할 때마다 시스템 지시문, 도구 설명, 앞선 대화가 다시 입력되면서 비용이 늘었습니다. 한 번도 쓰지 않은 도구도 설명을 매번 보내면 비용이 듭니다.</p>
-          <h3>Freehand가 모델에 맡긴 결정</h3>
-          <p>Microsoft Research와 대학 공동 연구진은 12월 1일 등록한 논문에서 <strong>Freehand</strong>를 소개했습니다. 모델은 약 200단어의 지시문과 셸 도구 하나로 시작하며, 사용한 비용과 시간을 확인할 수 있습니다. 작업에 필요한 도구를 구성하고 대화 기록에서 어떤 내용을 남길지도 모델이 정합니다. <a class="source-link" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">Freehand 논문 ↗</a> · <a class="source-link" href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">Freehand 공개 코드 ↗</a></p>
+          <h3>78쪽짜리 문서를 몇 번이나 다시 읽어야 할까</h3>
+          <p>Microsoft Research와 대학 공동 연구진이 12월 1일 발표한 <strong>Freehand</strong>는 읽을 자료와 남길 기록을 모델이 직접 고르게 했습니다. 금융 공시 분석 과제에서 OpenCode는 78쪽짜리 공시를 한 번 열자 이후 모델을 부를 때마다 문서 전체를 다시 보냈습니다. Freehand를 쓴 모델은 공시를 텍스트로 바꾼 뒤 필요한 대목만 골라 읽었습니다. 이 한 건의 점수는 비슷했고, 비용은 OpenCode에서 13.09달러, Freehand에서 2.66달러였습니다. <a class="source-link" href="https://arxiv.org/html/2612.02442v1" target="_blank" rel="noopener noreferrer">Freehand 논문 그림 7의 금융 공시 사례 ↗</a></p>
           <p>연구진이 다섯 업무 영역에서 고성능 모델을 시험한 결과, 11개 조건 모두에서 Freehand가 각 모델의 공식 하네스보다 높은 점수를 받았습니다. 평균 점수는 <strong>5.1점 높았고 비용은 49% 낮았습니다.</strong> 성능이 낮은 모델에서는 공식 하네스가 앞섰습니다. <a class="source-link" href="https://microsoft.github.io/FreeHand/" target="_blank" rel="noopener noreferrer">Freehand 연구팀의 비교 결과 ↗</a></p>
-          <p>금융 공시 분석 과제 한 건에서 비용 차이가 어떻게 생기는지 볼 수 있습니다. OpenCode는 78쪽짜리 공시를 읽어 들인 뒤 모델을 호출할 때마다 문서 전체를 다시 보냈습니다. Freehand는 문서를 텍스트로 바꾸고 필요한 대목만 보냈습니다. 두 실행의 점수는 비슷했고 비용은 각각 13.09달러와 2.66달러였습니다. <a class="source-link" href="https://arxiv.org/html/2612.02442v1" target="_blank" rel="noopener noreferrer">Freehand 논문 그림 7의 금융 공시 사례 ↗</a></p>
-          <table class="trust-table"><caption>연구진이 비교한 두 가지 하네스 설계</caption>
-            <thead><tr><th scope="col">결정</th><th scope="col">절차를 미리 정하는 설계</th><th scope="col">Freehand</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">쓸 도구</th><td>준비된 전용 도구와 실행 절차를 제공합니다.</td><td>셸 하나를 제공하고 모델이 작업에 필요한 도구를 구성합니다.</td></tr>
-              <tr><th scope="row">남길 문맥</th><td>정해진 기준에 따라 실행 환경이 대화 기록을 압축합니다.</td><td>모델이 대화 기록을 읽고 다시 필요할 내용을 고릅니다.</td></tr>
-            </tbody>
-          </table>
+          <details>
+            <summary>Freehand에서 도구와 대화 기록을 다루는 방식</summary>
+            <p>모델은 약 200단어의 지시문과 셸 도구 하나로 시작하며, 사용한 비용과 시간을 확인할 수 있습니다. <a class="source-link" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">Freehand 논문 ↗</a> · <a class="source-link" href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">Freehand 공개 코드 ↗</a></p>
+            <table class="trust-table"><caption>연구진이 비교한 두 가지 하네스 설계</caption>
+              <thead><tr><th scope="col">결정</th><th scope="col">절차를 미리 정하는 설계</th><th scope="col">Freehand</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">쓸 도구</th><td>준비된 전용 도구와 실행 절차를 제공합니다.</td><td>셸 하나를 제공하고 모델이 작업에 필요한 도구를 구성합니다.</td></tr>
+                <tr><th scope="row">남길 문맥</th><td>정해진 기준에 따라 실행 환경이 대화 기록을 압축합니다.</td><td>모델이 대화 기록을 읽고 다시 필요할 내용을 고릅니다.</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p>쇼핑몰 팀이라면 같은 모델에 같은 테스트 프로젝트를 주고 하네스만 바꿔 볼 수 있습니다. 먼저 주문 서버와 야간 정산 작업을 모두 찾아 근거를 댄 보고서가 몇 건인지 셉니다. 실패와 재시도에 든 금액까지 합친 뒤 통과한 보고서 수로 나누면, <strong>믿고 쓸 수 있는 보고서 한 건의 비용</strong>을 비교할 수 있습니다.</p>
         </section>
 
         <section id="design" class="news-story-section">
