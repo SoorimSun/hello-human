@@ -1,0 +1,148 @@
+/* 기업용 코딩 에이전트 가이드의 실행 경계와 환경 비교 */
+.security-map {
+  margin: 30px 0 0;
+  padding: clamp(20px, 4vw, 34px);
+  border-radius: var(--radius);
+  background: var(--term-bg);
+  color: var(--term-ink);
+}
+.security-map figcaption { font-size: clamp(20px, 3vw, 28px); font-weight: 750; line-height: 1.35; }
+.map-task { margin: 20px 0; padding: 8px 0 12px; border-bottom: 1px solid #656064; color: #c8c3c1; font-size: 14px; }
+.map-task strong { margin-left: 7px; color: var(--term-ink); }
+.map-layers { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.map-layer { display: grid; align-content: start; gap: 6px; padding: 15px 18px; border: 1px dashed #aaa1a0; border-radius: 9px; }
+.map-limit { border: 2px solid var(--term-accent); background: rgb(255 138 76 / 6%); }
+.map-layer small { color: #ccc5c1; font-size: 13px; }
+.map-layer strong { font-size: 20px; line-height: 1.35; }
+.map-layer span { font-size: 14px; line-height: 1.65; }
+.map-arrow { align-self: center; color: var(--term-accent); font-size: 23px; }
+.security-map .map-note { margin: 18px 0 0; color: #d3cecb; font-size: 14px; line-height: 1.65; }
+.security-map .map-note a { color: var(--term-accent); }
+
+.security-table table { min-width: 0; }
+.security-table tbody th { width: 35%; }
+.security-table tbody tr:last-child th { border-bottom: 0; }
+.policy-matrix table { min-width: 0; table-layout: fixed; word-break: keep-all; overflow-wrap: anywhere; }
+.policy-matrix thead th:first-child { width: 21%; }
+.policy-matrix thead th { color: var(--ink); }
+.policy-matrix tbody th { background: var(--surface); }
+.policy-matrix td { border-left: 1px solid var(--line); }
+.policy-matrix tbody tr:last-child th { border-bottom: 0; }
+.policy-matrix td::before {
+  display: none;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  content: attr(data-environment);
+}
+.policy-matrix td[colspan]::before { display: block; }
+.policy-keys { padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
+.policy-keys summary { color: var(--accent); font-weight: 700; cursor: pointer; }
+.guide-section .policy-keys ul { margin: 12px 0; }
+.risk-list { display: grid; grid-template-columns: minmax(120px, 27%) 1fr; margin: 24px 0; }
+.risk-list dt, .risk-list dd { margin: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+.risk-list dt { padding-right: 22px; font-weight: 750; }
+.risk-list dd { font-size: 16px; }
+
+.security-flow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.security-flow li {
+  position: relative;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 3px solid var(--accent);
+}
+.security-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+.security-flow li strong { display: block; margin-bottom: 6px; font-size: 16px; }
+.security-flow li span { display: block; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+.environment-compare {
+  min-width: 0;
+  margin: 22px 0;
+  padding: 18px clamp(14px, 3vw, 25px) 23px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.environment-compare legend { padding: 0 6px; font-size: 18px; font-weight: 750; }
+.environment-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 17px; }
+.environment-choices label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; cursor: pointer; }
+.environment-choices input { margin: 0; accent-color: var(--accent); }
+.environment-choices label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.environment-choices label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.environment-result { padding: 18px; border-left: 3px solid var(--accent); background: var(--surface-2); }
+.environment-result strong { font-size: 18px; line-height: 1.45; }
+.environment-result dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; margin: 14px 0 0; font-size: 15px; }
+.environment-result dt { font-weight: 700; }
+.environment-result dd { margin: 0; }
+.resource-map { display: grid; grid-template-columns: minmax(0, 3fr) auto minmax(0, 2fr); align-items: center; gap: 10px; margin: 16px 0 20px; }
+.resource-zone { padding: 12px 14px; border: 2px solid var(--accent); border-radius: 7px; background: var(--surface); }
+.resource-zone b { display: block; margin-bottom: 8px; font-size: 14px; }
+.resource-zone > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.resource-zone span { padding: 3px 7px; border-radius: 3px; background: var(--surface-2); font-size: 13px; }
+.resource-map i { color: var(--accent); font-style: normal; }
+.resource-edge { padding: 10px; border: 1px dashed var(--muted); border-radius: 5px; font-size: 14px; text-align: center; }
+.original-figure { margin-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.original-figure summary { padding-top: 12px; color: var(--accent); cursor: pointer; }
+.original-figure figure { margin: 12px 0 0; }
+.original-figure img { display: block; width: 100%; height: auto; }
+.original-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.environment-compare:has(input:checked) .environment-result { display: none; }
+.environment-compare:has([value="local"]:checked) #env-local,
+.environment-compare:has([value="sandbox"]:checked) #env-sandbox,
+.environment-compare:has([value="cloud"]:checked) #env-cloud { display: block; }
+
+.guide-section .pilot-timeline { margin: 25px 0; padding: 0; list-style: none; }
+.pilot-timeline li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; position: relative; margin: 0; padding: 0 0 20px 21px; border-left: 1px solid var(--line); }
+.pilot-timeline li::before { position: absolute; top: 7px; left: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); content: ""; }
+.pilot-timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.pilot-timeline li > span { color: var(--accent); font-size: 15px; font-weight: 700; }
+.pilot-timeline li p { margin: 3px 0 0; font-size: 16px; }
+
+@media (max-width: 680px) {
+  .map-layers { grid-template-columns: 1fr; gap: 8px; }
+  .map-arrow { justify-self: center; line-height: 1; transform: rotate(90deg); }
+  .risk-list { display: block; }
+  .risk-list dt { padding: 14px 0 4px; }
+  .risk-list dd { padding: 0 0 14px; border: 0; }
+  .security-flow ol { grid-template-columns: 1fr; gap: 14px; }
+  .security-flow li { padding: 0 0 0 14px; border-top: 0; border-left: 3px solid var(--accent); }
+  .security-flow li:not(:last-child)::after { top: auto; bottom: 0; left: -6px; transform: rotate(135deg); }
+  .security-table th, .security-table td { padding: 10px 8px; }
+  .guide-story .policy-matrix { overflow: visible; }
+  .policy-matrix table, .policy-matrix tbody, .policy-matrix tr,
+  .policy-matrix tbody th, .policy-matrix td { display: block; }
+  .policy-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .policy-matrix tbody th { padding: 11px 14px; border: 0; background: var(--surface-2); }
+  .policy-matrix tr:first-child th { border-radius: 9px 9px 0 0; }
+  .policy-matrix td { padding: 9px 14px 13px; border: 0; }
+  .policy-matrix td + td { border-top: 1px dashed var(--line); }
+  .policy-matrix td::before { display: block; }
+  .environment-result dl { grid-template-columns: 1fr; gap: 0; }
+  .environment-result dd + dt { margin-top: 8px; }
+  .resource-map { grid-template-columns: 1fr; gap: 5px; }
+  .resource-map i { justify-self: center; line-height: 1; transform: rotate(90deg); }
+  .pilot-timeline li { grid-template-columns: 1fr; gap: 1px; }
+}
+
+@media print {
+  .environment-choices { display: none; }
+  .environment-compare:has(input:checked) .environment-result { display: block; margin-bottom: 10px; }
+}
