@@ -35,6 +35,7 @@
 
 - 중국에서 12월 1일 초대제 베타를 시작했다. 12월 3일에는 JD 측이 초대 코드 제한을 해제했다고 현지 언론에 밝혔다. [12월 1일 快科技 보도](https://news.mydrivers.com/1/1170/1170034.htm) · [12월 3일 时代财经 보도, 东方财富 게재](https://finance.eastmoney.com/a/202612033946883755.html)
 - [JD.com의 12월 7일 영문 발표](https://jdcorporateblog.com/jd-com-launches-joyai-beta-a-personal-ai-agent-that-turns-everyday-requests-into-action/)는 기존 베타의 공식 후속 소개로 분류했다. JD의 자체 모델과 소매·물류·생활 서비스, 외부 DiDi·McDonald’s·Luckin Coffee 연결, 사용자 확인 후 구매, 예약전화와 후속 보고, 에이전트 간 일정 조율, 개인화를 회사 설명으로 확인했다.
+- [중국 App Store의 개발사 소개 화면](https://apps.apple.com/cn/app/id6738300386)과 [Apple의 앱 배포 정보](https://itunes.apple.com/lookup?id=6738300386&country=cn)를 대조했다. 12월 8일 확인한 버전은 3.0.2다. 두 번째 이미지에는 JD 직영 상품 요청과 결제 완료 카드가, 세 번째 이미지에는 예산과 휴식 요청을 반영한 여행 일정이 나온다. 제품 소개용 예시이며 영문 발표의 사용자 승인 절차나 실제 결제 처리를 독립 검증한 자료는 아니다. [이미지 원본과 판독 기록](../assets/news/interoperable-context-media.md)
 - 두 회사의 고객 접점과 자산을 비교한 부분은 편집부의 해석이다. 사업자별 프로토콜, 구매 성공률, 비용, 운영 규모는 이 발표로 확정할 수 없다.
 
 ## AWS Context 배경
