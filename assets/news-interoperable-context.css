@@ -1,0 +1,93 @@
+.context-issue .news-article-header h1 {
+  max-width: none;
+  font-size: clamp(2.4rem, 6.4vw, 4.6rem);
+}
+.context-issue h1 span, .context-issue h1 em { display: block; }
+.context-issue :is(h1, h2, h3, .news-deck, figcaption) { text-wrap: balance; }
+.context-issue .news-deck { max-width: 52rem; }
+.context-issue #context { margin-top: 3rem; }
+.context-issue .news-summary strong { margin-right: 0; }
+.context-issue .news-story h3 { margin: 1.8rem 0 .75rem; }
+.ctx-panel {
+  margin: 1.6rem 0;
+  padding: clamp(1rem, 3vw, 1.7rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.ctx-panel figcaption, .context-issue .ctx-calc h3 {
+  margin: 0 0 1.1rem;
+  font-size: 1.2rem;
+  font-weight: 750;
+  line-height: 1.45;
+}
+.ctx-panel small, .ctx-note {
+  display: block;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.ctx-compare, .ctx-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0 0 1.2rem;
+}
+.ctx-compare > div { padding-top: .7rem; border-top: 2px solid var(--ink); }
+.ctx-compare > div:last-child { border-color: var(--accent); }
+.ctx-compare p, .ctx-roles span, .ctx-root span { margin: .45rem 0 0; font-size: .96rem; line-height: 1.65; }
+.ctx-table { width: 100%; margin: 1.4rem 0; border-collapse: collapse; font-size: .96rem; line-height: 1.65; }
+.ctx-table caption { padding: 0 0 .6rem; text-align: left; font-weight: 700; }
+.ctx-table th, .ctx-table td { padding: .7rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.ctx-table thead { background: var(--surface-2); border-top: 2px solid var(--ink); }
+#context .ctx-table tbody th { width: 25%; }
+#kimi .ctx-table { table-layout: fixed; }
+.ctx-markets { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+.ctx-markets figcaption { grid-column: 1 / -1; margin: 0; }
+.ctx-markets img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.ctx-markets-list { margin: 0 0 1rem; }
+.ctx-markets-list dt { margin-top: .65rem; font-weight: 700; }
+.ctx-markets-list dd { margin: .15rem 0 0; }
+.ctx-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: #141414; }
+.context-issue .ctx-video figcaption { display: block; font-size: .87rem; }
+.ctx-root { padding: .8rem 1.1rem; border-left: 3px solid var(--accent); background: var(--surface-2); }
+.ctx-root span, .ctx-roles span { display: block; }
+.ctx-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.ctx-roles li { position: relative; padding-top: 1.6rem; }
+.ctx-roles li::before { position: absolute; content: ""; top: 0; left: .8rem; height: 1.15rem; border-left: 1px solid var(--muted); }
+.ctx-boundary { padding: .9rem 0 0; border-top: 1px dashed var(--muted); }
+.ctx-boundary strong { display: block; }
+.ctx-steps { margin: 1rem 0; padding-left: 1.35rem; }
+.ctx-steps li { margin: .65rem 0; padding-left: .25rem; }
+.context-issue summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.context-issue details { margin: 1rem 0; }
+.context-issue details p { margin: .6rem 0 0; }
+.context-issue pre { padding: 1rem; border-radius: .5rem; background: var(--surface-2); font-size: .85rem; line-height: 1.55; overflow-x: auto; }
+.ctx-calc { font-variant-numeric: tabular-nums; }
+.ctx-calc fieldset { margin: .9rem 0; padding: 0; min-width: 0; border: 0; }
+.ctx-calc legend { padding: 0 0 .4rem; color: var(--muted); font-size: .93rem; font-weight: 650; }
+.ctx-calc label { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem; font-size: .96rem; }
+.ctx-calc label span { flex-shrink: 0; font-weight: 750; }
+.ctx-calc input { display: block; width: 100%; height: 1.8rem; margin: 0 0 .5rem; accent-color: var(--accent); cursor: pointer; }
+.ctx-money td, .ctx-money thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+.ctx-money tbody tr:last-child { font-weight: 750; background: var(--surface-2); }
+.ctx-outcome { padding: .85rem 1rem; border-left: 3px solid var(--accent); background: var(--surface-2); font-size: 1.08rem; font-weight: 750; }
+.ctx-hours { margin: 1.2rem 0; }
+.ctx-hours > div + div { margin-top: .7rem; }
+.ctx-hours p { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.context-issue .ctx-hours p { margin-bottom: .3rem; }
+.ctx-hours b { white-space: nowrap; }
+.ctx-track { height: .55rem; background: var(--surface-2); border-radius: .5rem; overflow: hidden; }
+.ctx-track span { display: block; height: 100%; background: var(--muted); }
+.ctx-track [data-bar="shared"] { background: var(--accent); }
+@media (max-width: 600px) {
+  .context-issue .news-article-header h1 { font-size: clamp(1.62rem, 7.8vw, 2.65rem); }
+  .ctx-compare, .ctx-markets { grid-template-columns: 1fr; }
+  .ctx-markets > a { max-width: 15rem; }
+  .ctx-roles { grid-template-columns: 1fr; gap: .65rem; margin: .9rem 0; padding-left: .85rem; border-left: 1px solid var(--muted); }
+  .ctx-roles li { padding: 0; }
+  .ctx-roles li::before { display: none; }
+  .ctx-table { font-size: .87rem; overflow-wrap: anywhere; }
+  .ctx-table th, .ctx-table td { padding: .55rem .35rem; }
+  .ctx-panel { padding: 1rem; }
+}
