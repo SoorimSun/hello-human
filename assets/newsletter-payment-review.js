@@ -41,10 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const selected = new Set(new FormData(scoreForm).getAll('order'));
     const missed = [...expected].filter(order => !selected.has(order));
     const extra = [...selected].filter(order => !expected.has(order));
-    feedback.textContent = [
-      '확인이 필요한 ' + expected.size + '건 중 ' + (expected.size - missed.length) + '건을 찾았습니다.',
-      '놓친 주문 ' + (missed.join(', ') || '없음') + '.',
-      '추가 확인이 필요 없는 주문을 고른 경우 ' + (extra.join(', ') || '없음') + '.'
-    ].join(' ');
+    const result = ['확인이 필요한 주문 ' + expected.size + '건 중 ' + (expected.size - missed.length) + '건을 찾았습니다.'];
+    if (missed.length) result.push('빠뜨린 주문번호는 ' + missed.join(', ') + '입니다.');
+    if (extra.length) result.push('선택한 주문 중 ' + extra.join(', ') + '번은 두 표의 금액이 맞습니다.');
+    feedback.textContent = result.join(' ');
   });
 });

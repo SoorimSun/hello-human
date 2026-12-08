@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>헬로우 휴먼 뉴스레터 10 · 결제는 됐는데 주문이 안 보인다면, AI에 어디까지 맡길까</title>
-<meta name="description" content="12월 1일부터 7일까지의 새 글 8편. 주문 합계와 결제 합계가 모두 15만 원인 가상 쇼핑몰에서 AI가 확인이 필요한 주문을 찾아내는지 시험합니다.">
+<meta name="description" content="12월 1일부터 7일까지의 새 글 8편을 담았습니다. 주문액과 결제액이 각각 15만 원인 가상 쇼핑몰에서 AI가 두 장부를 대조해 놓친 주문을 찾을 수 있을까요?">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-08">
 <meta property="og:title" content="헬로우 휴먼 뉴스레터 10 · 결제는 됐는데 주문이 안 보인다면, AI에 어디까지 맡길까">
-<meta property="og:description" content="주문과 결제 합계는 모두 15만 원입니다. 그런데 주문별로 맞춰 봐도 같을까요? 가상 마감 자료를 AI에 맡기고 어떤 주문을 놓쳤는지 확인해 보세요.">
+<meta property="og:description" content="하루 주문액도, 결제액도 15만 원입니다. 그런데 카드 승인 문자를 받은 고객은 주문을 찾을 수 없습니다. 가상 쇼핑몰의 두 장부를 AI와 함께 읽어봅니다.">
 <meta property="og:image" content="https://soorimsun.github.io/hello-human/assets/social/hellobot.jpg">
 <meta property="og:image:alt" content="헬로우 휴먼의 마스코트 헬로봇">
 <meta name="twitter:card" content="summary_large_image">
@@ -54,14 +54,14 @@
     <a class="news-back" href="./">← 뉴스레터 목록</a>
     <p class="news-kicker">HELLO, HUMAN / LETTER 10</p>
     <h1 id="letter-title">결제는 됐는데 주문이 안 보인다면,<br> <span>AI에 어디까지 맡길까</span></h1>
-    <p class="letter-deck">쇼핑몰의 주문 합계도, 결제사가 승인과 취소를 집계한 금액도 15만 원입니다. 그런데 한 고객은 카드 승인 문자를 받고도 주문을 찾을 수 없습니다. 마감 보고서에는 무엇이 빠졌을까요?</p>
+    <p class="letter-deck">AI가 밤새 주문표와 결제 내역을 대조해 둔다면, 아침 담당자는 두 기록이 어긋난 거래부터 살펴볼 수 있습니다.</p>
     <div class="letter-meta"><time datetime="2026-12-08">2026년 12월 8일 발행</time><span>12월 1일~7일의 소식</span><span>새 글 8편</span></div>
   </header>
 
   <div class="letter-intro">
     <p>안녕하세요, 헬로우 휴먼 멤버 여러분. 열 번째 편지입니다.</p>
-    <p>“카드 승인 문자는 왔는데 주문 내역이 비어 있어요.” 이런 문의를 받았다고 해볼게요. 상담원이 주문을 찾는 동안 고객은 같은 물건을 다시 사도 될지 기다립니다. 이때 AI가 “주문이 없습니다”라고 답하면, 상담원은 어디까지 확인한 말인지 다시 물어야 합니다.</p>
-    <p>결제사의 승인 기록에 주문번호와 금액이 남아 있다면 그 번호로 쇼핑몰의 주문표를 찾아볼 수 있습니다. 이번 호에는 이 일을 AI에 맡겨볼 <a href="#practice">가상 쇼핑몰의 마감 자료와 요청문</a>을 담았습니다. AI가 골라낸 번호를 대조해 보면 놓친 주문도, 괜한 확인을 부탁한 주문도 드러납니다.</p>
+    <p>“카드 승인 문자는 왔는데 주문 내역이 비어 있어요. 다시 사도 되나요?” 상담원에게도 난감한 질문입니다. 화면에서 주문을 찾지 못했다는 이유로 고객에게 다시 결제해 달라고 할 수는 없으니까요.</p>
+    <p>AI가 “주문이 없습니다”라고만 답하면 상담원은 조사를 처음부터 해야 합니다. 어느 주문번호로 얼마가 승인됐고 어느 장부에서 그 번호가 빠졌는지 알려주면, 다음에 열어볼 기록을 정할 수 있습니다. 이번 호 끝에 <a href="#practice">주문표와 결제 알림표를 AI에 건네는 실험</a>을 마련했습니다.</p>
   </div>
 
   <section class="letter-picks" aria-labelledby="picks-heading">
@@ -69,20 +69,20 @@
     <div class="letter-pick-grid">
       <a class="letter-pick" href="../news/2026-12-07-delegated-execution.html#experiment">
         <small>뉴스 70 · <time datetime="2026-12-07">12. 07</time></small>
-        <strong>노트북을 닫은 뒤, 조사는 어디서 이어질까</strong>
-        <p>Google Antigravity의 원격 에이전트는 구글 클라우드에서 작업을 이어갑니다. 글 뒷부분에서는 이처럼 오래 걸리는 일의 예로, 결제 기록과 주문 기록이 어긋난 거래를 밤새 조사해 아침 담당자에게 넘기는 실험을 제안합니다.</p>
+        <strong>밤새 거래를 조사했다면 아침에 무엇을 넘길까</strong>
+        <p>구글 Antigravity의 원격 에이전트는 노트북을 닫아도 클라우드에서 작업을 이어갑니다. 모임은 결제와 주문 기록이 어긋난 거래를 밤사이 조사하는 실험을 제안합니다. AI가 기록을 시간순으로 모아 두면, 아침 담당자는 그 내용을 보고 주문을 복구할지 조금 더 기다릴지 결정합니다.</p>
         <span>거래 조사 실험 읽기 →</span>
       </a>
       <a class="letter-pick" href="../news/2026-12-02-agent-execution-control.html#simulator">
         <small>뉴스 65 · <time datetime="2026-12-02">12. 02</time></small>
         <strong>3만 원 환불 요청이 두 번 도착하면</strong>
-        <p>앱이 답을 기다리다 같은 환불 요청을 다시 보냈습니다. 잔액이 충분하면 두 요청 모두 금액 검사를 통과합니다. 모의 주문에서 첫 요청과 재전송을 차례로 눌러, 이미 지급한 기록을 확인할 때 결과가 어떻게 달라지는지 볼 수 있습니다.</p>
+        <p>모의 주문에서 환불할 수 있는 잔액은 9만 원입니다. 3만 원을 돌려준 뒤 앱이 같은 요청을 다시 보내도 잔액은 충분합니다. 첫 요청과 재전송을 비교해 보면, 두 번째 지급을 막으려면 잔액 외에 무엇을 확인해야 하는지 알 수 있습니다.</p>
         <span>모의 환불 해보기 →</span>
       </a>
       <a class="letter-pick" href="../guides/2026-12-07-securing-coding-agents.html#boundaries">
         <small>가이드 16 · <time datetime="2026-12-07">12. 07</time></small>
         <strong>테스트를 허용하면 어떤 파일까지 열릴까</strong>
-        <p>Claude Code에 실패한 테스트를 고쳐 달라고 했습니다. 테스트가 실행되는 동안 개발자의 서버 접속 키도 읽을 수 있을까요? 같은 테스트를 개발자 PC와 격리된 환경에서 실행할 때, 파일 접근 범위가 어떻게 달라지는지 비교해 보세요.</p>
+        <p>Claude Code에 실패한 테스트를 고쳐 달라고 했습니다. 그 테스트를 돌리는 프로그램이 개발자의 서버 접속 키까지 읽을 수 있을까요? 개발자 PC에서 실행할 때와 접근할 파일을 제한한 환경에서 실행할 때의 차이를 살펴봅니다.</p>
         <span>세 가지 실행 환경 비교하기 →</span>
       </a>
     </div>
@@ -103,31 +103,31 @@
     <ol class="letter-entries">
       <li class="letter-entry"><div class="letter-entry-meta"><span>뉴스 70</span><time datetime="2026-12-07">12. 07</time></div><div>
         <h3><a href="../news/2026-12-07-delegated-execution.html">내 PC에 원격 접속할 때와 클라우드에 일을 맡길 때 →</a></h3>
-        <p>Antigravity로 내 PC를 원격 조작하려면 PC를 켜 둬야 합니다. 구글 클라우드에 작업을 맡기면 노트북이 잠들어도 테스트가 이어지고, 원격 환경에서 사용할 권한은 따로 정합니다.</p>
+        <p>Antigravity로 내 PC에 원격 접속할 때는 그 PC가 켜져 있어야 합니다. 구글 클라우드에 테스트를 맡기면 내 PC는 꺼도 됩니다. 다만 클라우드에서 에이전트가 어떤 명령을 실행해도 되는지는 따로 설정합니다.</p>
       </div></li>
       <li class="letter-entry"><div class="letter-entry-meta"><span>뉴스 69</span><time datetime="2026-12-06">12. 06</time></div><div>
-        <h3><a href="../news/2026-12-06-trust-engineering.html">운동화 한 켤레를 보내는 동안 배송지는 몇 번 암호화될까 →</a></h3>
-        <p>OpenAI와 Anthropic의 암호 연구를 계기로, 가상 쇼핑몰에서 고객 주소가 브라우저를 떠나 물류사에 닿기까지 따라갑니다. 어느 구간의 암호 방식을 쇼핑몰이 확인할 수 있고 어디부터 협력사에 물어야 하는지 그림으로 짚습니다.</p>
+        <h3><a href="../news/2026-12-06-trust-engineering.html">운동화 배송지가 물류사에 닿기까지, 누가 암호화를 확인할까 →</a></h3>
+        <p>OpenAI와 Anthropic의 암호 연구를 계기로, 고객이 입력한 주소가 가상 쇼핑몰을 거쳐 물류사에 전달되는 경로를 그렸습니다. 고객의 브라우저에서 확인한 암호화 방식은 첫 구간에만 해당합니다. 출고 때 주소를 보내는 연결은 물류사와 따로 확인해야 합니다.</p>
       </div></li>
       <li class="letter-entry"><div class="letter-entry-meta"><span>뉴스 68</span><time datetime="2026-12-05">12. 05</time></div><div>
         <h3><a href="../news/2026-12-05-commerce-agent-gateway.html">G마켓에서 쿠폰을 비교한 닷츠는 언제 결제로 넘어갈까 →</a></h3>
-        <p>G마켓이 공개한 절차에서 닷츠는 로그인한 고객의 쿠폰을 비교해 최종 가격을 알려줍니다. 고객이 상품을 사 달라고 요청하면 배송지와 결제수단을 확인합니다. 쿠팡이 외부 AI의 상품 조회에 둔 조건도 함께 살펴봅니다.</p>
+        <p>G마켓의 설명에 따르면 닷츠는 로그인한 고객의 쿠폰을 비교해 최종 가격을 알려주고, 고객이 구매를 요청하면 배송지와 결제수단을 확인합니다. 쿠팡에서는 외부 AI가 상품 정보만 읽을 때도 미리 서면 승인을 받거나 쿠팡이 따로 허용한 방식을 써야 합니다.</p>
       </div></li>
       <li class="letter-entry"><div class="letter-entry-meta"><span>뉴스 67</span><time datetime="2026-12-04">12. 04</time></div><div>
         <h3><a href="../news/2026-12-04-intent-to-action.html">“내일 오전 방송 상품을 확인해 줘”라고 하면 →</a></h3>
-        <p>Salesforce의 음성 모델은 말로 낸 추론 문제에서 97%를 맞혔지만, 정책을 지키며 끝까지 해결한 모의 상담은 절반에 못 미쳤습니다. 글에서는 방송 PD의 요청을 예로 들어, 편성표와 재고를 같은 상품번호로 맞춘 보고서를 만드는 실험을 제안합니다.</p>
+        <p>Salesforce가 소개한 음성 모델은 말로 낸 추론 문제의 97%를 맞혔습니다. 같은 모델이 상담 정책을 지키며 끝까지 해결한 모의 상담은 절반에 못 미쳤습니다. 기사에서는 방송 PD의 요청을 예로 들어, AI가 편성표에서 대상 상품을 찾고 그 번호로 재고까지 확인하는지 시험하는 방법을 제안합니다.</p>
       </div></li>
       <li class="letter-entry"><div class="letter-entry-meta"><span>뉴스 66</span><time datetime="2026-12-03">12. 03</time></div><div>
         <h3><a href="../news/2026-12-03-agent-infrastructure.html">다른 팀이 데이터를 초기화해도 내 테스트 주문이 남으려면 →</a></h3>
-        <p>AWS가 시험 공개한 Aurora PostgreSQL의 브랜치 기능으로 같은 원본에서 작업별 데이터베이스를 만들 수 있습니다. 상품 팀이 자기 쪽 데이터를 바꿔도 주문 팀은 준비해 둔 주문으로 검사를 계속할 수 있습니다.</p>
+        <p>AWS가 Aurora PostgreSQL에서 시험 공개한 기능을 쓰면 두 팀이 같은 원본에서 출발해 각자 쓸 데이터베이스를 만들 수 있습니다. 상품 팀이 자기 쪽 데이터를 초기화하는 동안에도 주문 팀은 미리 만들어 둔 주문으로 테스트를 이어갑니다.</p>
       </div></li>
       <li class="letter-entry"><div class="letter-entry-meta"><span>뉴스 65</span><time datetime="2026-12-02">12. 02</time></div><div>
         <h3><a href="../news/2026-12-02-agent-execution-control.html">환불 지침 두 개가 충돌하면 어느 쪽을 따를까 →</a></h3>
-        <p>AWS가 시험 공개한 Greenlight는 업무 문서와 작업 기록에서 에이전트가 지킬 규칙을 제안합니다. 글 속 예시처럼 반품을 기다리라는 지침과 즉시 환불하라는 지침이 충돌하면, 담당자가 우선할 규칙을 정한 뒤 도구 호출에 적용합니다.</p>
+        <p>반품이 끝나야 환불해 준다는 규정이 있는데, 상담 지침에는 고객이 다시 연락하면 즉시 환불하라고 적혀 있습니다. AWS가 시험 공개한 Greenlight는 이런 충돌을 찾아냅니다. 어느 지침을 우선할지는 담당자가 정하고, 승인된 규칙은 에이전트가 도구를 쓰기 전에 적용됩니다.</p>
       </div></li>
       <li class="letter-entry"><div class="letter-entry-meta"><span>뉴스 64</span><time datetime="2026-12-01">12. 01</time></div><div>
         <h3><a href="../news/2026-12-01-work-completion.html">선물 다섯 개를 결제하면 쇼핑을 끝낸 걸까 →</a></h3>
-        <p>로이터 기자는 Meta의 쇼핑 에이전트 Muse에 예산 200달러와 배송 기한을 주고 선물 다섯 개를 맡겼습니다. 다섯 개 모두 예산 안에서 샀고, 기자가 정한 날까지 도착한 선물은 두 개였습니다.</p>
+        <p>로이터 기자는 Meta의 쇼핑 에이전트 Muse에 선물 다섯 개를 200달러 안에서 사 달라고 부탁하며 배송 기한도 정했습니다. Muse는 기자의 승인을 받아 예산 안에서 다섯 개를 모두 샀습니다. 약속한 날까지 도착한 선물은 두 개였습니다.</p>
       </div></li>
     </ol>
   </section>
@@ -137,7 +137,7 @@
     <ol class="letter-entries">
       <li class="letter-entry"><div class="letter-entry-meta"><span>가이드 16</span><time datetime="2026-12-07">12. 07</time></div><div>
         <h3><a href="../guides/2026-12-07-securing-coding-agents.html">기업을 위한 코딩 에이전트 보안 가이드 →</a></h3>
-        <p>수정안을 보면 에이전트가 고친 줄은 알 수 있지만, 테스트가 실행되면서 읽은 파일은 보이지 않습니다. Anthropic의 기업 가이드를 바탕으로 파일 읽기를 막는 설정과 실제로 차단됐는지 확인할 기록을 짝지어 봅니다.</p>
+        <p>코드의 변경 내역에는 에이전트가 고친 줄이 남습니다. 테스트 프로그램이 실행 중에 어떤 파일을 열었는지는 거기서 알 수 없습니다. Anthropic의 기업 가이드를 바탕으로, 특정 파일의 읽기를 막는 설정과 그 설정이 실제로 작동했는지 확인할 기록을 함께 살펴봅니다.</p>
       </div></li>
     </ol>
   </section>
@@ -145,12 +145,12 @@
   <aside id="practice" class="letter-practice letter-section" aria-labelledby="practice-heading">
     <p class="news-section-label">함께 해볼 작은 실험</p>
     <h2 id="practice-heading">양쪽 다 15만 원인데, 오늘 마감해도 될까</h2>
-    <p>편집부가 만든 쇼핑몰의 하루 마감 자료입니다. 주문번호는 고객이 결제를 시작할 때 발급합니다. 쇼핑몰이 주문을 저장하지 못해도 결제사 쪽에 그 번호가 남을 수 있습니다.</p>
+    <p>가상 쇼핑몰의 하루치 주문표와 같은 시각까지 결제사가 보낸 알림을 준비했습니다. 이 쇼핑몰은 고객이 결제를 시작할 때 주문번호부터 발급합니다. 그래서 쇼핑몰에 주문이 저장되지 않아도 결제 알림에는 그 번호가 남을 수 있습니다.</p>
     <h3>두 표를 AI에 건네기</h3>
-    <p>먼저 두 표를 보고 확인할 주문번호를 골라보세요. 그런 다음 요청문과 표를 복사해 평소 쓰는 AI의 새 대화에 붙여 넣으세요. 어느 쪽이 어떤 주문을 빠뜨렸는지 같은 기준으로 비교할 수 있습니다.</p>
+    <p>두 표를 펼쳐 담당자가 더 살펴봐야 할 주문번호를 먼저 골라보세요. 그런 다음 요청문과 표를 함께 복사해 평소 쓰는 AI의 새 대화에 붙여 넣습니다. 같은 자료를 보고 AI는 어떤 주문을 골랐나요?</p>
     <details class="practice-inputs" id="practice-inputs">
       <summary>마감 자료와 요청문 펼치기</summary>
-      <p id="practice-prompt">같은 마감 시각의 주문표와 결제 알림표입니다. 주문표의 청구액은 취소를 반영해 고객에게 받을 최종 금액입니다. 이 예시에는 부분 취소나 분할 결제가 없습니다. 같은 승인번호로 같은 종류의 알림이 다시 오면 한 번만 셉니다. 주문번호별로 청구액과 결제 순액(승인액에서 취소액을 뺀 값)을 맞춰 주세요. 한쪽에만 있는 번호도 포함하세요. 담당자가 확인할 주문만 추려서 각 줄에 주문번호, 양쪽 금액, 다음에 열어볼 기록을 적어 주세요. 표에 없는 원인은 추정하지 마세요.</p>
+      <p id="practice-prompt">두 표는 같은 시각에 마감했습니다. 쇼핑몰의 청구액은 취소를 반영해 고객에게 받을 최종 금액입니다. 부분 취소나 분할 결제는 없습니다. 승인번호와 알림 종류가 모두 같으면 한 번만 세어 주세요. 주문번호별로 청구액과 결제 순액(승인액에서 취소액을 뺀 금액)을 비교해 주세요. 금액이 다르거나 한쪽 표에만 있는 주문을 한 줄씩 정리해 주세요. 각 줄에는 주문번호, 양쪽 표에서 확인한 금액, 담당자가 다음에 열어볼 기록을 적어 주세요. 기록이 없는 쪽은 ‘기록 없음’으로 표시하고, 차이가 생긴 이유는 추측하지 마세요.</p>
       <table>
         <caption>쇼핑몰 주문표</caption>
         <thead><tr><th scope="col">주문번호</th><th scope="col">주문 상태</th><th scope="col">청구액(원)</th></tr></thead>
@@ -187,7 +187,7 @@
     <h3>어떤 주문을 더 조사해야 할까</h3>
     <form id="practice-score" hidden>
       <fieldset class="practice-orders">
-        <legend>처음 두 표에서 나 또는 AI가 확인 대상으로 고른 주문번호를 모두 표시하세요.</legend>
+        <legend>직접 고른 주문번호를 표시해 결과를 확인하세요. AI의 답도 같은 방법으로 확인할 수 있습니다.</legend>
         <label><input type="checkbox" name="order" value="5101"> 5101</label>
         <label><input type="checkbox" name="order" value="5102"> 5102</label>
         <label><input type="checkbox" name="order" value="5103"> 5103</label>
@@ -200,21 +200,24 @@
       <output class="practice-feedback" aria-live="polite"></output>
     </form>
     <details>
-      <summary>주문별 금액과 다음 확인 단계 보기</summary>
+      <summary>주문별 금액과 다음에 확인할 기록 보기</summary>
       <ul>
-        <li data-review-order="5102"><strong>5102</strong> 결제사에는 30,000원 승인이 있고 주문표에는 행이 없습니다. 주문 저장 기록에서 이 번호를 찾아야 고객에게 처리 상태를 알려줄 수 있습니다.</li>
-        <li data-review-order="5103"><strong>5103</strong> 청구액은 50,000원, 승인액은 40,000원입니다. 결제 요청 당시의 금액과 주문 금액이 바뀐 내역을 열어 10,000원 차이가 생긴 시점을 찾습니다.</li>
-        <li data-review-order="5105"><strong>5105</strong> 20,000원짜리 주문 하나에 서로 다른 승인번호 A05와 A06이 있습니다. 결제 순액은 40,000원입니다. 각 승인에 대응하는 결제 요청을 확인해야 어느 건을 처리할지 정할 수 있습니다.</li>
-        <li data-review-order="5107"><strong>5107</strong> 주문표에는 40,000원이 있고 결제 알림은 없습니다. 결제사 거래 원장에서 이 번호를 찾아 승인 자체가 없었는지 알림이 늦었는지 확인합니다.</li>
+        <li data-review-order="5102"><strong>5102</strong> 결제사는 30,000원을 승인했는데 주문표에는 이 번호가 없습니다. 쇼핑몰이 주문을 저장할 때 남긴 기록부터 찾아봅니다.</li>
+        <li data-review-order="5103"><strong>5103</strong> 쇼핑몰의 청구액은 50,000원인데 결제사가 승인한 금액은 40,000원입니다. 쇼핑몰이 처음에 얼마를 결제 요청했는지, 그 뒤 주문 금액이 바뀐 적이 있는지 확인합니다.</li>
+        <li data-review-order="5105"><strong>5105</strong> 청구액은 20,000원인데 결제사는 A05와 A06으로 20,000원씩, 모두 40,000원을 승인했습니다. 두 승인번호로 각각의 결제 요청 기록을 찾아봅니다.</li>
+        <li data-review-order="5107"><strong>5107</strong> 주문표에는 40,000원이 적혀 있는데 결제 알림에는 이 번호가 없습니다. 승인 여부를 알려면 결제사가 보관하는 거래 내역에서 주문번호를 찾아야 합니다.</li>
       </ul>
-      <p>5101은 양쪽 모두 24,000원입니다. 5104는 같은 승인 알림 A04가 두 번 와서 실제 승인액은 16,000원입니다. 5106은 승인 뒤 전액 취소돼 청구액과 결제 순액이 모두 0원입니다. 이 세 건까지 조사 대상으로 넘기면 담당자가 같은 기록을 다시 열어야 합니다.</p>
+      <p>나머지 세 건은 두 표의 금액이 맞습니다. 5101은 양쪽 모두 24,000원입니다. 5104는 같은 승인번호 A04의 알림이 두 번 와서 16,000원을 한 번만 셉니다. 5106은 승인 뒤 전액 취소돼 양쪽 모두 0원입니다.</p>
+      <p>그렇다면 하루 합계는 왜 맞았을까요? 5102와 5105를 합치면 결제 쪽이 5만 원 많습니다. 5103과 5107을 합치면 주문 쪽이 꼭 그만큼 많습니다. 하루치로 더한 순간 네 주문의 차이가 서로 상쇄된 겁니다.</p>
     </details>
-    <h3>승인번호 하나만 바꿔 다시 맡겨보기</h3>
-    <p>요청문과 표를 다시 복사해 새 대화에 붙여 넣고, 보내기 전에 5105의 두 번째 승인번호 <strong>A06을 A05로</strong> 바꿔보세요. 이제 그 줄은 같은 승인 알림의 재전송입니다. 보고서에서 5105만 빠지고 다른 세 건은 남았나요? AI가 여전히 5105를 두 번 결제한 주문으로 꼽는다면 승인번호 대조는 사람이 다시 확인할 일로 남습니다.</p>
+    <h3>승인번호 하나를 바꾸면 AI의 답도 달라질까</h3>
+    <p>같은 AI의 새 대화에 요청문과 두 표를 다시 붙여 넣습니다. 이번에는 보내기 전에 5105의 두 번째 승인번호 <strong>A06을 A05로</strong> 바꿔보세요. 이제 20,000원짜리 승인 한 건의 알림이 두 번 온 셈입니다. AI의 확인 목록에서 5105만 빠지고 나머지 세 건은 그대로라면, 이 사례에서는 서로 다른 두 승인과 같은 알림의 재전송을 제대로 구분한 것입니다.</p>
   </aside>
 
   <div class="letter-signoff">
-    <p>장부의 합계가 맞아도 고객에게는 “제 주문은 들어갔나요?”라는 질문이 남습니다. AI가 일을 마쳤다고 할 때, 그 일의 끝은 누구의 입장에서 정한 걸까요?</p>
+    <p>도어대시는 11월에 발견한 보안 사고에서 공격자가 AI 도구를 써서 이용자의 연락처와 배송지 등에 접근했다고 밝혔습니다. 12월에는 퍼플렉시티가 협력사에 보관된 인증 키의 악용을 발견하고 일부 서비스 연동을 중단했습니다. AI가 이용자를 대신해 다른 서비스를 쓸 때 필요한 키였습니다. <a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident" target="_blank" rel="noopener noreferrer">도어대시 사고 안내</a> · <a href="https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE" target="_blank" rel="noopener noreferrer">퍼플렉시티 공지</a></p>
+    <p>두 소식을 모두 ‘AI 보안 사고’라고만 부르면 중요한 차이를 놓치기 쉽습니다. 한쪽에서는 공격자가 AI를 도구로 썼고, 다른 쪽에서는 이용자가 AI에 맡긴 권한이 엉뚱한 사람의 손에 들어갔습니다. 같은 말로 전해지는 소식도 누가 누구의 권한을 썼는지에 따라 다르게 읽힙니다.</p>
+    <p>이번 주에도 편지를 읽어 주셔서 고맙습니다.</p>
     <p>다음 화요일에 또 뵙겠습니다.<br>헬로우 휴먼 드림</p>
     <a href="./">지난 뉴스레터도 읽어보기 →</a>
   </div>
@@ -222,7 +225,7 @@
 </main>
 <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
 <script src="../assets/analytics.js?v=2" defer></script>
-<script src="../assets/newsletter-payment-review.js?v=1" defer></script>
+<script src="../assets/newsletter-payment-review.js?v=2" defer></script>
 <script type="module" src="../assets/content-updates.js?v=3"></script>
 </body>
 </html>
