@@ -1,0 +1,104 @@
+.routing-issue .news-article-header h1 {
+  max-width: 100%;
+  font-size: clamp(36px, 5.6vw, 68px);
+  line-height: 1.17;
+  text-wrap: balance;
+}
+.routing-issue .news-article-header h1 > * { display: block; }
+.routing-issue :is(h1, h2, h3, .news-deck, figcaption, dt, label) { word-break: keep-all; }
+.routing-issue .news-deck { max-width: 800px; text-wrap: pretty; }
+.routing-issue .news-deck span { display: inline-block; max-width: 100%; }
+.routing-issue .news-story-section h2 { text-wrap: balance; }
+.routing-issue .news-toc { gap: 6px; }
+.routing-table { width: 100%; margin: 22px 0 14px; border-collapse: collapse; font-size: 15px; }
+.routing-table caption, .routing-panel figcaption {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+}
+.routing-table :is(th, td) { padding: 12px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.routing-table thead th { border-block: 1px solid var(--line); background: var(--surface-2); }
+.routing-table th { font-weight: 650; }
+.routing-table td { overflow-wrap: anywhere; }
+.routing-table .measure { display: block; min-width: 50px; font-variant-numeric: tabular-nums; }
+.routing-table .measure::after {
+  content: "";
+  display: block;
+  width: var(--share);
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.routing-issue .routing-note { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.routing-panel, .routing-calculator, .routing-details {
+  margin: 26px 0;
+  padding: clamp(16px, 3vw, 26px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.routing-panel figcaption { font-size: 17px; }
+.routing-steps {
+  list-style: decimal;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 28px;
+  padding: 0 0 0 22px;
+  margin: 0;
+}
+.routing-steps li::marker { color: var(--accent); font-family: var(--mono); }
+.routing-steps strong, .routing-steps span { display: block; }
+.routing-steps span { margin-top: 4px; color: var(--muted); font-size: 15px; }
+.routing-demo { padding: 0; overflow: hidden; }
+.routing-demo iframe { display: block; width: 100%; aspect-ratio: 1918 / 1080; border: 0; }
+.routing-demo figcaption { margin: 0; padding: 12px 16px; color: var(--muted); font-size: 14px; font-weight: 500; }
+.routing-example blockquote { border-left: 3px solid var(--accent); margin: 16px 0; padding: 4px 14px; }
+.routing-details summary { cursor: pointer; font-weight: 700; }
+.routing-details pre {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--term-bg);
+  color: var(--term-ink);
+  font: 14px/1.7 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.routing-decisions { margin: 0; }
+.routing-decisions div { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 18px; padding: 12px 0; border-top: 1px solid var(--line); }
+.routing-decisions dt { font-weight: 700; }
+.routing-decisions dd { margin: 0; }
+.routing-calculator h3 { margin: 0 0 16px; font-size: 24px; }
+.routing-calculator fieldset {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.routing-calculator legend { margin-bottom: 12px; font-weight: 650; }
+.routing-calculator label { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 3px 8px; font-size: 14px; }
+.routing-calculator output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.routing-calculator input { grid-column: 1 / -1; width: 100%; height: 26px; margin: 0; accent-color: var(--accent); }
+.routing-results { margin-top: 22px; border-top: 1px solid var(--line); }
+.routing-results dl { margin: 0; }
+.routing-results dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+.routing-results dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.routing-savings { display: grid; gap: 5px; margin: 16px 0 10px; padding: 17px 20px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-size: 14px; }
+.routing-savings strong { font-size: clamp(20px, 3vw, 30px); }
+@media (max-width: 620px) {
+  .routing-steps, .routing-calculator fieldset, .routing-decisions div { grid-template-columns: 1fr; }
+  .routing-decisions div { gap: 2px; }
+  .routing-table :is(th, td) { padding: 8px 5px; }
+  .routing-table { font-size: 14px; }
+  .routing-issue .news-article-header h1 { font-size: clamp(32px, 7.5vw, 43px); }
+  .routing-issue .news-article-header h1 em { max-width: 16em; }
+}
+@media print {
+  .routing-demo iframe, .routing-calculator fieldset { display: none; }
+  .routing-table tr, .routing-results, .routing-panel { break-inside: avoid; }
+}
