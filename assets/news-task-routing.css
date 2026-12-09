@@ -8,6 +8,7 @@
 .routing-issue :is(h1, h2, h3, .news-deck, figcaption, dt, label) { word-break: keep-all; }
 .routing-issue .news-deck { max-width: 800px; text-wrap: pretty; }
 .routing-issue .news-deck span { display: inline-block; max-width: 100%; }
+.routing-issue #meta { margin-block-start: clamp(36px, 4vw, 52px); }
 .routing-issue .news-story-section h2 { text-wrap: balance; }
 .routing-issue .news-toc { gap: 6px; }
 .routing-table { width: 100%; margin: 22px 0 14px; border-collapse: collapse; font-size: 15px; }
@@ -20,7 +21,7 @@
 .routing-table :is(th, td) { padding: 12px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .routing-table thead th { border-block: 1px solid var(--line); background: var(--surface-2); }
 .routing-table th { font-weight: 650; }
-#experiment .routing-table th:first-child { white-space: nowrap; }
+:is(#google, #experiment) .routing-table th:first-child { white-space: nowrap; }
 .routing-table td { overflow-wrap: anywhere; }
 .routing-table .measure { display: block; min-width: 50px; font-variant-numeric: tabular-nums; }
 .routing-table .measure::after {
