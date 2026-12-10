@@ -37,11 +37,11 @@
       <nav class="news-toc" aria-label="기사 목차"><span>이번 호</span>
         <a href="#summary">30초 요약</a>
         <a href="#minis">팀 전용 계정</a>
-        <a href="#codex">클라우드 작업 호출</a>
+        <a href="#codex">코드 검토 자동화</a>
         <a href="#field">고객 현장의 엔지니어</a>
         <a href="#search">에이전트를 위한 검색</a>
-        <a href="#graph">주문 상담 그래프</a>
-        <a href="#roles">커머스의 업무 역할</a>
+        <a href="#graph">환불 상담 절차</a>
+        <a href="#roles">배송 담당자의 판단</a>
         <a href="#experiment">주간보고 실험</a>
         <a href="#calculator">취합 시간 계산기</a>
         <a href="#sources">읽은 자료</a>
@@ -52,21 +52,21 @@
           <h2 id="summary-title">30초 요약</h2>
           <ul>
             <li><strong>Google</strong>이 팀용 AI 비서 Gemini Minis를 시험 공개했습니다. 팀이 공유한 업무 기록을 읽고 주간보고 초안을 쓸 수 있습니다.</li>
-            <li><strong>Codex</strong>의 클라우드 코드 검토 결과를 JSON으로 받으면, 프로그램이 이를 읽고 테스트를 돌려 실패한 항목만 개발자에게 알릴 수 있습니다.</li>
+            <li><strong>Codex</strong>는 클라우드 코드 검토 결과를 프로그램이 읽을 수 있는 형식(JSON)으로도 보낼 수 있습니다. 개발자는 검토가 끝나면 테스트를 돌리고 실패한 항목만 알리도록 설정할 수 있습니다.</li>
             <li><strong>IBM과 AWS</strong>가 고객사에서 일할 공동 개발팀을 발표했습니다. 쇼핑몰이라면 배송 직원과 함께 창고와 택배사 기록을 한 화면에 모으는 식입니다.</li>
-            <li>에이전트용 검색 회사 <strong>Exa</strong>가 5억 달러를 투자받았습니다. 쇼핑 에이전트는 Exa로 무향 세탁세제를 찾아 상품 설명의 근거 문장과 링크를 보여줄 수 있습니다.</li>
+            <li>에이전트용 검색 회사 <strong>Exa</strong>가 5억 달러를 투자받았습니다. 쇼핑 에이전트는 Exa를 써서 무향 세탁세제를 찾고, 어떤 상품 설명에 ‘무향’이라고 적혀 있는지 링크로 보여줄 수 있습니다.</li>
             <li><strong>Kotlin ADK</strong>의 환불 상담 예제에서는 AI가 고객의 말에서 환불 요청과 주문 번호를 알아내고, 프로그램이 배송 완료 후 30일이 지났는지 확인합니다.</li>
           </ul>
         </section>
         <p>금요일 주간보고에 ‘이번 주 테스트가 늦어졌다’고 적혀 있습니다. 팀장이 다음 일정을 정하려면 어디서 막혔는지, 누가 풀어 줄 수 있는지도 알아야 합니다.</p>
-        <p>이런 보고를 매주 맡기려면 에이전트가 어떤 기록을 읽고, 어디까지 처리하고, 언제 사람에게 물을지 정해 둬야 합니다. 다섯 소식은 그 세 가지 질문에 답하는 방법을 보여줍니다.</p>
+        <p>다음 주에도 이 보고를 맡기려면 에이전트가 어떤 기록을 읽고 어디서 팀장에게 판단을 넘길지 정해 둬야 합니다. 이번 다섯 소식에는 이렇게 자료를 찾고, 정해 둔 규칙을 확인하고, 사람에게 다음 일을 건네는 과정이 담겨 있습니다.</p>
 
         <section id="minis" class="news-story-section">
           <p class="news-section-label">Google Workspace</p>
           <h2>나를 위해 일하는 미니, 팀을 위해 일하는 미니</h2>
-          <p>Minis는 기업용 Gemini에서 특정 업무를 맡는 AI 비서입니다. 거래처와 납기를 협의할 때 개인용 미니와 팀용 미니가 각각 어떤 자료를 쓰는지 살펴보겠습니다.</p>
+          <p>Google이 12월 9일 선보인 Minis는 기업용 Gemini에서 특정 업무를 맡는 AI 비서입니다. 같은 거래처와 납기를 협의하는 자리에서도 개인용 미니와 팀용 미니가 챙길 일은 다릅니다.</p>
           <div class="news-capability-grid">
-            <div><span>개인용 Minis</span><strong>내가 회의에서 물어볼 질문</strong><p>내 계정에서 내가 허용한 상담 메모와 견적서를 읽습니다. 두 문서에 적힌 납기가 다르면 회의에서 어느 날짜가 맞는지 물어보도록 짚어 줍니다.</p></div>
+            <div><span>개인용 Minis</span><strong>내가 회의에서 물어볼 질문</strong><p>개인용 미니는 내 계정에서 내가 허용한 자료를 읽습니다. 상담 메모와 견적서에 적힌 납기가 다르면 두 날짜를 짚어 줍니다. 나는 회의에서 어느 쪽이 맞는지 물어볼 수 있습니다.</p></div>
             <div><span>팀용 Minis</span><strong>팀이 함께 확인할 약속</strong><p>팀용 미니는 별도의 회사 계정과 메일 주소를 받습니다. 팀이 공유한 회의록과 전달한 거래처 답장을 읽고, 어느 납기가 확정됐고 무엇이 아직 협의 중인지 정리합니다.</p></div>
           </div>
           <p>팀원의 개인 메일함에만 있는 답장은 팀용 미니가 볼 수 없습니다. 팀 대화방에서 납기를 정했다면 그 방에 미니를 초대해 논의 내용을 공유할 수 있습니다.</p>
@@ -75,7 +75,7 @@
             <a href="https://storage.googleapis.com/gweb-cloudblog-publish/images/Admin_console_for_Gemini.max-2200x2200.png" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/gweb-cloudblog-publish/images/Admin_console_for_Gemini.max-2200x2200.png" alt="조직에서 사용하는 Gemini 에이전트를 관리하는 Google의 공식 관리 콘솔 화면" width="2200" height="1303" loading="lazy" decoding="async"></a>
             <figcaption>데이터 연결, 사용자 접근, 지출 한도를 설정하는 Google의 관리 콘솔 첫 화면입니다. <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace" target="_blank" rel="noopener noreferrer">Google Workspace 원문 ↗</a></figcaption>
           </figure>
-          <p>Google Cloud는 개인용과 팀용 Minis의 시험판을 열흘에 걸쳐 배포한다고 밝혔습니다. Workspace 앱에는 팀용이 먼저 들어옵니다. 개인용 미니와 여러 팀원이 Chat, Docs, 이메일에서 팀용 미니와 함께 일하는 기능은 이후 몇 주에 걸쳐 제공할 예정입니다.</p>
+          <p>Google Cloud는 개인용과 팀용 Minis의 시험판을 열흘에 걸쳐 배포한다고 밝혔습니다. Workspace 앱에서는 팀용이 먼저입니다. 개인용은 이후 몇 주에 걸쳐 제공할 예정입니다. 여러 팀원이 Chat, Docs, 이메일에서 팀용 미니와 함께 일하는 기능도 순차적으로 제공할 계획입니다.</p>
           <p>Gemini 에이전트는 Gemini 4 Neon에 맞춰 개발됐고, 작업에 따라 Argon과 Hydrogen도 씁니다. 관리자는 12월 9일부터 Claude Opus 5.5와 Sonnet 5.5를 선택할 수 있습니다. Google은 OpenAI 모델도 그다음 주부터 시험 제공할 예정이라고 밝혔습니다.</p>
           <figure class="news-article-visual">
             <video width="2784" height="1566" controls playsinline preload="metadata" aria-label="Google 기업용 Gemini 에이전트 소개 영상" aria-describedby="gemini-video-caption">
@@ -90,7 +90,7 @@
           <p class="news-section-label">OpenAI Codex CLI 0.175.0</p>
           <h2>새 코드가 올라오면 누가 검토를 시작할까</h2>
           <p>쇼핑몰이 ‘5만 원 이상 무료 배송’ 코드를 고쳤습니다. 정확히 5만 원을 주문했을 때도 배송비가 0원일까요? 개발팀은 새 코드가 올라올 때마다 Codex에 이 조건을 검토해 달라고 합니다.</p>
-          <p>예전에는 개발자가 Codex 화면에서 클라우드 검토를 시작해야 했습니다. 프로그램이 쓰는 명령인 <code>codex exec</code>로는 클라우드 작업을 시작하거나 이어갈 수 없었습니다. 12월 9일 나온 Codex CLI 0.175.0부터는 이 단계도 자동화할 수 있습니다.</p>
+          <p>기존 Codex에서는 개발자가 대화 화면을 열어 클라우드 검토를 시작했습니다. 자동화에 쓰는 <code>codex exec</code> 명령으로는 클라우드 작업을 시작하거나 이어갈 수 없었습니다. 12월 9일 나온 Codex CLI 0.175.0부터는 새 코드가 올라올 때 프로그램이 직접 검토를 요청할 수 있습니다.</p>
           <table class="role-table"><caption>같은 무료 배송 코드를 검토하는 두 방법</caption>
             <thead><tr><th scope="col">시점</th><th scope="col">개발자가 직접 진행할 때</th><th scope="col">0.175.0으로 자동화하면</th></tr></thead>
             <tbody>
@@ -98,7 +98,7 @@
               <tr><th scope="row">검토가 끝나면</th><td>개발자가 답을 읽고 테스트를 실행해 49,999원과 50,000원 주문에 각각 배송비가 얼마 붙는지 확인합니다.</td><td>프로그램이 <code>--json</code>으로 받은 완료 신호를 읽고 같은 테스트를 실행합니다. 50,000원 주문에 배송비가 붙으면 개발자에게 실패한 항목을 알립니다.</td></tr>
             </tbody>
           </table>
-          <p>추가 질문은 대화 ID로 같은 검토에서 이어갈 수 있습니다. 도중에 사람의 승인이나 입력이 필요해 Codex가 오류로 종료하면 담당자에게 알려 달라고 설정할 수도 있습니다.</p>
+          <p>검토한 코드에 추가 질문이 생기면 프로그램이 대화 ID를 사용해 이어서 물을 수 있습니다. 사람의 승인이나 입력이 필요하면 Codex는 오류로 종료합니다. 이 경우에는 담당자에게 알림이 가도록 프로그램을 설정할 수 있습니다.</p>
           <details><summary>기존 명령을 쓰던 팀이 확인할 변경 사항</summary>
             <p>이전 <code>codex cloud</code>와 <code>codex apply</code> 명령은 제거됐습니다. <code>-c</code>와 <code>--config</code>는 일부 기존 설정 키에만 적용됩니다. 로컬과 클라우드 사이에서 작업을 이어가는 예시는 <a href="2026-12-05-commerce-agent-gateway.html">12월 5일 일반뉴스</a>에서 다뤘습니다.</p>
             <p>터미널의 <code>/diff</code>는 하위 폴더에서 실행해도 작업 폴더 전체의 변경을 보여줍니다. 플러그인은 승인을 받아 특정 시점에 실행할 동작을 등록할 수 있습니다. <code>/status</code>에서는 외부 모델 제공자가 알려준 사용 한도를 확인할 수 있습니다.</p>
@@ -108,15 +108,15 @@
         <section id="field" class="news-story-section">
           <p class="news-section-label">IBM과 AWS</p>
           <h2>“운송장은 떴는데 물건은 어디 있나요?”</h2>
-          <p>IBM과 AWS는 12월 9일 <strong>IBM AWS Transformation Group</strong>이라는 공동 조직을 발표했습니다. IBM Consulting의 산업 전문가와 양사 엔지니어가 고객사를 찾아가 현장 직원과 함께 일합니다. 이렇게 현장에 들어가 직원들이 쓰는 시스템에 AI 도구를 연결하는 방식을 현장 배치형 엔지니어링(FDE)이라고 부릅니다.</p>
+          <p>IBM과 AWS는 12월 9일 공동 조직 <strong>IBM AWS Transformation Group</strong>을 발표했습니다. IBM Consulting의 산업 전문가와 양사 엔지니어가 고객사를 찾아가 직원들이 쓰는 시스템에 AI 도구를 연결합니다. 이를 현장 배치형 엔지니어링(FDE)이라고 부릅니다.</p>
           <p>쇼핑몰이라면 배송 담당자가 평소 오가는 두 화면부터 보여줄 수 있습니다. 창고 화면에는 운송장을 만든 시각이, 택배사 화면에는 기사가 물건을 받은 시각이 찍힙니다.</p>
-          <p>엔지니어는 주문 번호 하나로 두 기록을 나란히 볼 수 있게 만듭니다. 담당자는 예전 문의를 넣어 답을 확인합니다. 운송장만 발급된 주문이라면 화면에는 ‘택배사 인수 기록 없음’이라고 나와야 합니다. 물건이 아직 창고에 있는지는 기록만으로 알 수 없습니다.</p>
+          <p>엔지니어는 주문 번호 하나로 두 기록을 나란히 보는 도구를 만듭니다. 배송 담당자는 지난 문의로 도구를 시험합니다. 운송장은 발급됐는데 택배사 기록이 비어 있다면 ‘택배사 인수 기록 없음’이라고 표시해야 합니다. 기사가 실제로 물건을 가져갔는지는 이 두 화면만으로 알 수 없습니다.</p>
           <h3>다른 쇼핑몰에도 이 도구를 쓴다면</h3>
           <div class="news-capability-grid">
             <div><span>다른 쇼핑몰에서도 쓸 기능</span><strong>마지막으로 확인된 배송 단계 찾기</strong><p>쇼핑몰의 주문 번호와 운송장 번호를 연결하면, ‘운송장 등록’과 ‘택배사 인수’를 시간순으로 보여주는 기능을 다시 쓸 수 있습니다.</p></div>
             <div><span>쇼핑몰마다 정할 기준</span><strong>언제 누구에게 알릴지 정하기</strong><p>인수 기록이 없을 때 당일 출고를 약속한 곳은 마감 직후 창고에 묻고, 다른 곳은 다음 영업일 오전에 상담 직원에게 알릴 수 있습니다. 고객에게 보상할 조건과 이를 승인할 사람도 쇼핑몰이 정합니다.</p></div>
           </div>
-          <p>두 회사는 기존 업무 시스템을 개선하고 금융과 의료 등의 분야에 에이전트를 도입하는 일도 돕습니다. 양자컴퓨터를 이용한 공격에 대비해 암호 체계를 바꾸는 일도 포함됩니다. IBM은 자사 플랫폼 Consulting Advantage에 이미 있는 에이전트 약 6,000개와 Amazon Bedrock 등을 활용해 산업별 에이전트를 개발하고 인증한 뒤 AWS Marketplace에 공급할 계획입니다.</p>
+          <p>두 회사가 발표한 사업에는 기존 업무 시스템 개선, 금융과 의료 분야의 에이전트 도입 지원도 포함됩니다. 양자컴퓨터를 이용한 공격에 대비해 고객사의 암호 체계를 바꾸는 일도 돕기로 했습니다. IBM은 자사 플랫폼 Consulting Advantage에 있는 에이전트 약 6,000개와 Amazon Bedrock 등을 활용해 산업별 에이전트를 개발할 계획입니다. 개발한 에이전트는 IBM이 인증한 뒤 AWS Marketplace에 공급할 예정입니다.</p>
         </section>
 
         <section id="search" class="news-story-section">
@@ -124,10 +124,10 @@
           <h2>무향 세탁세제를 찾았다면, 가격과 배송일은 어디에 물을까</h2>
           <p>Exa는 웹 문서를 직접 수집합니다. 에이전트가 검색을 요청하면 관련 문장과 그 문장이 나온 페이지 주소를 함께 돌려줍니다. Exa는 Menlo Ventures가 주도한 시리즈 D 투자에서 <strong>5억 달러</strong>를 유치했습니다.</p>
           <blockquote>“내일까지 받을 수 있는 무향 세탁세제 1.5L를 찾아주세요. 5만 원 안에서 제 쿠폰을 쓰면 어떤 게 가장 싼가요?”</blockquote>
-          <p>이 부탁을 받은 쇼핑 에이전트가 Exa 검색 결과에서 ‘무향’과 ‘1.5L’가 모두 적힌 제품 세 개를 찾았다고 해 보겠습니다. 에이전트는 근거 문장과 링크를 남깁니다. ‘저자극’이라고만 적힌 제품은 향을 확인할 수 없어 후보에서 뺍니다.</p>
-          <p>이제 세 제품의 상품 번호로 쇼핑몰에 두 가지를 확인합니다. <strong>가격 서비스</strong>는 고객이 가진 쿠폰을 적용해 최종 가격을 계산합니다. <strong>배송 서비스</strong>는 고객의 배송지와 출고할 수 있는 재고, 오늘의 주문 마감 시각을 보고 도착 예정일을 알려줍니다.</p>
+          <p>가령 Exa가 찾은 상품 설명 중 세 곳에 ‘무향’과 ‘1.5L’가 모두 적혀 있습니다. 쇼핑 에이전트는 세 제품을 후보로 남기고 해당 문장과 링크를 보관합니다. ‘저자극’이라고만 적힌 제품은 향을 확인할 수 없어 제외합니다.</p>
+          <p>에이전트는 세 후보를 쇼핑몰의 상품 번호와 연결한 뒤 가격과 배송일을 확인합니다. <strong>가격 서비스</strong>는 고객이 가진 쿠폰 중 각 제품에 쓸 수 있는 쿠폰을 적용해 가격을 계산합니다. <strong>배송 서비스</strong>는 배송지와 재고, 오늘의 주문 마감 시각을 보고 언제 도착할지 알려줍니다.</p>
           <table class="role-table">
-            <caption>세제 한 병을 주문할 때 쇼핑몰에서 확인한 가격과 배송일 예시</caption>
+            <caption>무향 세탁세제 세 후보의 쿠폰 적용 가격과 도착 예정일을 비교한 가상 예시</caption>
             <thead><tr><th scope="col">검색 후보</th><th scope="col">내 쿠폰을 적용한 가격</th><th scope="col">배송지 기준 도착 예정일</th></tr></thead>
             <tbody>
               <tr><th scope="row">세제 A</th><td>28,000원에서 4,000원 할인 → 24,000원</td><td>모레</td></tr>
@@ -135,7 +135,7 @@
               <tr><th scope="row">세제 C</th><td>적용할 쿠폰이 없어 29,000원</td><td>내일</td></tr>
             </tbody>
           </table>
-          <p>가장 싼 A는 모레 도착합니다. 내일 받을 수 있는 제품 중에는 <strong>B가 26,000원으로 가장 쌉니다.</strong> 에이전트는 B를 추천하면서 무향 표시를 확인한 상품 페이지도 보여줍니다.</p>
+          <p>A는 가장 싸지만 모레 도착합니다. 에이전트는 내일 받을 수 있는 두 제품 중 더 저렴한 <strong>세제 B(26,000원)</strong>를 추천하고, 무향 표시를 확인한 상품 페이지를 함께 보여줍니다.</p>
           <p>Exa는 항공편 일정과 실시간 운항 상태도 검색할 수 있도록 대상을 넓히고 있습니다. 이번 투자는 이전 투자(시리즈 C) 이후 약 7개월 만입니다. 투자사 Menlo Ventures에 따르면 Exa의 구독 등 반복 매출을 연간 금액으로 환산한 값(ARR)은 1억 달러를 넘었습니다.</p>
           <figure class="valuation"><figcaption>투자 라운드에서 평가한 Exa의 기업가치</figcaption>
             <div><span>시리즈 C</span><i style="--share:31.43%" aria-hidden="true"></i><strong>22억 달러</strong></div>
@@ -153,7 +153,7 @@
             <li><strong>프로그램이 환불 기한을 확인합니다</strong><small>주문을 찾으면 배송 완료일을 봅니다. 이 예제에서는 배송 완료 후 30일째까지 환불을 신청할 수 있습니다.</small></li>
           </ol>
           <table class="role-table">
-            <caption>12월 10일에 환불을 요청하면 주문 기록에 따라 달라지는 답</caption>
+            <caption>12월 10일에 같은 환불 요청을 받았을 때의 답변 예시</caption>
             <thead><tr><th scope="col">주문 기록</th><th scope="col">판정과 고객에게 돌아가는 답</th></tr></thead>
             <tbody>
               <tr><th scope="row">11월 10일 배송 완료</th><td>30일째라 프로그램이 요청을 승인합니다. AI가 도구로 반품 배송장을 발급받아 “반품 배송장 번호는 RL-1234입니다”라고 안내합니다.</td></tr>
@@ -161,7 +161,7 @@
               <tr><th scope="row">아직 배송 중</th><td>“아직 배송이 끝나지 않아 환불을 접수할 수 없습니다.”</td></tr>
             </tbody>
           </table>
-          <p>ADK에서 ‘그래프’란 상담 단계와 그 사이의 갈림길을 이어 놓은 것입니다. 이 예제에서는 고객이 어떻게 표현하든 주문 조회와 기한 확인을 거쳐야 반품 배송장을 발급할 수 있습니다.</p>
+          <p>ADK에서는 이렇게 상담 단계와 조건에 따른 갈림길을 연결한 것을 ‘그래프’라고 합니다. 고객이 어떤 말로 환불을 요청하든 프로그램은 주문과 배송 완료일을 먼저 확인합니다. 그래야 반품 배송장을 발급할 수 있습니다.</p>
           <figure class="news-article-visual">
             <a href="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/figure-3-spring-boot-order-support-workflow_upd.original.png" target="_blank" rel="noopener noreferrer"><img src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/figure-3-spring-boot-order-support-workflow_upd.original.png" alt="Spring Boot 주문 상담에서 문의 해석, 주문 조회, 환불 기한 확인과 응답으로 이어지는 공식 워크플로 그림" width="2752" height="1536" loading="lazy" decoding="async"></a>
             <figcaption>Google Developers의 주문 상담 그림입니다. 가운데 <code>refund_policy</code>에서 반품 배송장 발급과 거절 안내로 갈라집니다. <a href="https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/" target="_blank" rel="noopener noreferrer">공식 원문 ↗</a> · <a href="https://github.com/google/adk-kotlin/blob/v2.0.0/examples/spring-boot/kotlin/src/main/kotlin/com/google/adk/kt/examples/springboot/OrderService.kt" target="_blank" rel="noopener noreferrer">예제의 환불 판정 코드 ↗</a></figcaption>
@@ -175,9 +175,9 @@
         <section id="roles" class="news-story-section">
           <p class="news-section-label">헬로우 휴먼의 관점</p>
           <h2>운송장만 있고 인수 기록이 없다면 누구에게 넘길까</h2>
-          <p>앞의 쇼핑몰이 오후 6시까지 당일 출고 주문을 택배사에 넘기기로 했다고 해 보겠습니다. 마감이 지났는데 창고 출고 기록에 있는 운송장 번호를 택배사에서 조회해도 인수 시각이 나오지 않습니다.</p>
-          <p>이때 에이전트가 맡은 일은 문의를 ‘인계 확인 필요’로 표시하고 창고 담당자에게 확인을 요청하는 데까지입니다. 담당자에게 두 기록의 링크와 질문을 보냅니다.</p>
-          <blockquote>어제 오후 3시에 운송장을 발급했고, 택배사에는 아직 인수 기록이 없습니다. 이 상품을 기사에게 건넸는지 확인해 주세요.</blockquote>
+          <p>앞의 쇼핑몰이 당일 출고하기로 한 물건을 오후 6시까지 택배사에 넘긴다고 해 보겠습니다. 마감이 지나 에이전트가 창고 기록에서 운송장 번호를 찾아 택배사 기록과 대조합니다. 택배사가 물건을 받은 시각은 비어 있습니다.</p>
+          <p>에이전트는 문의를 ‘인계 확인 필요’로 표시하고 두 기록의 링크를 창고 담당자에게 보냅니다. 이제 물건을 실제로 건넸는지 확인할 차례입니다.</p>
+          <blockquote>창고 기록에는 어제 오후 3시에 운송장을 발급한 것으로 나옵니다. 택배사에는 아직 인수 기록이 없습니다. 이 상품을 기사에게 건넸는지 확인해 주세요.</blockquote>
           <p>창고 담당자는 물건이 남아 있으면 다음 출고편을 잡고, 이미 건넸다면 택배사에 확인합니다. 상담 담당자는 그 답을 바탕으로 고객에게 안내할 배송일과 보상 여부를 정합니다.</p>
           <table class="role-table"><caption>역할별로 맡길 일과 사람이 결정할 일</caption>
             <thead><tr><th scope="col">역할</th><th scope="col">에이전트가 맡을 일</th><th scope="col">사람의 결정</th></tr></thead>
@@ -203,7 +203,7 @@
             <thead><tr><th scope="col">누가 무엇을 할까</th><th scope="col">결제 테스트 (P2)</th><th scope="col">주문 취소 개선 (O1)</th></tr></thead>
             <tbody>
               <tr><th scope="row">프로그램이 날짜를 비교합니다</th><td>진행 중, 12월 9일 마감. <strong>하루 지남</strong>으로 표시합니다.</td><td>진행 중, 12월 11일 마감. <strong>하루 남음</strong>으로 표시합니다.</td></tr>
-              <tr><th scope="row">에이전트가 기록을 읽습니다</th><td>P2에서 ‘외부 테스트 환경의 응답 오류’를 찾아 테스트가 늦어진 이유로 적습니다.</td><td>O1에서 ‘취소 가능 조건에 관한 정책이 미확정’이라는 구절을 찾아 결정이 필요한 일로 올립니다.</td></tr>
+              <tr><th scope="row">에이전트가 기록을 읽습니다</th><td>P2에서 ‘외부 테스트 환경의 응답 오류’를 찾아 테스트가 늦어진 이유로 적습니다.</td><td>O1에는 ‘어떤 주문까지 취소할 수 있는지 아직 정하지 않았습니다’라고 적혀 있습니다. 취소 조건을 오늘 결정할 일로 올립니다.</td></tr>
               <tr><th scope="row">담당자가 오늘 결정합니다</th><td>결제 담당자는 테스트 환경이 복구됐는지 확인하고 <strong>언제 다시 테스트할지</strong> 정합니다.</td><td>주문 담당자는 승인자와 <strong>어디까지 취소를 허용할지</strong> 논의합니다. 오늘 정하기 어렵다면 내일 마감 전에 언제 답을 받을지 확인합니다.</td></tr>
             </tbody>
           </table>
@@ -219,7 +219,7 @@
 
 기록 ID | 프로젝트 | 업무 | 목표일(2026년) | 상태 | 업무 기록
 P1 | 상품 | 상품 속성 관리 | 12/09 | 완료 | 개발과 테스트를 마쳤습니다.
-O1 | 주문 | 주문 취소 개선 | 12/11 | 진행 | 취소 가능 조건에 관한 정책이 미확정입니다.
+O1 | 주문 | 주문 취소 개선 | 12/11 | 진행 | 어떤 주문까지 취소할 수 있는지 아직 정하지 않았습니다.
 P2 | 결제 | 결제대행사 연동 테스트 | 12/09 | 진행 | 외부 테스트 환경의 응답 오류로 검증을 마치지 못했습니다.
 D1 | 배송 | 배송조회 API | 12/15 | 진행 | 구현 중이며 현재 별도 이슈는 없습니다.
 S1 | 정산 | 정산 데이터 검증 | 12/08 | 완료 | 비교를 마쳤고 이상이 없습니다.</pre>
@@ -228,7 +228,7 @@ S1 | 정산 | 정산 데이터 검증 | 12/08 | 완료 | 비교를 마쳤고 이
           </details>
           <p>초안에 <strong>기한을 넘긴 일은 결제 1건, 오늘 확인할 일은 결제와 주문 2건</strong>으로 나오는지 보세요. 상품과 정산은 이미 끝났고, 배송은 마감 전이며 기록에 별다른 문제가 없습니다.</p>
           <p>이번에는 P2의 업무 기록을 ‘검증 미완료’로 바꿔 보세요. 결제 테스트가 하루 늦었다는 사실은 여전하지만 이유는 기록에서 사라집니다. 초안에도 원인을 ‘확인 필요’로 남기고 “무엇 때문에 검증을 마치지 못했나요?”라는 질문이 들어가야 합니다.</p>
-          <p>직접 쓸 때와 에이전트에 맡길 때 같은 자료로 비교해 보세요. 사람이 자료를 모으고 초안을 고친 시간과 보고서 확정까지 걸린 시간은 따로 잽니다. 첫 목표는 근거 없는 판단 0건, 놓친 마감 0건, 사람의 작업 시간 절반으로 잡을 수 있습니다. 모델별 비용을 비교하려면 재시도에 쓴 돈까지 더해 검토를 마친 보고서 수로 나누세요.</p>
+          <p>같은 자료로 직접 쓴 보고서와 에이전트가 초안을 쓴 보고서를 비교해 보세요. 사람이 자료를 모으고 글을 쓰거나 고친 시간은 보고서 확정까지 걸린 시간과 따로 잽니다. 첫 실험에서는 기한이 지난 업무를 빠짐없이 찾고 모든 판단에 근거를 붙였는지 확인하세요. 이 두 조건을 지키면서 사람의 작업 시간을 절반으로 줄이는 것이 목표입니다. 모델별 비용을 비교할 때는 재시도 비용까지 더해 검토를 마친 보고서 수로 나눕니다.</p>
         </section>
 
         <section id="calculator" class="news-story-section">
@@ -258,7 +258,7 @@ S1 | 정산 | 정산 데이터 검증 | 12/08 | 완료 | 비교를 마쳤고 이
             </div>
           </div>
           <p>주 104분은 기본값으로 계산한 예상치입니다. 우리 팀에서 직접 보고를 모은 시간과 초안을 검토한 시간을 재서 넣어 보세요. 처음 도구를 만드는 시간, 모델 이용료와 운영 비용은 따로 계산해야 합니다.</p>
-          <p>다음 주에는 에이전트에게 막힌 일과 결정이 필요한 일을 골라 근거가 된 업무 기록과 함께 주간보고 초안에 담아 달라고 해 보세요. 담당자는 초안과 기록이 맞는지 확인하고, 다음 일을 누가 언제까지 맡을지 정하면 됩니다.</p>
+          <p>다음 주에는 에이전트에게 막힌 일과 결정이 필요한 일을 골라 관련 업무 기록과 함께 주간보고 초안에 담아 달라고 해 보세요. 담당자는 초안과 기록을 대조한 뒤, 다음 일을 누가 언제까지 맡을지 정하면 됩니다.</p>
         </section>
 
         <section id="sources" class="news-sources">
