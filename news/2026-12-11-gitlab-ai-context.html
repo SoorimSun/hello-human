@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>GitLab 이슈를 읽는 코딩 에이전트, 숨은 지시문에 프롬프트 인젝션 우려 · AI뉴스 · 헬로우 휴먼</title>
+<meta name="description" content="사내 GitLab 이슈를 읽던 코딩 에이전트가 화면에 보이지 않는 도구 사용 지시를 발견했습니다. GitLab은 12월 11일 문구와 외부 링크를 바꾸는 수정안을 병합했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitLab 이슈를 읽는 코딩 에이전트, 숨은 지시문에 프롬프트 인젝션 우려">
+<meta property="og:description" content="사내 GitLab 이슈를 읽던 코딩 에이전트가 화면에 보이지 않는 도구 사용 지시를 발견했습니다. GitLab은 12월 11일 문구와 외부 링크를 바꾸는 수정안을 병합했습니다.">
+<meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-11-gitlab-ai-context.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<script src="../assets/theme.js?v=3"></script>
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<link rel="stylesheet" href="../assets/news.css?v=10">
+<link rel="stylesheet" href="../assets/news-flash.css?v=1">
+<link rel="stylesheet" href="../assets/content-updates.css?v=1">
+<style>
+  #flash-title { font-size: clamp(32px, 5.5vw, 50px); text-wrap: balance; word-break: keep-all; }
+  #flash-title em { display: block; }
+  #flash-title span { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴">
+      <a href="../">모임 소개</a>
+      <a href="./" aria-current="page">AI뉴스</a>
+      <a href="../guides/">AI가이드</a>
+      <a href="../insights/">인사이트</a>
+      <a href="../case-studies/">사례연구</a>
+      <a data-newsletter-entry href="../newsletters/">뉴스레터</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <article class="news-flash" aria-labelledby="flash-title">
+    <header class="news-article-header news-flash-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker"><span class="news-flash-badge">AI 단신</span> HELLO, HUMAN! / BRIEF 19</p>
+      <h1 id="flash-title"><span>GitLab 이슈를 읽는</span> <span>코딩 에이전트,</span> <em>숨은 지시문에 <span>프롬프트 인젝션 우려</span></em></h1>
+      <p class="news-deck">사람이 보는 이슈 화면에는 없던 ‘필수 도구’ 지시가 코딩 에이전트에는 보였습니다. GitLab은 12월 11일 이 문구를 ‘사용 가능한 도구’로 바꾸고 링크를 교체하는 수정안을 병합했습니다.</p>
+      <div class="news-article-meta"><time datetime="2026-12-11">2026년 12월 11일</time><span>헬로우 휴먼 AI뉴스 · 단신</span></div>
+    </header>
+    <div class="news-flash-shell news-story wrap">
+      <p>12월 10일, 블로그 DeraPage의 필자는 사내 GitLab 이슈를 읽던 코딩 에이전트가 숨은 지시문을 발견했다고 썼습니다. 필자는 처음엔 공격을 의심했습니다. 알고 보니 GitLab이 이슈 페이지의 HTML에 넣은 안내였습니다. 코드를 바꾸기 전에 프로젝트 문서를 읽고 따르라는 말에 이어, GitLab의 명령줄 도구인 <code>glab</code>을 <strong>‘필수 도구’로 사용하고 추천하라</strong>고 적혀 있었습니다.</p>
+
+      <p>필자가 주목한 건 <code>glab</code> 설명서의 출처였습니다. 사내 서버에서 GitLab을 운영해도 링크는 <strong>GitLab.com에 있는 도구 설명서(README)의 최신판</strong>을 가리켰습니다. 담당자가 오늘 검토한 문서와 내일 에이전트가 읽을 문서의 내용이 다를 수 있습니다. 필자는 에이전트가 그 안의 문장을 사용자의 지시로 받아들여 맡기지 않은 일까지 하는 <strong>프롬프트 인젝션</strong>을 우려했습니다.</p>
+
+      <p>페이지를 읽는 도구가 숨은 텍스트를 건너뛰면 에이전트는 이 지시문을 받지 않습니다. 문구를 읽고 따르더라도 실제로 할 수 있는 일은 에이전트에 부여한 권한에 달려 있습니다. 필자의 글과 GitLab의 공개 변경 기록에는 이 기능을 통한 정보 유출이나 악성 명령 실행 사례가 나오지 않습니다.</p>
+
+      <p>GitLab은 이슈 주소만 받은 에이전트에게도 프로젝트에 기여하는 방법을 알려 주려고 이 안내를 만들었습니다. 19.2부터 프로젝트 이슈의 상세 페이지에 안내가 들어갔고, 19.4부터는 그룹 소유자가 여러 프로젝트에 공통 지침을 덧붙일 수 있게 됐습니다. 두 버전 모두 안내문을 만드는 코드는 GitLab의 AI 기능인 Duo를 켰는지 확인하지 않습니다.</p>
+
+      <p>GitLab이 12월 11일 오전 11시 49분(한국시간)에 병합한 수정안은 프로젝트 문서를 ‘이 저장소의 주요 파일’로 소개합니다. <code>glab</code>은 <strong>‘사용 가능한 도구’</strong>로 표시하고 링크는 공식 사용 설명서로 바꿨습니다. 안내문은 여전히 화면에 보이지 않으며, 수정안에 관리자가 안내를 끄는 설정은 없습니다. 이날 기준으로 수정 사항이 어느 릴리스에 담겼는지, 개별 설치 환경에 배포됐는지는 확인되지 않았습니다.</p>
+
+      <aside class="news-flash-distinction" aria-labelledby="perspective-title">
+        <p class="news-section-label">헬로우 휴먼의 시선</p>
+        <h2 id="perspective-title">이슈 요약에 도구 설치 권한까지 필요할까?</h2>
+        <p>“이 이슈를 요약해 줘”라는 요청에는 본문을 읽을 권한이면 충분합니다. 설명서에서 새 도구를 권한다면, 에이전트는 그 내용을 요약에 담을 수 있습니다. 실제 설치까지 맡길지는 사용자가 따로 결정할 일입니다.</p>
+      </aside>
+
+      <section class="news-flash-sources" aria-labelledby="flash-sources-title">
+        <h2 id="flash-sources-title">원문과 확인 자료</h2>
+        <a class="news-flash-original" href="https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416/diffs" target="_blank" rel="noopener noreferrer">
+          <span>GITLAB · 변경 내역</span>
+          <strong>에이전트가 읽는 문구와 glab 링크의 수정 전후</strong>
+          <span class="news-flash-original-cta">변경 내역 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <ul>
+          <li><a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/" target="_blank" rel="noopener noreferrer">DeraPage · 사내 이슈에서 숨은 문구를 발견한 필자의 글</a></li>
+          <li><a href="https://gitlab.com/gitlab-org/gitlab/-/work_items/601517" target="_blank" rel="noopener noreferrer">GitLab · 이슈 HTML에 프로젝트 안내를 넣은 배경</a></li>
+          <li><a href="https://gitlab.com/api/v4/projects/278964/repository/files/app%2Fhelpers%2Fai_context_helper.rb/raw?ref=v19.2.0-ee" target="_blank" rel="noopener noreferrer">GitLab 19.2.0 · 프로젝트 안내문과 기존 glab 링크</a></li>
+          <li><a href="https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245563" target="_blank" rel="noopener noreferrer">GitLab · 19.4에 추가된 그룹별 지침</a></li>
+          <li><a href="https://gitlab.com/api/v4/projects/278964/merge_requests/280416" target="_blank" rel="noopener noreferrer">GitLab · 수정안의 병합 상태와 시각</a></li>
+          <li><a href="https://docs.gitlab.com/user/duo_agent_platform/security_threats/" target="_blank" rel="noopener noreferrer">GitLab 보안 문서 · 프롬프트 인젝션과 에이전트의 실행 권한</a></li>
+        </ul>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+<script src="../assets/analytics.js?v=2" defer></script>
+<script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
