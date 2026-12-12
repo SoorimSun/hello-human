@@ -68,6 +68,21 @@
 .persistent-issue .digits :is(td, th:not(:first-child)) { text-align: right; }
 .persistent-issue .digits th:first-child { width: 30%; }
 .persistent-issue .digits td { font-family: var(--mono); }
+.persistent-issue .verdict-examples :is(th, td) {
+  word-break: keep-all;
+  overflow-wrap: normal;
+  vertical-align: middle;
+}
+.persistent-issue .verdict-examples th:first-child,
+.persistent-issue .verdict-examples :is(th, td):nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.persistent-issue .verdict-examples :is(th, td):nth-child(2) { text-align: center; }
+.persistent-issue .verdict-examples td:last-child { text-wrap: pretty; }
+@container (max-width: 480px) {
+  .persistent-issue .verdict-examples th span { display: block; }
+}
 .persistent-issue .note { font-size: 14px; color: var(--muted); margin: 16px 0 0; line-height: 1.65; }
 .persistent-issue :is(.report, .lab) {
   margin: 26px 0;
