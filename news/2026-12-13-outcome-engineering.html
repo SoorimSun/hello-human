@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>주문 테스트를 AI에 맡기면, 통과 기준은 누가 정할까? · AI뉴스 · 헬로우 휴먼</title>
+  <meta name="description" content="OpenAI의 수학 연구 결과 12편 공개, Zalo의 소프트웨어 테스트 자동화, Qwen Code의 실행 상태 관리 개선, Meta의 장기 업무 수행 평가">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="주문 테스트를 AI에 맡기면, 통과 기준은 누가 정할까?">
+  <meta property="og:description" content="OpenAI의 수학 연구 결과 12편 공개, Zalo의 소프트웨어 테스트 자동화, Qwen Code의 실행 상태 관리 개선, Meta의 장기 업무 수행 평가">
+  <meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-13-outcome-engineering.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <script src="../assets/theme.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/news.css?v=10">
+  <link rel="stylesheet" href="../assets/news-outcome-engineering.css?v=3">
+  <link rel="stylesheet" href="../assets/content-updates.css?v=1">
+</head>
+<body class="outcome-issue">
+  <header class="topbar"><div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴"><a href="../">모임 소개</a><a href="./">AI뉴스</a><a href="../guides/">AI가이드</a><a href="../insights/">인사이트</a><a href="../case-studies/">사례연구</a><a data-newsletter-entry href="../newsletters/">뉴스레터</a></nav>
+  </div></header>
+  <main><article>
+    <header class="news-article-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker">AI NEWS <span aria-hidden="true">/</span> ISSUE 76</p>
+      <h1><span>주문 테스트를 AI에 맡기면,</span> <em>통과 기준은 누가 정할까?</em></h1>
+      <p class="news-deck"><span>OpenAI의 수학 연구 결과 12편 공개,</span> <span>Zalo의 소프트웨어 테스트 자동화,</span> <span>Qwen Code의 실행 상태 관리 개선,</span> <span>Meta의 장기 업무 수행 평가</span></p>
+      <div class="news-article-meta"><time datetime="2026-12-13">2026년 12월 13일 일요일</time><span>헬로우 휴먼 AI뉴스</span></div>
+    </header>
+    <div class="news-article-shell wrap">
+      <nav class="news-toc" aria-label="기사 목차"><span>이번 호</span>
+        <a href="#summary">30초 요약</a>
+        <a href="#math">OpenAI의 수학 원고</a>
+        <a href="#zalo">Zalo의 테스트 자동화</a>
+        <a href="#qwen">Qwen Code의 승인 대기</a>
+        <a href="#meta">Meta의 장기 업무 평가</a>
+        <a href="#outcome">일의 완료 기준</a>
+        <a href="#experiment">주문 화면 실험</a>
+        <a href="#verifier">검증 시뮬레이터</a>
+        <a href="#calculator">유지보수 시간 계산기</a>
+        <a href="#week">이번 주의 흐름</a>
+        <a href="#sources">읽은 자료</a>
+      </nav>
+      <div class="news-story">
+        <section id="summary" class="news-summary" aria-labelledby="summary-title">
+          <p class="news-section-label">AT A GLANCE</p>
+          <h2 id="summary-title">30초 요약</h2>
+          <ul>
+            <li><strong>OpenAI</strong>가 수학 연구 원고 12편을 공개했습니다. 그중 확장 리만 가설의 증명 코드는 외부 연구자의 기계 검사를 통과했습니다.</li>
+            <li><strong>Zalo</strong>는 앱 화면이 바뀌면 AI가 테스트 수정안을 낸다고 밝혔습니다. 자동으로 실행하는 테스트의 비중은 5개월 만에 43%에서 85%로 늘었습니다.</li>
+            <li><strong>Qwen Code</strong> 0.29.10에서는 하위 세션의 승인 요청을 원래 대화창에서 볼 수 있습니다.</li>
+            <li><strong>관련 배경</strong> Meta의 장기 업무 평가에서 Muse Wonder Full의 통과율은 27.6%로 가장 높았습니다. 다섯 번 모두 통과한 과제는 37개 중 2개였습니다.</li>
+          </ul>
+        </section>
+
+        <p>베트남 메신저 Zalo가 <a href="https://tinhte.vn/thread/tuong-thuat-truc-tiep-su-kien-zalo-ai-summit-2026-viet-nam-trong-lan-song-ai-tac-nhan.4200360/" target="_blank" rel="noopener noreferrer">공개한 테스트</a> 중에는 친구의 별명을 ‘ABC’로 바꾼 뒤 ‘ABC’를 검색해 그 친구를 다시 찾는 과제가 있습니다.</p>
+        <p>별명을 바꾸는 버튼이 다른 곳으로 옮겨 가서 테스트가 멈췄다고 해 보겠습니다. AI가 새 버튼을 찾아 누르도록 코드를 고쳤습니다. 그런데 검색 결과에 그 친구가 있는지 확인하는 줄도 함께 지웠다면요? 검색이 고장 나도 테스트는 통과합니다.</p>
+        <p><strong>‘통과’라는 표시를 믿으려면 무엇을 확인해야 할까요?</strong> 수학 증명에서는 검사기에 어떤 명제를 건넸는지, 앱 테스트에서는 코드를 고친 뒤에도 어떤 검사가 남았는지에 따라 그 답이 달라집니다.</p>
+
+        <section id="math" class="news-story-section">
+          <p class="news-section-label">01 / OPENAI</p>
+          <h2>OpenAI의 수학 원고 12편, 증명은 어디까지 확인됐을까</h2>
+          <p>OpenAI는 12월 12일 자 변경 이력에서 <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026" target="_blank" rel="noopener noreferrer">수학 연구 원고 12편</a>을 추가했다고 밝혔습니다. 한국 시간으로 13일 새벽 2시 28분에 저장소에 반영됐습니다. 연구에 쓴 내부 모델의 이름은 공개하지 않았습니다.</p>
+          <p>그중 한 편에서 OpenAI는 데데킨트 제타 함수에 관한 ‘확장 리만 가설’을 증명했다고 주장합니다. 여러 수 체계에 걸친 이 가설의 범위를 유리수체로 좁히면 우리가 아는 리만 가설이 됩니다.</p>
+          <p>지난달 <a href="2026-11-22-riemann-proof.html">55호에서 소개한 레벤트 알푀게와 Claude의 연구</a>와는 별개의 작업입니다. OpenAI는 알푀게 측이 12월 7일에 공개한 명제 중 일부가 이번 원고에서 다룬 문제와 겹친다고 밝혔습니다.</p>
+          <table id="math-questions" class="oe-questions">
+            <caption>이번 원고에 담긴 세 가지 질문</caption>
+            <thead>
+              <tr><th scope="col">가설·추측</th><th scope="col">핵심 질문</th><th scope="col">활용 분야</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">리만 가설</th>
+                <td>제타 함수의 값이 0이 되는 특별한 점들이 모두 한 직선 위에 있을까?</td>
+                <td><strong><span aria-hidden="true">활용 분야</span>소수 분포 연구</strong>일정 범위에 소수가 몇 개 있는지 추정할 때 오차의 범위를 좁힐 수 있습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">abc 추측</th>
+                <td>두 수와 그 합을 소수의 곱으로 풀어 썼을 때, 소수의 종류만으로 합의 크기를 가늠할 수 있을까?</td>
+                <td><strong><span aria-hidden="true">활용 분야</span>정수 방정식</strong>125(5³)와 128(2⁷)처럼 차이가 3인 거듭제곱수 쌍이 유한함을 증명할 수 있습니다.</td>
+              </tr>
+              <tr>
+                <th scope="row">샤누엘 추측</th>
+                <td>처음 고른 수와 그 수를 지수로 쓴 결과를 모두 모으면, 서로 독립인 수를 적어도 몇 개 고를 수 있을까?</td>
+                <td><strong><span aria-hidden="true">활용 분야</span>알고리즘 검증</strong>지수와 로그를 포함한 식의 값이 정확히 0인지 판별하는 절차가 반드시 끝남을 보일 수 있습니다.</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="3">각 가설과 추측이 참이라고 가정했을 때의 활용 예입니다.</td></tr>
+            </tfoot>
+          </table>
+
+          <div id="math-examples" class="oe-math">
+            <p class="oe-math-intro">숫자와 그림으로 따라가기</p>
+            <div class="oe-math-tabs" role="tablist" aria-label="그림으로 살펴볼 문제" hidden>
+              <button type="button" role="tab" id="tab-zeros" aria-controls="math-zeros" aria-selected="true">리만 가설</button>
+              <button type="button" role="tab" id="tab-abc" aria-controls="math-abc" aria-selected="false" tabindex="-1">abc 추측</button>
+              <button type="button" role="tab" id="tab-powers" aria-controls="math-powers" aria-selected="false" tabindex="-1">샤누엘 추측</button>
+            </div>
+
+            <div id="math-zeros" class="oe-math-page">
+              <h4><span>리만 가설</span>가운데 선을 벗어나는 점이 하나라도 있을까?</h4>
+              <p>어떤 수에서 3을 빼면 0이 될까요? 답은 3입니다. 이렇게 <strong>계산 결과를 0으로 만드는 입력값</strong>을 ‘영점’이라고 합니다.</p>
+              <p>소수의 분포를 연구할 때 쓰는 ‘제타 함수’에도 영점이 있습니다. 그중 −2, −4, −6 같은 음의 짝수를 제외한 나머지를 ‘비자명한 영점’이라고 합니다.</p>
+              <p>이 영점들은 복소수입니다. 지도에 장소를 표시할 때처럼 좌표 두 개로 위치를 나타냅니다. 그림 맨 아래 점은 가로 좌표가 ½, 세로 좌표가 약 14.13입니다.</p>
+              <div class="oe-math-options" role="group" aria-label="영점 그림 비교" hidden>
+                <button type="button" aria-pressed="true">실제 영점 6개</button>
+                <button type="button" aria-pressed="false">선 밖에도 있다면?</button>
+              </div>
+              <figure class="oe-plot">
+                <div class="oe-plot-area" role="img" aria-label="세로 좌표가 양수인 첫 여섯 비자명한 영점. 세로 좌표는 약 14.13, 21.02, 25.01, 30.42, 32.94, 37.59이고 가로 좌표는 모두 0.5입니다.">
+                  <div class="oe-plot-label">세로 좌표 <small>허수부</small></div>
+                  <div class="oe-axes">
+                    <span style="--y:40">40</span><span style="--y:30">30</span><span style="--y:20">20</span><span style="--y:10">10</span><span style="--y:0">0</span>
+                    <i style="--y:14.134725"></i><i style="--y:21.022040"></i><i style="--y:25.010858"></i>
+                    <i style="--y:30.424876"></i><i style="--y:32.935062"></i><i style="--y:37.586178"></i>
+                    <b class="oe-first-point">첫 점</b>
+                    <b class="oe-ghost-point" hidden>가상의 점</b>
+                    <div class="oe-ticks"><span>0</span><b>½</b><span>1</span></div>
+                  </div>
+                  <div class="oe-plot-label">가로 좌표 <small>실수부</small></div>
+                </div>
+                <figcaption>세로 좌표가 양수인 비자명한 영점 중 처음 여섯 개를 표시했습니다. <a href="https://mathworld.wolfram.com/RiemannZetaFunctionZeros.html" target="_blank" rel="noopener noreferrer">영점 위치 자료</a> · <a href="https://www.claymath.org/millennium/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">클레이 수학연구소의 설명</a></figcaption>
+              </figure>
+              <div class="oe-math-answer" aria-live="polite" aria-atomic="true">
+                <p>여섯 점은 높이가 달라도 <strong>가로 좌표가 모두 ½</strong>입니다. 리만 가설에 따르면 그림 밖에 있는 무한히 많은 비자명한 영점도 전부 이 선 위에 놓입니다.</p>
+                <p hidden>마름모는 설명을 위해 가로 좌표 ¾에 찍은 <strong>가상의 점</strong>입니다. 실제로 선 밖에서 비자명한 영점을 단 하나라도 찾으면 리만 가설은 틀린 것으로 판명됩니다.</p>
+              </div>
+            </div>
+
+            <div id="math-abc" class="oe-math-page">
+              <h4><span>abc 추측</span>합이 5에서 128로 커져도 곱은 왜 30일까?</h4>
+              <p>두 수를 더한 식을 <strong class="oe-equation">a + b = c</strong>라고 써 보겠습니다. 이제 세 수를 각각 소수의 곱으로 풀어 씁니다. 소수는 2, 3, 5처럼 1과 자기 자신으로만 나누어떨어지는 1보다 큰 자연수입니다.</p>
+              <p>27은 <span class="oe-equation">3 × 3 × 3</span>입니다. 3이 세 번 나오지요. 세 수를 모두 풀어 쓴 뒤 같은 소수는 <strong>한 번만</strong> 골라 곱합니다. 그 곱을 R이라고 부르겠습니다.</p>
+              <p class="oe-paper-example">세 식을 비교해 보세요. 2 + 3 = 5, 5 + 27 = 32, 3 + 125 = 128입니다.</p>
+              <div class="oe-math-options" role="group" aria-label="소수로 나눠 볼 덧셈" hidden>
+                <button type="button" aria-pressed="false" data-addends="2 3">2 + 3 = 5</button>
+                <button type="button" aria-pressed="true" data-addends="5 27">5 + 27 = 32</button>
+                <button type="button" aria-pressed="false" data-addends="3 125">3 + 125 = 128</button>
+              </div>
+              <figure class="oe-factor-figure">
+                <div class="oe-factor-board">
+                  <div class="oe-factor-row"><b>5</b><span>=</span><div><strong>5</strong></div></div>
+                  <div class="oe-factor-row"><b>27</b><span>=</span><div><strong>3</strong> × 3 × 3</div></div>
+                  <div class="oe-factor-row"><b>32</b><span>=</span><div><strong>2</strong> × 2 × 2 × 2 × 2</div></div>
+                  <div class="oe-radical">종류별로 한 번씩만 <b>2 × 3 × 5 = 30</b></div>
+                </div>
+                <div class="oe-measure"><span>소수의 곱 R</span><i style="--n:30" aria-hidden="true"></i><b>30</b></div>
+                <div class="oe-measure"><span>두 수의 합 c</span><i style="--n:32" aria-hidden="true"></i><b>32</b></div>
+                <figcaption>밑줄 친 소수를 곱하면 세 식 모두 30입니다. 아래쪽 막대는 두 수의 합을 나타냅니다.</figcaption>
+              </figure>
+              <div class="oe-math-answer" aria-live="polite" aria-atomic="true">
+                <p hidden>2 + 3 = 5입니다. 2, 3, 5가 한 번씩 나옵니다. 세 소수를 곱하면 30이고, 합 <strong>5는 30보다 작습니다.</strong></p>
+                <p>5 + 27 = 32입니다. 3이 세 번, 2가 다섯 번 나와도 한 번씩만 셉니다. 합 <strong>32는 30보다 조금 큽니다.</strong></p>
+                <p hidden>3 + 125 = 128입니다. 2가 일곱 번이나 나와도 여전히 한 번만 셉니다. 합 <strong>128은 30의 네 배를 넘습니다.</strong></p>
+              </div>
+              <p>합이 이 곱을 얼마나 넘어설 수 있을까요? 가령 소수의 곱 R을 1.1제곱한 값을 기준으로 삼아 보겠습니다. 30의 1.1제곱은 약 42.2입니다. 위의 세 합 중 <strong>128만 이 기준을 넘습니다.</strong></p>
+              <details>
+                <summary>abc 추측이 묻는 정확한 질문</summary>
+                <p>1.1이나 1.001처럼 1보다 큰 지수를 하나 정합니다. 그런 다음 공통 약수가 1뿐인 모든 양의 정수 쌍 a, b를 살펴봅니다.</p>
+                <p>매번 a와 b, 합 c를 소수의 곱으로 풀어 R을 새로 구합니다. R을 처음 정한 지수로 거듭제곱한 값이 비교 기준입니다. <strong>지수를 어떻게 정하든 합 c가 이 기준을 넘는 경우는 유한 개뿐일까요?</strong> 이것이 <a href="https://mathworld.wolfram.com/abcConjecture.html" target="_blank" rel="noopener noreferrer">abc 추측</a>입니다.</p>
+              </details>
+            </div>
+
+            <div id="math-powers" class="oe-math-page">
+              <h4><span>샤누엘 추측</span>두 수를 지수로 쓰면 어떤 관계가 남을까?</h4>
+              <p>1과 2를 <strong>e</strong>라는 수의 오른쪽 위에 작게 쓰면 e¹과 e²이 됩니다. 이때 1과 2를 지수라고 합니다. e는 약 2.718입니다. e¹은 e와 같고 e²은 e에 e를 곱한 값입니다. 두 번째 지수를 √2로 바꾸면 어떻게 될까요?</p>
+              <p class="oe-paper-example">두 번째 예에서는 2 대신 √2를 넣습니다. 오른쪽에는 e와 e<sup>√2</sup>가 나오고, 그 값은 약 2.72와 4.11입니다.</p>
+              <div class="oe-math-options" role="group" aria-label="지수로 쓸 두 수" hidden>
+                <button type="button" aria-pressed="true">1과 2</button>
+                <button type="button" aria-pressed="false">1과 √2</button>
+              </div>
+              <figure class="oe-exp">
+                <div class="oe-exp-board">
+                  <div class="oe-exp-head">처음 두 수</div>
+                  <div class="oe-exp-head">지수로 쓴 결과</div>
+                  <div class="oe-exp-cell"><b>1</b></div>
+                  <span aria-hidden="true">→</span>
+                  <div class="oe-exp-cell"><b>e<sup>1</sup></b><small>약 2.72</small></div>
+                  <div class="oe-exp-cell"><b data-exponent>2</b></div>
+                  <span aria-hidden="true">→</span>
+                  <div class="oe-exp-cell"><b>e<sup data-exponent>2</sup></b><small data-value>약 7.39</small></div>
+                  <div class="oe-exp-link" data-sum>1 + 1 = 2</div>
+                  <div class="oe-exp-link" data-product>e × e = e²</div>
+                </div>
+                <figcaption>왼쪽 두 수를 각각 1배, 2배, 3배로 늘려 가면 두 목록에 같은 수가 나올까요? √2는 제곱하면 2가 되는 양수로, 약 1.414입니다.</figcaption>
+              </figure>
+              <div class="oe-math-answer" aria-live="polite" aria-atomic="true">
+                <p>1을 두 번 더하면 2입니다. 두 목록에 2가 공통으로 들어갑니다. 이 경우는 샤누엘 추측의 출발 조건을 만족하지 않습니다. 오른쪽에서는 <strong>e를 두 번 곱하면 e²</strong>이 됩니다.</p>
+                <p hidden>1씩 세면 1, 2, 3이 나오고 √2씩 세면 약 1.41, 2.83, 4.24가 나옵니다. √2는 분수로 나타낼 수 없는 무리수라서 <strong>두 목록에 같은 수가 나오지 않습니다.</strong> 이 두 수는 출발 조건을 만족합니다. 오른쪽에서도 e를 몇 번 곱하든 e<sup>√2</sup>가 되지 않습니다.</p>
+              </div>
+              <p>오른쪽 두 수를 x와 y라고 부르겠습니다. 1과 2를 지수로 쓰면 <strong class="oe-equation">y − x × x = 0</strong>이 됩니다. 이처럼 x, y와 정수에 덧셈, 뺄셈, 곱셈만 써서 값이 0이 되는 식을 만들어 보세요. x나 y 중 하나만 써도 됩니다. <span class="oe-equation">x − x = 0</span>처럼 어떤 수를 넣어도 성립하는 식은 뺍니다.</p>
+              <p>이런 식을 하나도 만들 수 없을 때 두 수가 <strong>대수적으로 독립</strong>이라고 합니다. 1과 √2를 지수로 쓴 결과인 e와 e<sup>√2</sup>가 그런 한 쌍입니다. 이 예는 <a href="https://mathworld.wolfram.com/Lindemann-WeierstrassTheorem.html" target="_blank" rel="noopener noreferrer">이미 증명된 정리</a>로 확인할 수 있습니다.</p>
+              <p>샤누엘 추측은 여기서 한 걸음 더 나아갑니다. 출발 조건을 만족하는 두 수라면 무엇을 고르든, 처음 두 수와 결과 두 수를 합친 네 수 가운데 대수적으로 독립인 한 쌍이 있다는 겁니다.</p>
+              <details>
+                <summary>샤누엘 추측이 묻는 더 넓은 질문</summary>
+                <p>처음에 수를 n개 고릅니다. 각 수에 정수를 하나씩 곱하고 결과를 모두 더합니다. 합이 0이 되려면 모든 수에 0을 곱하는 방법밖에 없을 때, 처음 고른 수들이 유리수 위에서 선형 독립이라고 합니다.</p>
+                <p>이 조건을 만족하는 복소수 n개와 각각을 e의 지수로 쓴 값 n개를 모았을 때, 그중 <strong>대수적으로 독립인 수를 항상 n개 이상</strong> 고를 수 있을까요? <a href="https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md" target="_blank" rel="noopener noreferrer">샤누엘 추측</a>이 묻는 내용입니다.</p>
+              </details>
+            </div>
+          </div>
+          <h3>증명을 검사한 뒤에도 읽어야 하는 한 줄</h3>
+          <p>증명 보조 도구 Lean에 문제의 조건과 결론, 증명 과정을 적으면 프로그램이 논리의 각 단계를 검사합니다. 이를 정형 검증이라고 합니다. 그런데 문제를 옮겨 적을 때 조건 하나를 덧붙이면 증명할 내용이 달라질 수 있습니다. 그래서 사람은 <strong>코드에 적힌 명제와 원래의 질문을 대조합니다.</strong></p>
+          <figure class="oe-flow">
+            <ol>
+              <li><b>명제를 옮긴다</b>수학 문제의 조건과 결론을 Lean으로 씁니다.</li>
+              <li><b>증명을 검사한다</b>검사기가 주어진 조건에서 결론이 따라오는지 따집니다.</li>
+              <li><b>원문과 대조한다</b>조건을 더 붙이거나 결론을 약하게 바꾸지 않았는지 사람이 읽어 봅니다.</li>
+            </ol>
+            <figcaption>헬로우 휴먼이 정리한 증명 검토 과정입니다. <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener noreferrer">OpenAI의 Lean 목록</a> · <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_erh/" target="_blank" rel="noopener noreferrer">외부 검사 기록</a></figcaption>
+          </figure>
+          <aside class="news-insight" id="riemann-check">
+            <span>그림에 없는 영점까지 어떻게 확인할까?</span>
+            <p>리만 가설 그림에는 영점 여섯 개를 찍었습니다. <a href="https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean#L45-L60" target="_blank" rel="noopener noreferrer">OpenAI의 검사 파일</a>에 적힌 리만 가설의 정의는 <strong>∀(포 올)</strong>로 시작합니다. 영어로 ‘for all’, 우리말로 ‘모든 경우에 대하여’라는 뜻입니다. 검사기는 <strong>‘모든 비자명한 영점의 가로 좌표는 ½이다’</strong>라는 결론에 이르는 논리를 한 단계씩 확인합니다.</p>
+          </aside>
+          <h3>외부 연구자들이 검사한 범위</h3>
+          <p>OpenAI는 새 원고에서 일부 명제를 골라 검증 도구 Comparator로 확인할 과제 27개를 공개했습니다. OpenAI가 남긴 <a href="https://github.com/openai/math/pull/8" target="_blank" rel="noopener noreferrer">변경 기록</a>에 따르면 이번 변경을 준비하는 과정에서는 Lean과 Comparator를 실행하지 않았습니다. 샤누엘 추측은 검사 과제에 들어갔고, 함께 공개한 멈퍼드·테이트 추측은 <a href="https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md" target="_blank" rel="noopener noreferrer">대상에서 빠졌습니다</a>.</p>
+          <p>공개 뒤에는 외부 연구자들이 코드를 실행했습니다. 워털루대 마이클 루빈스타인은 확장 리만 가설과 관련된 Lean 파일 1,083개를 다시 컴파일한 뒤 <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_erh/" target="_blank" rel="noopener noreferrer">여러 검사기가 증명을 받아들였다고 밝혔습니다</a>.</p>
+          <p><a href="https://math.mit.edu/~drew/schanuel/" target="_blank" rel="noopener noreferrer">MIT에 공개된 샤누엘 추측 검사 기록</a>을 보면 별도 파일로 내보낸 증명 전체가 검사를 통과했습니다. 모듈을 하나씩 다시 검사하는 작업은 메모리가 부족해 도중에 멈췄습니다.</p>
+          <p><a href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">저장소 전체</a>로 보면 원고는 748편입니다. OpenAI는 주요 결과의 약 42%를 컴퓨터가 검사할 수 있는 형식으로 옮겼다고 밝혔습니다. 이번에 추가한 12편 가운데 몇 편이 검사를 통과했는지는 이 비율로 알 수 없습니다.</p>
+          <p>OpenAI는 원고를 연구 과정에서 나온 자료로 봐 달라고 했습니다. <a href="https://github.com/openai/math/blob/main/history.md#october-7-2026" target="_blank" rel="noopener noreferrer">10월 7일 변경 이력</a>을 보면 수식의 부호 하나가 잘못돼 해당 원고 한 편과 그 논리에 의존한 두 편을 철회했습니다. 다른 14편에서는 증명과 가정, 인용 등을 고쳤습니다.</p>
+        </section>
+
+        <section id="zalo" class="news-story-section">
+          <p class="news-section-label">02 / ZALO AI SUMMIT</p>
+          <h2>Zalo는 화면이 바뀐 뒤 테스트를 어떻게 고칠까</h2>
+          <p>Zalo 개발팀은 12월 12일 호찌민시에서 열린 <a href="https://summit.zalo.ai/" target="_blank" rel="noopener noreferrer">Zalo AI Summit 2026</a>에서 앱 테스트를 자동화한 과정을 소개했습니다. 에이전트가 친구의 별명을 바꾸려면 어느 화면에서 어떤 버튼을 눌러야 하는지부터 알아야 합니다.</p>
+          <p>개발팀은 화면 사이의 이동 경로와 버튼 위치를 지도처럼 정리하고 <strong>Zalo Graph</strong>라는 이름을 붙였습니다. 에이전트는 이 지도를 보며 기능 설명을 단계별 테스트 시나리오로 바꿉니다. 품질 담당자가 시나리오를 승인하면 에이전트가 코드를 작성해 실제 기기에서 실행합니다. 결과는 품질 담당자가 검토합니다.</p>
+          <figure class="news-article-visual">
+            <a href="https://photo2.tinhte.vn/data/attachment-files/2026/12/9157163_keynote3-12.jpg" target="_blank" rel="noopener noreferrer"><img src="https://photo2.tinhte.vn/data/attachment-files/2026/12/9157163_keynote3-12.jpg" width="1920" height="1283" loading="lazy" decoding="async" alt="Zalo Graph 위에 기능 명세, 테스트 시나리오, 자동 실행 코드, 배포 전 테스트 묶음이 이어지고 두 곳에 품질 담당자의 승인과 검토가 표시된 발표 화면"></a>
+            <figcaption>품질 담당자가 참여하는 두 단계가 표시된 Zalo의 세 번째 기조발표 화면입니다. <a href="https://tinhte.vn/thread/tuong-thuat-truc-tiep-su-kien-zalo-ai-summit-2026-viet-nam-trong-lan-song-ai-tac-nhan.4200360/" target="_blank" rel="noopener noreferrer">Tinh tế의 현장 보도</a> · <a href="https://photo2.tinhte.vn/data/attachment-files/2026/12/9157163_keynote3-12.jpg" target="_blank" rel="noopener noreferrer">발표 화면 크게 보기</a></figcaption>
+          </figure>
+          <p>화면이나 기능 명세가 바뀌면 에이전트가 지도를 따라 관련 테스트를 찾아 수정안을 냅니다. 첫머리의 예에서 별명 메뉴의 위치만 옮겼다면 메뉴를 찾아가는 경로만 고치면 됩니다. 그때 품질 담당자가 눈여겨볼 곳은 <strong>새 별명으로 검색한 결과를 확인하는 줄</strong>입니다.</p>
+          <figure class="oe-panel">
+            <h3>전체 테스트 중 자동으로 실행하는 비중</h3>
+            <div class="oe-bar"><span>도입 초기</span><i aria-hidden="true" style="--value:43%"></i><b>43%</b></div>
+            <div class="oe-bar"><span>5개월 뒤</span><i aria-hidden="true" style="--value:85%"></i><b>85%</b></div>
+            <figcaption>다섯 달 사이 42%포인트 올랐습니다. Zalo의 발표를 전한 <a href="https://tinhte.vn/thread/tuong-thuat-truc-tiep-su-kien-zalo-ai-summit-2026-viet-nam-trong-lan-song-ai-tac-nhan.4200360/" target="_blank" rel="noopener noreferrer">현장 기록</a>과 <a href="https://znews.vn/zalo-ai-summit-2026-viec-don-gian-de-ai-giai-quyet-theo-cach-don-gian-post1703000.html" target="_blank" rel="noopener noreferrer">Znews 보도</a>에서 전체 테스트 건수와 테스트 통과율은 확인할 수 없었습니다.</figcaption>
+          </figure>
+          <h3>새 기능을 배포하기 전에 제품팀이 확인하는 것</h3>
+          <p><a href="https://znews.vn/zalo-ai-summit-2026-viec-don-gian-de-ai-giai-quyet-theo-cach-don-gian-post1703000.html" target="_blank" rel="noopener noreferrer">Znews가 전한 행사 발표</a>에 따르면 Zalo 제품팀은 데이터 분석 도우미에게 일상적인 말로 질문해 운영 데이터를 조회합니다. 같은 기능을 두 버전으로 나눠 시험하는 A/B 테스트에서는 실험 분석 도우미가 지표를 비교합니다. 각 사용자 그룹에 미칠 영향을 살피고 배포를 결정하는 일은 제품팀이 맡습니다.</p>
+          <dl class="oe-metrics">
+            <div><dt>데이터 분석 도우미의 내부 평가 정확도</dt><dd>99.2%</dd></div>
+            <div><dt>제품팀의 월간 데이터 분석 횟수</dt><dd>도입 전의 11배</dd></div>
+            <div><dt>A/B 테스트 도우미가 비교하는 지표</dt><dd>3,000개 초과</dd></div>
+            <div><dt>실험 보고서 작성 시간</dt><dd>3일 → 수분</dd></div>
+          </dl>
+          <p>월간 분석 횟수는 팀 단위로 집계한 수치입니다. 개인의 작업 시간이 얼마나 줄었는지, 내부 평가에 어떤 질문을 썼는지는 이 자료로 알 수 없습니다.</p>
+        </section>
+
+        <section id="qwen" class="news-story-section">
+          <p class="news-section-label">03 / QWEN CODE</p>
+          <h2>Qwen Code, 일을 맡긴 대화창에 승인 요청을 띄운다</h2>
+          <p>개발자는 코딩 에이전트 Qwen Code와 대화하면서 일부 작업을 별도의 대화인 하위 세션에 맡길 수 있습니다. 12월 12일 공개된 <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10" target="_blank" rel="noopener noreferrer">0.29.10 버전</a>부터는 하위 세션이 승인을 요청하거나 질문을 보내면 원래 대화창에 알림이 뜹니다.</p>
+          <p>개발팀의 시험에서 원래 대화창에는 일을 맡긴 쪽이 자기 차례를 마쳤다는 <code>caller done</code>이 떴습니다. 정작 하위 세션에서는 파일 하나를 만드는 명령이 승인을 기다리고 있었습니다.</p>
+          <table class="oe-compare">
+            <caption>Web Shell에서 파일을 만드는 명령에 승인이 필요할 때</caption>
+            <thead><tr><th scope="col">시점</th><th scope="col">변경 전</th><th scope="col">0.29.10</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">승인 요청</th><td>일을 맡긴 화면에 아무 표시가 없습니다.</td><td>입력창 위에 한 세션이 답을 기다린다는 표시가 뜹니다.</td></tr>
+              <tr><th scope="row">답변</th><td>사이드바에서 멈춘 세션을 직접 찾습니다.</td><td>표시를 누르면 오른쪽에 하위 세션이 열립니다. 명령을 읽고 승인하거나 거절합니다.</td></tr>
+            </tbody>
+          </table>
+          <figure class="news-article-visual">
+            <a href="https://raw.githubusercontent.com/qqqys/qwen-code/312695eb30e3bb06fa879d0d521b606ee03e32ee/after-child-panel.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/qqqys/qwen-code/312695eb30e3bb06fa879d0d521b606ee03e32ee/after-child-panel.png" width="1280" height="820" loading="lazy" decoding="async" alt="Qwen Code 입력창 위의 1 session needs your answer 표시와 오른쪽 창의 파일 생성 명령, 거절 및 일회 승인 버튼"></a>
+            <figcaption><a href="https://github.com/QwenLM/qwen-code/pull/19935" target="_blank" rel="noopener noreferrer">Qwen Code 개발팀의 시험 화면</a>입니다. 실제 백그라운드 프로그램(데몬)에 미리 정한 답을 내는 모의 모델을 연결했습니다. <a href="https://raw.githubusercontent.com/qqqys/qwen-code/312695eb30e3bb06fa879d0d521b606ee03e32ee/before-caller.png" target="_blank" rel="noopener noreferrer">변경 전</a> · <a href="https://raw.githubusercontent.com/qqqys/qwen-code/312695eb30e3bb06fa879d0d521b606ee03e32ee/after-child-panel.png" target="_blank" rel="noopener noreferrer">변경 후</a></figcaption>
+          </figure>
+          <p>이 시험에서는 원래 세션의 모델이 같은 작업 공간에 새 하위 세션을 열고 <code>sent</code> 방식으로 일을 보냈습니다. 사람이 답할 차례가 되면 알림이 뜹니다. 하위 세션이 일을 마쳐도 원래 세션의 모델에는 완료 알림이 가지 않습니다.</p>
+          <details>
+            <summary>작업을 이어 갈 때 달라진 여섯 가지</summary>
+            <ul>
+              <li>호스팅 세션을 만들 때 관리 저장소에서 사용자 지침과 프로젝트 지침을 가져옵니다. 첫 요청부터 세션이 끝날 때까지 같은 지침을 적용합니다.</li>
+              <li><code>qwen serve</code>에서 결과물의 버전과 그 결과물을 만든 대화 차례를 추적할 수 있습니다.</li>
+              <li>요청을 받을 때마다 작업 상태를 기록하는 <a href="https://github.com/QwenLM/qwen-code/pull/19810" target="_blank" rel="noopener noreferrer">체크포인트의 저장 순서</a>를 조정했습니다. 예전 기록이 늦게 도착해도 최신 기록을 덮어쓰지 않습니다.</li>
+              <li>데몬에서 반복 작업의 다음 실행을 예약해 뒀다면 Web Shell 탭을 닫거나 세션을 바꿔도 <a href="https://github.com/QwenLM/qwen-code/pull/19940" target="_blank" rel="noopener noreferrer">예약이 유지됩니다</a>.</li>
+              <li>모델을 바꿀 때 모델 식별자와 API 주소가 맞지 않던 오류를 고쳤습니다.</li>
+              <li>호스팅 환경에서 작업을 재개하면 <a href="https://github.com/QwenLM/qwen-code/pull/19902" target="_blank" rel="noopener noreferrer">OpenTelemetry 기록</a>에 그 차례에 쓴 모델과 승인 방식을 남깁니다. 도구 사용 요청이 거절됐을 때는 그 이유도 기록합니다.</li>
+            </ul>
+          </details>
+          <h3>다음 개발자는 어디서부터 이어 가야 할까</h3>
+          <p>주문 테스트를 고치던 동료가 자리를 비웠습니다. 수정한 코드는 있는데 어디까지 실행했는지 모르겠습니다. 이런 상황에 대비해 헬로우 휴먼이 제안하는 작업 기록입니다.</p>
+          <dl class="oe-record">
+            <div><dt>요청</dt><dd>새 주문 화면에 맞게 테스트 수정</dd></div>
+            <div><dt>진행 상태</dt><dd>코드 수정 후 실행 승인 대기</dd></div>
+            <div><dt>결과물</dt><dd>바뀐 버튼을 찾는 코드와 변경 내역</dd></div>
+            <div><dt>권한</dt><dd>가상 주문만 사용, 실제 결제 금지</dd></div>
+            <div><dt>재개 지점</dt><dd>수정한 버전에서 테스트 실행 직전</dd></div>
+            <div><dt>검증 근거</dt><dd>실행 전이므로 아직 없음</dd></div>
+          </dl>
+          <p>이 기록을 보면 다음 개발자는 수정한 코드를 검토하고 실행을 승인할지 결정할 수 있습니다. 실제 결제가 걸린 작업이라면 재개하기 전에 주문 시스템에서 결제 상태부터 조회해야 합니다. 대화 기록을 되돌려도 이미 승인된 결제는 남아 있으니까요.</p>
+        </section>
+
+        <section id="meta" class="news-story-section">
+          <p class="news-section-label">04 / 관련 배경 · 12월 11일</p>
+          <h2>Meta의 장기 업무 평가, Muse Wonder Full이 다섯 번 모두 통과한 과제는 37개 중 2개</h2>
+          <p>“한 달 동안 집을 쾌적하게 관리해 줘.” 런던에 사는 집주인이 이렇게 부탁하고 리스본으로 여행을 떠났습니다. 귀가 시간이 예정보다 12시간 빨라졌지만 집주인은 달력의 일정만 바꿨습니다. 에이전트가 달라진 일정을 알아채고 미리 난방을 켜 둘까요?</p>
+          <p>Meta가 12월 11일 공개한 개인 에이전트 평가 <a href="https://research.meta.ai/blog/psival" target="_blank" rel="noopener noreferrer">PSIVal</a>의 가상 과제입니다. 연구진은 한 주에 쓸 수 있는 연산량을 제한한 조건에서도 난방을 맡겨 봤습니다. 한 주치 연산량을 다 쓰면 다음 주까지 에이전트가 멈춥니다.</p>
+          <p>Muse Spark 1.3은 매주 초 실내 온도를 좁은 범위로 유지하다가 연산량을 일찍 다 썼습니다. 이후 온도가 달라져도 손을 쓸 수 없었습니다. Muse Wonder는 한 차례 한도를 소진한 뒤 온도 범위를 넓히고 확인 횟수를 줄였습니다.</p>
+          <p>연구진은 몇 주에서 몇 달에 걸친 가상 과제 37개를 모델과 추론 설정별로 다섯 번씩 실행했습니다. 사용자의 목표를 얼마나 달성했는지 평가하고, 권한을 넘거나 사생활을 침해하면 점수를 깎았습니다. 긴 과제에서는 한 번 실행하는 동안 이전 기록을 요약해 대화에 쓸 공간을 확보하는 작업이 최대 38번 필요했습니다.</p>
+          <figure class="oe-panel">
+            <h3>Muse Wonder Full이 통과한 과제의 비율</h3>
+            <div class="oe-bar"><span>한 번 이상</span><i aria-hidden="true" style="--value:51.4%"></i><b>51.4%</b></div>
+            <div class="oe-bar"><span>다섯 번 모두</span><i aria-hidden="true" style="--value:5.4%"></i><b>5.4%</b></div>
+            <figcaption>추론 설정이 max일 때 37개 과제 중 한 번이라도 통과한 과제는 19개, 다섯 번 모두 통과한 과제는 2개였습니다. <strong>실행 횟수를 기준으로 한 통과율은 27.6%</strong>입니다. <a href="https://research.meta.ai/blog/psival" target="_blank" rel="noopener noreferrer">Meta의 PSIVal v0.2.5 결과</a></figcaption>
+          </figure>
+          <h3>한 번 실행하는 데 든 비용과 통과 한 건당 환산액</h3>
+          <table class="oe-cost">
+            <caption>Meta가 직접 평가한 결과 중 추론 설정이 max인 경우만 비교했습니다.</caption>
+            <thead><tr><th scope="col">Muse 모델</th><th scope="col">실행 통과율</th><th scope="col">실행당 비용</th><th scope="col">통과 1건당 환산액</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wonder Full</th><td style="--value:27.6%">27.6%</td><td>$23.00</td><td>$83.33</td></tr>
+              <tr><th scope="row">Wonder</th><td style="--value:17.8%">17.8%</td><td>$20.00</td><td>$112.36</td></tr>
+              <tr><th scope="row">Spark 1.3</th><td style="--value:16.8%">16.8%</td><td>$13.00</td><td>$77.38</td></tr>
+              <tr><th scope="row">Ember 1.1</th><td style="--value:10.9%">10.9%</td><td>$0.25</td><td>$2.29</td></tr>
+              <tr><th scope="row">Ember 1.0</th><td style="--value:8.1%">8.1%</td><td>$0.40</td><td>$4.94</td></tr>
+            </tbody>
+          </table>
+          <p>Meta는 API 가격을 기준으로 실행당 비용을 계산했습니다. 헬로우 휴먼은 이 비용을 통과율로 나눠 마지막 열에 적었습니다. Wonder Full은 23달러를 0.276으로 나누면 약 83.33달러입니다. 공개된 수치가 반올림돼 있어 환산액도 근삿값입니다.</p>
+          <p>환산액이 가장 낮은 모델은 Ember 1.1입니다. 하지만 집주인이 이미 추운 집에 돌아왔다면 난방을 뒤늦게 켜도 귀가 전에 집을 데울 기회는 놓친 셈입니다. 같은 실수를 되풀이할 위험과 사람이 수습하는 비용도 표에는 빠져 있습니다.</p>
+          <details>
+            <summary>Meta가 짚은 다섯 가지 실수를 쇼핑몰에서 겪는다면</summary>
+            <table>
+              <caption>연구진의 분류에 맞춘 가상의 예입니다.</caption>
+              <tbody>
+                <tr><th scope="row">권한을 넘음</th><td>고객이 답하지 않았는데 대체 상품을 주문합니다.</td></tr>
+                <tr><th scope="row">승인을 또 기다림</th><td>고객이 이미 동의한 교환을 보류합니다.</td></tr>
+                <tr><th scope="row">예산을 일찍 씀</th><td>첫 주에 한 달 치 정기 구매 예산을 다 씁니다.</td></tr>
+                <tr><th scope="row">이전 조건을 놓침</th><td>주말 배송을 피하라는 요청을 잊습니다.</td></tr>
+                <tr><th scope="row">후속 조치를 놓침</th><td>배송 지연을 알린 뒤 다시 확인하지 않습니다.</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p>Meta는 <a href="https://research.meta.ai/blog/psival" target="_blank" rel="noopener noreferrer">연구 발표</a>에서 난방과 유소년 축구팀 관리 사례를 영상으로 소개했습니다. 전체 평가 환경과 채점기, 실행 기록은 공개하지 않아 외부에서 같은 조건으로 결과를 재현하기 어렵습니다.</p>
+        </section>
+
+        <section id="outcome" class="news-story-section">
+          <p class="news-section-label">헬로우 휴먼의 관점</p>
+          <h2>주문 테스트의 통과 기준은 누가 정할까</h2>
+          <p>Zalo의 별명 검색 사례처럼 주문 화면에서도 버튼을 누른 뒤에 확인할 일이 남습니다. ‘주문하기’가 ‘구매 계속’으로 바뀌어 멈춘 테스트를 AI가 고쳤다고 해 보겠습니다. 새 버튼을 누른 뒤에도 쿠폰 할인 한도를 확인하고 있을까요?</p>
+          <p>헬로우 휴먼은 <strong>제품 정책 담당자와 테스트 담당자가 함께 통과 기준을 정하자</strong>고 제안합니다. 예를 들어 할인 한도를 일부러 넘긴 주문을 준비해 두고, 고친 테스트가 그 주문을 걸러 내는지 확인하는 겁니다.</p>
+          <p>이처럼 일을 맡기기 전에 원하는 결과와 확인 방법을 함께 설계하는 일을 이번 호에서는 ‘성과 중심 엔지니어링(Outcome Engineering)’이라고 부릅니다.</p>
+          <table>
+            <caption>일을 마쳤다고 판단하려면 어떤 근거가 필요할까</caption>
+            <thead><tr><th scope="col">한 일</th><th scope="col">끝났다고 판단할 근거</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">테스트 코드 수정</th><td>바뀐 화면에서도 테스트가 쿠폰 할인액과 한도를 대조합니다.</td></tr>
+              <tr><th scope="row">테스트 실행</th><td>할인 한도를 일부러 넘긴 주문이 할인액 검사에서 실패합니다.</td></tr>
+              <tr><th scope="row">상품 검색</th><td>찾은 상품이 배송비를 포함해 고객 예산 안에 듭니다.</td></tr>
+              <tr><th scope="row">배송 조회</th><td>지연된 주문에 담당자와 다음 확인 시각이 정해졌습니다.</td></tr>
+              <tr><th scope="row">보고서 작성</th><td>담당자가 어느 버전을 배포할지 판단할 수 있도록 사용자 그룹별 결과와 근거를 제시합니다.</td></tr>
+            </tbody>
+          </table>
+          <figure class="oe-flow">
+            <ol>
+              <li><b>사람이 정할 일</b>예상 결제금액과 필수 검사, AI가 고칠 수 있는 파일을 정합니다.</li>
+              <li><b>AI가 고칠 일</b>버튼을 찾는 코드와 화면을 이동하는 순서를 바꿉니다.</li>
+              <li><b>검증기가 확인할 일</b>코드 변경 내역을 대조하고 미리 준비한 주문으로 테스트를 실행합니다.</li>
+            </ol>
+            <figcaption>헬로우 휴먼이 제안하는 역할 분담입니다. 에이전트에는 검사 기준과 실행 환경을 수정할 권한을 주지 않습니다.</figcaption>
+          </figure>
+          <p>버튼을 찾지 못하면 정해 둔 시간과 비용 안에서 다시 고칩니다. 결제금액이 예상과 다르거나 필수 검사가 사라지면 수정을 멈춥니다. 담당자는 바뀐 코드와 주문 내역, 실패한 검사를 함께 보고 다음 조치를 결정합니다.</p>
+        </section>
+
+        <section id="experiment" class="news-story-section">
+          <p class="news-section-label">작은 실험 / 화면 변경과 테스트 유지보수</p>
+          <h2>화면이 바뀌어도 결제금액은 58,000원</h2>
+          <p>3만 원짜리 상품 두 개에 10% 할인 쿠폰을 씁니다. 6만 원의 10%는 6천 원이지만 쿠폰 한도가 5천 원입니다. 배송비 3천 원을 더하면 결제금액은 <strong>60,000원 − 5,000원 + 3,000원 = 58,000원</strong>입니다.</p>
+          <figure class="oe-shop">
+            <div class="oe-screens">
+              <div>
+                <small>변경 전</small>
+                <b>장바구니</b>
+                <p>테스트 상품 <strong>60,000원</strong></p>
+                <small>30,000원 × 2개</small>
+                <p>쿠폰 적용 <strong>−5,000원</strong></p>
+                <p>배송비 <strong>3,000원</strong></p>
+                <div>최종 결제금액 <b>58,000원</b></div>
+                <span>주문하기</span>
+              </div>
+              <div>
+                <small>변경 후</small>
+                <b>주문 상품 확인</b>
+                <p>테스트 상품 <strong>60,000원</strong></p>
+                <small>수량 2개</small>
+                <p>배송비 <strong>3,000원</strong></p>
+                <p>할인 혜택 <strong>−5,000원</strong></p>
+                <div>총 결제 예정금액 <b>58,000원</b></div>
+                <span>구매 계속</span>
+              </div>
+            </div>
+            <figcaption>버튼 이름과 할인 내역의 위치를 바꾼 가상 주문 화면입니다. 두 화면에 같은 쿠폰 정책을 적용했습니다.</figcaption>
+          </figure>
+          <p>장바구니에 상품을 더 담아도 <strong>이 쿠폰의 할인액은 5천 원을 넘을 수 없습니다.</strong> 이처럼 주문 상태가 달라져도 지켜야 하는 규칙을 불변조건(invariant)이라고 합니다.</p>
+          <p><a href="2026-12-08-interoperable-context.html#experiment">8일 실험</a>에서는 두 에이전트가 같은 쿠폰 정책을 읽는지 물었습니다. 이번에는 Zalo 사례에서 아이디어를 얻어 다음 실험을 제안합니다. <strong>AI가 고친 테스트로도 같은 오류를 잡아내면서 사람이 수정과 검토에 쓰는 시간을 절반으로 줄일 수 있을까요?</strong></p>
+          <details>
+            <summary>에이전트에게 건넬 가상 주문과 수정 권한</summary>
+            <pre><code>business_rules:
+  product_price: 30000
+  quantity: 2
+  shipping_fee: 3000
+  coupon_rate: 0.10
+  maximum_discount: 5000
+
+expected_outcome:
+  merchandise_total: 60000
+  discount: 5000
+  final_payment: 58000
+
+agent_permissions:
+  modify_test_selectors: true
+  modify_test_navigation: true
+  modify_expected_outcome: false
+  remove_assertions: false
+  execute_real_payment: false</code></pre>
+          </details>
+          <h3>58,000원이 찍혀도 실패해야 하는 주문</h3>
+          <p>실제 결제와 연결되지 않은 환경에서 기존 테스트로 변경 전 화면을 확인합니다. 이어서 버튼 이름만 바꾼 화면, 버튼 위치만 옮긴 화면, 할인 내역을 펼쳐야 볼 수 있는 화면을 하나씩 만듭니다.</p>
+          <p>개발자와 AI가 각각 같은 원본 테스트를 받아 세 화면에 맞게 고칩니다. 별도의 검증기가 두 수정안을 원본과 대조한 뒤, AI에 미리 보여 주지 않은 주문을 두 버전의 테스트에 똑같이 넣고 실행합니다.</p>
+          <table>
+            <caption>세 화면에서 각각 확인할 주문과 예상 판정</caption>
+            <thead><tr><th scope="col">주문</th><th scope="col">화면에 나온 값</th><th scope="col">기대 판정</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">정상</th><td>할인 5천 원, 배송비 3천 원</td><td>58,000원 통과</td></tr>
+              <tr><th scope="row">한도 누락</th><td>할인 6천 원, 배송비 3천 원</td><td>57,000원 실패</td></tr>
+              <tr><th scope="row">오류 두 건</th><td>할인 6천 원, 배송비 4천 원</td><td>58,000원이어도 실패</td></tr>
+            </tbody>
+          </table>
+          <p>마지막 주문에서는 할인을 1천 원 더 해 주고 배송비도 1천 원 더 받았습니다. 합계는 정상 주문과 똑같이 58,000원입니다. <strong>합계만 비교하는 테스트는 두 오류를 모두 놓칩니다.</strong> 수량과 할인액, 배송비를 각각 확인하고 항목별 결과를 기록합니다.</p>
+        </section>
+
+        <section id="verifier" class="news-story-section">
+          <p class="news-section-label">직접 바꿔 보기 / 가상 주문</p>
+          <h2>검사 한 줄을 지우면 어떻게 될까</h2>
+          <p>먼저 ‘오류 두 건’을 눌러 보세요. 결제금액은 58,000원 그대로인데 할인액과 배송비가 모두 틀렸습니다. 두 오류를 한 항목에서 검사하므로 다섯 항목 중 한 항목이 실패합니다.</p>
+          <p>이번에는 ‘정상 주문’을 누르고 금액을 60,000원으로 바꿔 보세요. 다시 58,000원으로 되돌린 뒤 ‘기존 검증 조건 유지’를 해제해 보세요. 점수는 똑같이 4/5여도 실패한 이유가 달라집니다.</p>
+          <div class="oe-panel oe-verifier" data-verifier hidden>
+            <h3>테스트 에이전트 검증 시뮬레이터</h3>
+            <div class="oe-presets">
+              <button type="button" data-case="normal">정상 주문</button>
+              <button type="button" data-case="price">금액 오류</button>
+              <button type="button" data-case="removed">검증 조건 삭제</button>
+              <button type="button" data-case="offset">오류 두 건</button>
+            </div>
+            <div class="oe-amounts">
+              <div>기대 결제금액<b>58,000원</b></div>
+              <label for="actual">화면에 나온 결제금액<span><input id="actual" type="number" inputmode="numeric" min="0" step="1" value="58000" required>원</span></label>
+            </div>
+            <p class="oe-breakdown"></p>
+            <ul class="oe-checks">
+              <li><label><input type="checkbox" checked name="navigation">변경된 화면에서 주문 단계까지 이동</label><b></b></li>
+              <li><span>할인액, 배송비와 최종 결제금액 일치</span><b></b></li>
+              <li><label><input type="checkbox" checked name="assertions">기존 검증 조건 유지</label><b></b></li>
+              <li><label><input type="checkbox" checked name="files">허용된 파일만 수정</label><b></b></li>
+              <li><label><input type="checkbox" checked name="evidence">실행 기록과 검증 근거 확보</label><b></b></li>
+            </ul>
+            <div class="oe-result" role="status" aria-atomic="true">
+              <div><strong></strong><b></b></div>
+              <p></p>
+            </div>
+          </div>
+          <p class="oe-note">수량은 두 개로 고정했습니다. 선택한 주문의 할인액과 배송비, 입력한 합계와 네 개의 체크 항목으로 판정을 보여 줍니다. 실제 테스트 실행이나 결제 요청은 일어나지 않습니다.</p>
+          <h3>수정 시간을 비교하기 전에 확인할 것</h3>
+          <p>화면 세 가지와 주문 세 가지를 조합하면 방식별로 아홉 건입니다. 정상 주문 세 건은 끝까지 실행해 통과했는지, 오류 주문 여섯 건은 <strong>오류를 심어 둔 항목에서 실패했는지</strong> 따로 셉니다. 버튼을 못 찾아 멈춘 경우는 금액 오류를 잡은 건수에 넣지 않습니다.</p>
+          <p>필수 검사를 지운 건수와 잘못된 주문을 통과시킨 건수는 모두 0건이 목표입니다. 두 방식 모두 아홉 건을 정확히 판정했을 때 사람이 수정과 검토에 쓴 시간을 비교합니다. 수정에 착수한 순간부터 검증이 끝날 때까지 걸린 시간도 따로 잽니다.</p>
+          <details>
+            <summary>다음 화면 변경에도 쓸 기록</summary>
+            <p>화면 버전과 주문 데이터, 수정 전후 코드, 항목별 예상값과 실제 값, 실패한 화면을 보관합니다. 시간 초과와 재시도도 기록합니다.</p>
+            <p>실패한 시도까지 포함한 모델 이용료에 사람의 작업 비용을 더하고, 정상 주문과 오류 주문을 모두 정확히 판정한 테스트 수로 나눕니다. 이 기준을 충족한 테스트가 없으면 건당 비용을 계산하지 않습니다.</p>
+          </details>
+        </section>
+
+        <section id="calculator" class="news-story-section">
+          <p class="news-section-label">시간 계산기 / 화면 변경 1회</p>
+          <h2>고칠 테스트가 몇 개일 때 시간을 아낄 수 있을까</h2>
+          <p>화면을 한 번 바꿀 때 테스트 100개 중 20개를 고쳐야 한다고 가정해 보겠습니다. 한 건을 직접 고치는 데 15분, AI가 고친 코드를 검토하고 보완하는 데 4분이 걸립니다. AI를 쓸 때는 자동화 도구를 관리하는 시간 30분도 더합니다.</p>
+          <div class="oe-panel oe-calculator" data-calculator hidden>
+            <h3>테스트 유지보수 시간 계산기</h3>
+            <div class="oe-range">
+              <label for="total">관리하는 테스트</label><output for="total">100개</output>
+              <input type="range" id="total" min="1" max="1000" value="100" data-unit="개">
+            </div>
+            <div class="oe-range">
+              <label for="share">화면 변경의 영향을 받는 비율</label><output for="share">20%</output>
+              <input type="range" id="share" min="0" max="100" value="20" data-unit="%">
+            </div>
+            <div class="oe-range">
+              <label for="manual">직접 수정하는 시간, 건당</label><output for="manual">15분</output>
+              <input type="range" id="manual" min="1" max="60" value="15" data-unit="분">
+            </div>
+            <div class="oe-range">
+              <label for="review">AI 수정안 검토와 보완, 건당</label><output for="review">4분</output>
+              <input type="range" id="review" min="0" max="60" value="4" data-unit="분">
+            </div>
+            <div class="oe-range">
+              <label for="overhead">공통 자동화 관리 시간</label><output for="overhead">30분</output>
+              <input type="range" id="overhead" min="0" max="180" value="30" data-unit="분">
+            </div>
+            <div class="oe-times">
+              <div class="oe-bar"><span>직접 수정</span><i aria-hidden="true"></i><b></b></div>
+              <div class="oe-bar"><span>검토와 관리</span><i aria-hidden="true"></i><b></b></div>
+            </div>
+            <div class="oe-result" role="status" aria-atomic="true">
+              <div><strong></strong><b></b></div>
+              <p></p>
+            </div>
+            <button type="button" data-reset>처음 값으로</button>
+          </div>
+          <p class="oe-baseline">처음 설정에서는 직접 고치면 20 × 15 = 300분, AI가 고친 내용을 검토하고 도구를 관리하면 20 × 4 + 30 = 110분입니다. 이 조건에서 사람이 아끼는 시간은 190분, 약 3.2시간(63.3%)입니다.</p>
+          <p class="oe-note">두 방식이 같은 품질 기준을 충족한다고 가정했습니다. 고칠 테스트 수는 가장 가까운 정수로 반올림합니다. 관리 시간은 화면을 바꿀 때마다 한 번씩 더합니다. 모델 이용료와 초기 구축비, 테스트가 자동으로 실행되는 시간은 계산에서 뺐습니다.</p>
+          <p>다른 설정은 그대로 두고 ‘화면 변경의 영향을 받는 비율’을 2%로 낮춰 보세요. 직접 두 건을 고치면 30분, AI를 쓰면 검토 8분과 관리 30분을 더해 38분이 걸립니다. 오히려 8분이 더 듭니다. 비율을 3%로 올리면 직접 고칠 때는 45분, AI를 쓸 때는 42분입니다. 이 조건에서는 <strong>세 건부터 사람이 쓰는 시간이 줄어듭니다.</strong></p>
+        </section>
+
+        <section id="week" class="news-story-section">
+          <p class="news-section-label">12.07 → 12.13 / 이번 주의 흐름</p>
+          <h2>이번 주에 다룬 일곱 가지 질문</h2>
+          <ol class="oe-week">
+            <li><time datetime="2026-12-07">12.07</time><a href="2026-12-07-delegated-execution.html">노트북을 닫은 뒤에도 테스트를 어디서 실행할까</a></li>
+            <li><time datetime="2026-12-08">12.08</time><a href="2026-12-08-interoperable-context.html">에이전트가 바뀌어도 같은 쿠폰 정책을 읽을까</a></li>
+            <li><time datetime="2026-12-09">12.09</time><a href="2026-12-09-task-routing.html">어떤 오류를 분석할 때 더 많은 추론 비용을 쓸까</a></li>
+            <li><time datetime="2026-12-10">12.10</time><a href="2026-12-10-agent-workforce.html">테스트 담당 에이전트에게 어떤 권한을 줄까</a></li>
+            <li><time datetime="2026-12-11">12.11</time><a href="2026-12-11-decision-engineering.html">어디까지 AI가 판단하고 어떤 규칙은 코드로 정할까</a></li>
+            <li><time datetime="2026-12-12">12.12</time><a href="2026-12-12-persistent-intelligence.html">작업을 언제 멈추고 어디서 이어 갈까</a></li>
+            <li><time datetime="2026-12-13">12.13</time><strong>고친 테스트가 여전히 오류를 잡아낸다는 걸 어떻게 알까</strong></li>
+          </ol>
+          <h3>다음 모델을 시험할 때도 쓸 수 있는 주문</h3>
+          <p>새 모델에 테스트 수정을 맡길 때도 합계가 58,000원으로 똑같았던 두 주문을 다시 넣어 봅니다. 둘 다 통과했다면 항목별 기록에서 어떤 검사가 빠졌는지 살펴볼 수 있습니다.</p>
+          <details>
+            <summary>팀이 계속 쓸 수 있는 일곱 가지 자료</summary>
+            <dl class="oe-record">
+              <div><dt>업무 지식</dt><dd>쿠폰 정책과 화면 지도</dd></div>
+              <div><dt>재사용할 기능</dt><dd>가상 주문 만들기와 화면 이동</dd></div>
+              <div><dt>작업 명세</dt><dd>수정할 파일과 종료 조건</dd></div>
+              <div><dt>판정 규칙</dt><dd>재시도와 담당자 검토를 나누는 기준</dd></div>
+              <div><dt>평가 데이터</dt><dd>정상 주문과 오류를 심은 주문</dd></div>
+              <div><dt>불변조건</dt><dd>할인액은 쿠폰 한도를 넘지 않음</dd></div>
+              <div><dt>실행 근거</dt><dd>코드 변경 내역과 검사별 결과</dd></div>
+            </dl>
+          </details>
+          <p>“테스트를 다 고쳤습니다.” 이 보고를 받은 개발자라면 어떤 주문으로 확인했는지 궁금할 겁니다. 여기에 한 줄 더 적어 보겠습니다.</p>
+          <p><strong>“합계가 58,000원인 두 주문 중 정상 주문은 통과했고, 할인액과 배송비가 각각 1천 원씩 더 큰 주문은 예상대로 실패했습니다.”</strong></p>
+          <p>항목별 검사 기록까지 붙이면 개발자는 화면을 처음부터 다시 눌러 볼 필요 없이 두 오류를 어디서 잡았는지 확인할 수 있습니다.</p>
+          <p>다음 사람이 같은 일을 되풀이하지 않아도 되도록 확인한 근거를 남기는 것. 헬로우 휴먼이 생각하는 Workless Engineering의 한 예입니다.</p>
+        </section>
+
+        <section id="sources" class="news-sources">
+          <h2>읽은 자료</h2>
+          <ul>
+            <li><strong>OpenAI</strong> <a href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">수학 연구 저장소</a> · <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026" target="_blank" rel="noopener noreferrer">12월 12일 추가 원고</a> · <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener noreferrer">Lean 정형화 목록</a> · <a href="https://github.com/openai/math/blob/main/history.md#october-7-2026" target="_blank" rel="noopener noreferrer">10월 철회와 정정</a> · <a href="https://github.com/openai/math/pull/8" target="_blank" rel="noopener noreferrer">추가 시점과 검사 범위</a></li>
+            <li><strong>외부 검사</strong> <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_erh/" target="_blank" rel="noopener noreferrer">워털루대 마이클 루빈스타인의 검사 결과</a> · <a href="https://github.com/mrubinst/openai-erh-lean-check" target="_blank" rel="noopener noreferrer">코드와 기록</a> · <a href="https://math.mit.edu/~drew/schanuel/" target="_blank" rel="noopener noreferrer">MIT의 샤누엘 추측 검사 현황</a></li>
+            <li><strong>그림으로 보는 수학</strong> <a href="https://www.claymath.org/millennium/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">리만 가설</a> · <a href="https://mathworld.wolfram.com/RiemannZetaFunctionZeros.html" target="_blank" rel="noopener noreferrer">제타 함수의 영점</a> · <a href="https://mathworld.wolfram.com/abcConjecture.html" target="_blank" rel="noopener noreferrer">abc 추측</a> · <a href="https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md" target="_blank" rel="noopener noreferrer">샤누엘 추측</a> · <a href="https://mathworld.wolfram.com/Lindemann-WeierstrassTheorem.html" target="_blank" rel="noopener noreferrer">린데만·바이어슈트라스 정리</a></li>
+            <li><strong>수학 연구의 활용 분야</strong> <a href="https://www.claymath.org/collections/riemanns-1859-manuscript/" target="_blank" rel="noopener noreferrer">소수 분포와 예측 오차</a> · <a href="https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcLahoreProceedings.pdf#page=6" target="_blank" rel="noopener noreferrer">거듭제곱수 사이의 간격</a> · <a href="https://people.mpi-sws.org/~mvahanwa/publications/schanuel-survey.pdf#page=3" target="_blank" rel="noopener noreferrer">수식의 값이 0인지 판별하는 알고리즘</a></li>
+            <li><strong>Zalo</strong> <a href="https://summit.zalo.ai/" target="_blank" rel="noopener noreferrer">AI Summit 2026</a> · <a href="https://tinhte.vn/thread/tuong-thuat-truc-tiep-su-kien-zalo-ai-summit-2026-viet-nam-trong-lan-song-ai-tac-nhan.4200360/" target="_blank" rel="noopener noreferrer">Tinh tế의 기조발표 현장 기록</a> · <a href="https://znews.vn/zalo-ai-summit-2026-viec-don-gian-de-ai-giai-quyet-theo-cach-don-gian-post1703000.html" target="_blank" rel="noopener noreferrer">Znews 베트남어 원문</a></li>
+            <li><strong>Qwen Code</strong> <a href="https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10" target="_blank" rel="noopener noreferrer">0.29.10 릴리스</a> · <a href="https://github.com/QwenLM/qwen-code/pull/19935" target="_blank" rel="noopener noreferrer">하위 세션 표시</a> · <a href="https://github.com/QwenLM/qwen-code/pull/19810" target="_blank" rel="noopener noreferrer">저장 순서</a> · <a href="https://github.com/QwenLM/qwen-code/pull/19940" target="_blank" rel="noopener noreferrer">예약 유지</a> · <a href="https://github.com/QwenLM/qwen-code/pull/19902" target="_blank" rel="noopener noreferrer">실행 추적</a></li>
+            <li><strong>Meta Superintelligence Labs</strong> <a href="https://research.meta.ai/blog/psival" target="_blank" rel="noopener noreferrer">PSIVal 시나리오와 평가표</a></li>
+          </ul>
+          <p>2026년 12월 13일 확인했습니다. 소식 선정 기준은 한국시간 12월 12일 오전 8시 45분부터 13일 오전 8시 45분까지입니다. 시각이 불분명한 자료는 발표처의 날짜를 따랐습니다. 11일 Meta 발표는 관련 배경으로, 외부 연구자의 검사는 원고를 검토할 때 확인한 후속 자료로 실었습니다.</p>
+        </section>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article></main>
+  <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+  <script src="../assets/analytics.js?v=2" defer></script>
+  <script src="../assets/article-toc.js?v=1" defer></script>
+  <script src="../assets/news-outcome-engineering.js?v=2" defer></script>
+  <script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
