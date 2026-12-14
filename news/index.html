@@ -43,14 +43,14 @@
   <section class="news-list-section wrap" aria-labelledby="news-list-heading">
     <div class="news-list-heading">
       <h2 id="news-list-heading">발행한 뉴스</h2>
-      <span>총 <span data-news-total>96</span>편</span>
+      <span>총 <span data-news-total>97</span>편</span>
     </div>
     <div class="news-tabs" role="tablist" aria-label="뉴스 종류" hidden>
       <button class="news-tab" type="button" role="tab" id="all-news" aria-controls="news-feed" aria-selected="true" data-news-filter="all">
-        전체 최신순 <span class="news-tab-count" data-news-count="all">96</span>
+        전체 최신순 <span class="news-tab-count" data-news-count="all">97</span>
       </button>
       <button class="news-tab" type="button" role="tab" id="briefs" aria-controls="news-feed" aria-selected="false" tabindex="-1" data-news-filter="briefs">
-        속보·단신 <span class="news-tab-count" data-news-count="briefs">19</span>
+        속보·단신 <span class="news-tab-count" data-news-count="briefs">20</span>
       </button>
       <button class="news-tab" type="button" role="tab" id="regular-news" aria-controls="news-feed" aria-selected="false" tabindex="-1" data-news-filter="regular-news">
         일반뉴스 <span class="news-tab-count" data-news-count="regular-news">77</span>
@@ -60,6 +60,16 @@
     <div id="news-feed">
       <!-- Add each article once, newest first; tabs filter this shared catalogue. -->
       <ol class="news-issues">
+        <li data-news-kind="briefs">
+          <a class="news-issue" href="2026-12-14-saenguine.html">
+            <span class="news-issue-main">
+              <span class="news-issue-meta"><span class="news-kind news-kind-briefs">단신 20</span> <time datetime="2026-12-14">2026. 12. 14</time> · MediaTek / SAEnguine</span>
+              <strong style="text-wrap: balance">MediaTek 칩을 쓴 일부 공유기, 비밀번호 없이 와이파이 접속 가능</strong>
+              <span>보안 연구자가 간편 연결을 끄고 WPA3만 허용한 공유기 Flint 2에 비밀번호 없이 접속했습니다. 제조사 GL.iNet은 12월 14일 조사 중이라고 밝혔습니다.</span>
+            </span>
+            <span class="news-issue-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
         <li data-news-kind="regular-news">
           <a class="news-issue" href="2026-12-14-adaptive-harness.html">
             <span class="news-issue-main">

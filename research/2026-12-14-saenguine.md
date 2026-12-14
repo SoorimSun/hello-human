@@ -1,0 +1,13 @@
+# 단신 20 · MediaTek 와이파이 드라이버와 SAEnguine
+
+2026년 12월 14일(한국시간) 제공 원고를 연구자의 공개 글, 보안 메일링 리스트, 제조사 답변과 대조했다. 아래 실험은 모하메드 알라마다니가 자신의 공유기에서 수행한 것으로, 편집부가 독립적으로 재현한 결과는 아니다.
+
+| 쟁점 | 근거와 기사에 반영한 범위 |
+| --- | --- |
+| 공개 경위와 AI의 역할 | [연구자의 12월 12일 원문](https://subjective.work/blog/saenguine/en.html)에서 제조사와 조율하기 전에 분석 결과와 개념증명 코드를 공개했다고 밝혔다. 결함 대부분을 찾고 글을 쓰는 데 LLM이 도움을 줬다는 설명이다. 발견이나 수정에 걸린 시간이 얼마나 줄었는지는 측정하지 않았다. |
+| 실제 접속 | [연구자의 oss-security 요약](https://www.openwall.com/lists/oss-security/2026/12/12/5)과 [원문 첫 실험](https://subjective.work/blog/saenguine/en.html)에서 GL.iNet Flint 2(GL-MT6000), 펌웨어 4.11.4, 드라이버 `mt_wifi` 7.6.7.1을 확인했다. 도입부의 `this-shouldnt-happen`은 연구자가 WPA3 실험 뒤 공유기의 IP 주소 할당 목록에 새로 생겼다고 적은 이름이다. 무선 신호 범위에서 WPA3 전용(PMF 필수, WPS 꺼짐)과 WPA2 모두 비밀번호 없이 IP 주소를 받았다. 이 WPA3 실험에는 정상 기기가 접속할 때 오간 신호가 필요했지만 WPA2 실험에서는 다른 기기가 필요하지 않았다. 공유기와 양방향 통신한 결과를 네트워크 전체 접근이나 관리자 권한 획득으로 확대하지 않았다. |
+| 실험 당시 버전과 설정 | [연구자 원문](https://subjective.work/blog/saenguine/en.html)에서 4.11.4를 공개일인 12월 12일 기준 최신 안정판이라고 소개했다. 이는 연구자의 설명이며 12월 14일 현재 최신 버전을 뜻하지 않는다. 관리 프레임 보호(PMF)가 연결 해제 신호 등의 위조를 막는다는 설명은 [시스코 한국어 문서](https://www.cisco.com/c/ko_kr/support/docs/wireless-mobility/wireless-lan-wlan/212576-configure-802-11w-management-frame-prote.html)와 대조했다. |
+| 다른 실험과 한계 | [원문](https://subjective.work/blog/saenguine/en.html)의 WPA3 키 복구는 특정 연결의 마스터 키까지 확인한 결과다. 그 연결의 실제 통신을 해독하지 않았다. 기기 연결 해제와 인증 전 공유기 재부팅은 실제 기기에서 재현했고, 추가 결함 중에는 가상 환경이나 코드 분석에 그친 항목이 있다. 드라이버와 인증을 담당하는 프로그램이 다를 수 있어 MediaTek 칩이 들어간 모든 모델에 적용하지 않았다. |
+| 제조사 조사 | [GL.iNet 공식 포럼 2쪽의 32번 답변](https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842?page=2)에서 12월 14일 bruce가 연구개발팀이 최우선으로 조사 중이라고 밝혔다. 이 답변에는 수정 버전과 일정이 없다. [제조사 보안 공지](https://www.gl-inet.com/blogs/security-updates)와 [Flint 2 배포 페이지](https://dl.gl-inet.com/router/mt6000/stable)는 독자가 업데이트를 확인할 경로다. 공개일 이후 모든 제조사와 버전의 패치 유무를 단정하지 않았다. |
+| 드라이버와 칩 내부 펌웨어 | [OpenWrt 장비 목록](https://toh.openwrt.org/?model=mt6000&view=normal)에는 Flint 2의 드라이버가 `mt76`으로 나와 있다. [GL.iNet의 드라이버 설명](https://forum.gl-inet.com/t/glinet-vs-vanilla-openwrt-drivers/55407)도 두 구성을 구분한다. [12월 14일 마크 에슬러의 답신](https://www.openwall.com/lists/oss-security/2026/12/14/1)은 OpenWrt도 별도의 칩 펌웨어를 쓴다고 짚었다. 해당 버전이 칩 펌웨어 결함의 영향을 받는지는 확인하지 않았다고 명시했다. |
+| 수정 전달 사례 | 연구자의 [메일 3번 항목](https://www.openwall.com/lists/oss-security/2026/12/12/5)과 [분석 글](https://subjective.work/blog/saenguine/en.html)에 따르면 2025년에 알려진 CVE-2025-20674는 MediaTek 7.6.7.3 소스에서 수정됐지만 그가 조사한 7.6.x 계열 펌웨어에는 수정이 없었다. 이번에 공개한 비밀번호 없는 접속과 별개의 결함이다. [모델별 지원 현황](https://www.gl-inet.com/pages/firmware-versions)과 보안 업데이트 내역을 구매 기준으로 살펴보자는 제안은 편집부의 의견이다. |

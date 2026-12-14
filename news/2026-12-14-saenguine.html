@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>MediaTek 칩을 쓴 일부 공유기, 비밀번호 없이 와이파이 접속 가능 · AI뉴스 · 헬로우 휴먼</title>
+<meta name="description" content="보안 연구자가 GL.iNet Flint 2에서 비밀번호 없이 WPA2와 WPA3 네트워크에 각각 접속했습니다. GL.iNet은 12월 14일 연구개발팀이 조사 중이라고 밝혔습니다.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MediaTek 칩을 쓴 일부 공유기, 비밀번호 없이 와이파이 접속 가능">
+<meta property="og:description" content="보안 연구자가 GL.iNet Flint 2에서 비밀번호 없이 WPA2와 WPA3 네트워크에 각각 접속했습니다. GL.iNet은 12월 14일 연구개발팀이 조사 중이라고 밝혔습니다.">
+<meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-14-saenguine.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<script src="../assets/theme.js?v=3"></script>
+<link rel="stylesheet" href="../assets/style.css?v=9">
+<link rel="stylesheet" href="../assets/news.css?v=10">
+<link rel="stylesheet" href="../assets/news-flash.css?v=1">
+<link rel="stylesheet" href="../assets/content-updates.css?v=1">
+<style>
+  #flash-title { font-size: clamp(30px, 5.5vw, 48px); text-wrap: balance; }
+  #flash-title em { display: block; }
+  #flash-title span { white-space: nowrap; }
+  .news-flash-shell h2 { text-wrap: balance; }
+  .news-flash-shell > h2 { margin: 32px 0 10px; font-size: clamp(21px, 3vw, 26px); line-height: 1.4; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴">
+      <a href="../">모임 소개</a>
+      <a href="./" aria-current="page">AI뉴스</a>
+      <a href="../guides/">AI가이드</a>
+      <a href="../insights/">인사이트</a>
+      <a href="../case-studies/">사례연구</a>
+      <a data-newsletter-entry href="../newsletters/">뉴스레터</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <article class="news-flash" aria-labelledby="flash-title">
+    <header class="news-article-header news-flash-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker"><span class="news-flash-badge">AI 단신</span> HELLO, HUMAN! / BRIEF 20</p>
+      <h1 id="flash-title"><span>MediaTek 칩을 쓴</span> <span>일부 공유기,</span> <em><span>비밀번호 없이</span> <span>와이파이 접속 가능</span></em></h1>
+      <p class="news-deck">연구자의 노트북이 비밀번호 없이 와이파이에 접속했습니다. 공유기가 새로 내준 IP 주소 옆에는 ‘<span lang="en" style="white-space: nowrap">this-shouldnt-happen</span>’이라는 이름이 남았습니다. ‘이래선 안 되는데’라는 뜻입니다.</p>
+      <div class="news-article-meta"><time datetime="2026-12-14">2026년 12월 14일</time><span>헬로우 휴먼 AI뉴스 · 단신</span></div>
+    </header>
+    <div class="news-flash-shell news-story wrap">
+      <p>12월 12일, 보안 연구자 모하메드 알라마다니(Mohammed al-Ramadany)는 MediaTek의 비공개 와이파이 드라이버 <code>mt_wifi</code>에서 발견한 취약점들을 <strong>‘SAEnguine’</strong>이라는 이름으로 공개했습니다. 제조사와 사전 조율 없이 실험에 쓴 코드도 함께 올렸습니다.</p>
+
+      <p>실험에 쓴 공유기는 <strong>GL.iNet의 Flint 2 <span style="white-space: nowrap">(GL-MT6000)</span></strong>입니다. 펌웨어는 4.11.4, 드라이버는 7.6.7.1이었습니다. 이 공유기에서는 와이파이 칩을 제어하는 드라이버가 새로 접속하는 기기가 비밀번호를 아는지도 확인합니다.</p>
+
+      <h2>간편 연결을 껐는데도 왜 접속됐을까?</h2>
+      <p>알라마다니는 버튼을 눌러 비밀번호 입력을 대신하는 간편 연결 기능(WPS)을 껐습니다. 보안 방식은 WPA3만 허용했습니다. 연결 해제 신호 등의 위조를 막는 관리 프레임 보호(PMF)도 필수로 설정했습니다.</p>
+
+      <p>그런데도 드라이버는 <strong>간편 연결 요청이 들어오면 보안 검사를 일부 건너뛰었습니다.</strong> 앞서 거절한 요청에 적힌 인증 방식도 그대로 다음 요청에 적용했습니다. 접속할 때마다 새로 만드는 난수까지 예측할 수 있었습니다.</p>
+
+      <p>이 결함들이 겹치면서 무선 신호가 닿는 곳에 있던 노트북은 비밀번호 없이 공유기와 데이터를 주고받았습니다. WPA3 실험에는 다른 기기가 정상적으로 접속할 때 오간 신호가 필요했습니다. <strong>WPA2에서는 다른 기기가 없어도 접속에 성공했습니다.</strong></p>
+
+      <p>별도 실험에서 알라마다니는 다른 기기의 WPA3 인증 기록을 바탕으로 그 연결에 쓰인 마스터 키를 복구했습니다. 실제 통신 내용을 해독해 보지는 않았습니다.</p>
+
+      <p>다른 기기의 연결을 끊거나 인증 전에 공유기를 재부팅시키는 문제도 Flint 2에서 재현했습니다. 그 밖의 결함 중에는 가상 환경이나 코드 분석으로만 확인한 것도 있습니다.</p>
+
+      <h2>내 공유기도 영향을 받을까?</h2>
+      <p>같은 Flint 2라도 <strong>설치한 펌웨어에 따라 인증을 맡는 프로그램이 다릅니다.</strong> 공식 OpenWrt 펌웨어에서는 <code>mt_wifi</code> 대신 오픈소스 드라이버 <code>mt76</code>이 와이파이 칩을 제어하고, 별도 프로그램이 인증을 맡습니다. 제품 설명에 ‘OpenWrt 기반’이라고만 적혀 있다면 어떤 드라이버를 쓰는지 따로 확인해야 합니다.</p>
+
+      <p>OpenWrt로 전환할 때는 모델별 지원 기능도 살펴야 합니다. 드라이버와 별개로 와이파이 칩 안에서 작동하는 펌웨어가 있습니다. 연구자가 이 펌웨어에서 발견한 결함이 OpenWrt에 포함된 버전에도 있는지는 확인되지 않았습니다.</p>
+
+      <p>GL.iNet은 12월 14일 공식 포럼에서 연구개발팀이 이 문제를 최우선으로 조사하고 있다고 밝혔습니다. <strong>이 답변에는 수정 버전이나 배포 일정이 없었습니다.</strong></p>
+
+      <p>비밀번호를 바꾸거나 WPS를 끄는 것만으로는 이번 인증 우회를 막기 어렵습니다. 알라마다니에 따르면 실험에 쓴 4.11.4도 12월 12일 당시 최신 안정판이었습니다. 제조사가 <a href="https://www.gl-inet.com/blogs/security-updates" target="_blank" rel="noopener noreferrer">보안 공지</a>를 내면 <strong>내 모델에서 이 문제를 고친 버전</strong>과 공유기 관리 화면에 표시된 버전을 대조해 보세요.</p>
+
+      <aside class="news-flash-distinction" aria-labelledby="perspective-title">
+        <p class="news-section-label">헬로우 휴먼의 시선</p>
+        <h2 id="perspective-title">AI로 결함을 더 빨리 찾으면, 내 공유기도 더 빨리 고쳐질까?</h2>
+        <p>알라마다니는 이번에 공개한 결함 대부분을 찾고 분석 글을 쓰는 데 LLM의 도움을 받았다고 밝혔습니다. 그가 조사한 펌웨어에는 지난해 알려진 다른 결함도 남아 있었습니다. MediaTek이 드라이버 코드에서 이미 고친 문제였습니다.</p>
+        <p>칩 제조사가 코드를 고쳐도 공유기 제조사가 그 수정을 펌웨어에 담아 배포해야 내 기기에 설치할 수 있습니다. 공유기를 고를 때는 <strong>보안 업데이트를 언제까지 받을 수 있는지</strong>, 제조사가 어떤 문제를 어느 버전에서 고쳤는지 공개하는지도 살펴보면 좋겠습니다.</p>
+      </aside>
+
+      <section class="news-flash-sources" aria-labelledby="flash-sources-title">
+        <h2 id="flash-sources-title">원문과 확인 자료</h2>
+        <a class="news-flash-original" href="https://subjective.work/blog/saenguine/en.html" target="_blank" rel="noopener noreferrer">
+          <span>MOHAMMED AL-RAMADANY · 2026. 12. 12</span>
+          <strong>SAEnguine · Flint 2에서 확인한 와이파이 인증 우회와 드라이버 결함</strong>
+          <span class="news-flash-original-cta">연구자 원문 읽기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <ul>
+          <li><a href="https://www.openwall.com/lists/oss-security/2026/12/12/5" target="_blank" rel="noopener noreferrer">oss-security · 연구자가 정리한 실물 기기 실험과 추가 분석 결과</a></li>
+          <li><a href="https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842?page=2" target="_blank" rel="noopener noreferrer">GL.iNet 공식 포럼 · 12월 14일 연구개발팀 조사 안내(32번 답변)</a></li>
+          <li><a href="https://dl.gl-inet.com/router/mt6000/stable" target="_blank" rel="noopener noreferrer">GL.iNet · Flint 2 펌웨어 배포 내역</a></li>
+          <li><a href="https://toh.openwrt.org/?model=mt6000&amp;view=normal" target="_blank" rel="noopener noreferrer">OpenWrt · GL-MT6000 지원 정보와 와이파이 드라이버</a></li>
+          <li><a href="https://www.openwall.com/lists/oss-security/2026/12/14/1" target="_blank" rel="noopener noreferrer">oss-security · 드라이버와 칩 내부 펌웨어의 차이</a></li>
+        </ul>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+<script src="../assets/analytics.js?v=2" defer></script>
+<script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
