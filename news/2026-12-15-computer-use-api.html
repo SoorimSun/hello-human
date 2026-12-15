@@ -67,7 +67,8 @@
         <section id="skydive" class="news-story-section">
           <p class="news-section-label">01 / OPENAI SKYDIVE</p>
           <h2>Skydive, 말이 끝나기 전에 첫 클릭</h2>
-          <p>12월 14일 OpenAI가 <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">Skydive</a>를 공개했습니다. 맥용 ChatGPT 앱에서 음성이나 글로 부탁하면 화면에서 눌러야 할 곳을 표시해 주거나 직접 클릭하고 글자를 입력합니다. 도중에 지시를 바꿀 수 있고, 마우스를 움직이면 사용자가 곧바로 제어권을 가져옵니다.</p>
+          <p>12월 14일 OpenAI가 <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">Skydive</a>를 공개했습니다. 맥용 ChatGPT 앱에서 음성이나 글로 부탁하면 화면에서 눌러야 할 곳을 표시해 주거나 직접 클릭하고 글자를 입력합니다. 작업 도중에 지시를 바꿀 수도 있습니다.</p>
+          <p><a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" target="_blank" rel="noopener noreferrer">OpenAI 도움말</a>에 따르면 마우스를 움직이거나 키보드로 입력해도 일부 동작은 계속될 수 있습니다. 잠시 멈췄다가도 사용자가 마우스에서 손을 떼면 Skydive가 다시 포인터를 움직일 수 있습니다. <strong>현재 작업을 끝내려면 Stop을 누르세요.</strong></p>
           <p>기존 ChatGPT의 컴퓨터 사용 기능은 버튼을 누른 뒤 어떤 창이 열렸는지 보려면 새 스크린샷을 요청해야 했습니다. Skydive는 동작 중에도 전체 화면을 영상으로 계속 받아 봅니다. 음성으로 말하면 그 소리도 함께 전달됩니다.</p>
           <figure class="news-article-visual">
             <a href="../assets/news/computer-use-api-skydive.webp">
@@ -330,12 +331,12 @@
           <p>사람이 결과를 대조하는 시간의 가치를 시간당 36,000원으로 잡으면 1초에 10원입니다. 화면 방식에 건당 20초, API에 2초를 쓴다고 가정하면 각각 200원과 20원입니다. <strong>아래 기본값은 가상 예시입니다.</strong> 제품 요금이나 실제 지출액으로 해석할 수 없습니다.</p>
           <figure class="panel" id="calculator">
             <figcaption>완료 건수에 따른 누적 비용</figcaption>
-            <p class="note">기본값은 사람이 검토하는 시간을 비용으로 환산한 예시입니다.</p>
+            <p class="note">기본값은 사람이 검토하는 시간을 비용으로 환산한 예시입니다. 건당 비용은 소수점 셋째 자리까지 입력할 수 있습니다.</p>
             <div class="pair" id="cost-inputs" hidden>
               <label>API 초기 개발비(원)<input id="build" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="1000000" required></label>
               <label>누적 완료 건수(건)<input id="volume" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="10000" required></label>
-              <label>화면 조작 건당 비용(원)<input id="screen-unit" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="200" required></label>
-              <label>API 건당 비용(원)<input id="api-unit" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="20" required></label>
+              <label>화면 조작 건당 비용(원)<input id="screen-unit" type="number" inputmode="decimal" min="0" max="1000000" step="0.001" value="200" required></label>
+              <label>API 건당 비용(원)<input id="api-unit" type="number" inputmode="decimal" min="0" max="1000000" step="0.001" value="20" required></label>
             </div>
             <p id="cost-error" role="alert" hidden></p>
             <div id="cost-result" role="status">
@@ -346,7 +347,7 @@
                 <strong id="threshold">5,556건</strong>
                 <span id="gap">10,000건을 마치면 API 쪽이 800,000원 적게 듭니다.</span>
               </div>
-              <p class="note" id="formula">한 건에 180원씩 아끼면 1,000,000원을 회수하는 데 5,556건이 필요합니다. 소수점 이하는 올립니다.</p>
+              <p class="note" id="formula">한 건에 180원씩 아끼면 1,000,000원을 회수하는 데 5,556건이 필요합니다. 건수는 소수점 아래를 올립니다.</p>
             </div>
             <button type="button" id="restore-cost" hidden>처음 값으로</button>
           </figure>
@@ -381,7 +382,7 @@
   <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
   <script src="../assets/analytics.js?v=2" defer></script>
   <script src="../assets/article-toc.js?v=1" defer></script>
-  <script src="../assets/news-computer-use-api.js?v=1" defer></script>
+  <script src="../assets/news-computer-use-api.js?v=2" defer></script>
   <script type="module" src="../assets/content-updates.js?v=3"></script>
 </body>
 </html>

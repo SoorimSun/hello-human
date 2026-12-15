@@ -42,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   delivery.closest('.fee-control').hidden = false;
   delivery.addEventListener('input', updateDelivery);
-  updateDelivery();
 
   function compareTime(title, screen, api) {
     // Time inputs have a 0.1 s resolution.
@@ -83,12 +82,16 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const field of record.querySelectorAll('input, select')) field.value = '';
     updateRecord();
   });
-  updateRecord();
 
   const costs = byId('cost-inputs');
+  // Use integer thousandths of a won through the break-even calculation.
+  // Even at the form limits, the totals stay within Number.MAX_SAFE_INTEGER.
+  const unitsPerWon = 1000;
+  const readCost = id => Math.round(byId(id).valueAsNumber * unitsPerWon);
+  const formatCost = units => won(units / unitsPerWon);
   function drawTotal(id, value, scale) {
     const target = byId(id);
-    target.textContent = won(value);
+    target.textContent = formatCost(value);
     target.nextElementSibling.style.setProperty('--fill', (scale ? value / scale * 100 : 0) + '%');
   }
   function updateCosts() {
@@ -97,13 +100,15 @@ document.addEventListener('DOMContentLoaded', () => {
     error.hidden = !invalid;
     byId('cost-result').hidden = !!invalid;
     if (invalid) {
-      error.textContent = invalid.labels[0].textContent + '에 0부터 ' + Number(invalid.max).toLocaleString('ko-KR') + ' 사이의 정수를 입력하세요.';
+      const range = '0부터 ' + Number(invalid.max).toLocaleString('ko-KR') + ' 사이의 ';
+      const precision = invalid.step === '1' ? '정수를 입력하세요.' : '값을 소수점 셋째 자리까지 입력하세요.';
+      error.textContent = invalid.labels[0].textContent + '에 ' + range + precision;
       return;
     }
-    const build = byId('build').valueAsNumber;
+    const build = readCost('build');
     const volume = byId('volume').valueAsNumber;
-    const screenUnit = byId('screen-unit').valueAsNumber;
-    const apiUnit = byId('api-unit').valueAsNumber;
+    const screenUnit = readCost('screen-unit');
+    const apiUnit = readCost('api-unit');
     const screen = volume * screenUnit;
     const api = build + volume * apiUnit;
     const scale = Math.max(screen, api);
@@ -111,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     drawTotal('api-sum', api, scale);
     byId('gap').textContent = count(volume) + ' 기준으로 ' + (screen === api
       ? '두 방식의 누적 비용이 같습니다.'
-      : (screen > api ? 'API 호출이 ' : '화면 조작이 ') + won(Math.abs(screen - api)) + ' 적게 듭니다.');
+      : (screen > api ? 'API 호출이 ' : '화면 조작이 ') + formatCost(Math.abs(screen - api)) + ' 적게 듭니다.');
 
     const saving = screenUnit - apiUnit;
     const threshold = byId('threshold');
@@ -119,14 +124,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (build === 0) {
       threshold.textContent = '초기 개발비 없음';
       formula.textContent = saving === 0 ? '건당 비용도 같습니다.'
-        : '한 건마다 ' + (saving > 0 ? 'API 호출이 ' : '화면 조작이 ') + won(Math.abs(saving)) + ' 저렴합니다.';
+        : '한 건마다 ' + (saving > 0 ? 'API 호출이 ' : '화면 조작이 ') + formatCost(Math.abs(saving)) + ' 저렴합니다.';
     } else if (saving <= 0) {
       threshold.textContent = '회수할 수 없음';
       formula.textContent = 'API의 건당 비용이 화면 조작과 같거나 더 높아 추가 개발비를 회수할 수 없습니다.';
     } else {
       threshold.textContent = count(Math.ceil(build / saving));
-      formula.textContent = '한 건에 ' + won(saving) + '씩 아끼면 ' + won(build) + '을 회수하는 데 ' +
-        threshold.textContent + '이 필요합니다. 소수점 이하는 올립니다.';
+      formula.textContent = '한 건에 ' + formatCost(saving) + '씩 아끼면 ' + formatCost(build) + '을 회수하는 데 ' +
+        threshold.textContent + '이 필요합니다. 건수는 소수점 아래를 올립니다.';
     }
   }
   costs.hidden = byId('restore-cost').hidden = false;
@@ -135,5 +140,14 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const input of costs.querySelectorAll('input')) input.value = input.defaultValue;
     updateCosts();
   });
-  updateCosts();
+
+  function refreshResults() {
+    updateDelivery();
+    updateRecord();
+    updateCosts();
+  }
+  refreshResults();
+
+  // History navigation can restore form controls after DOMContentLoaded without firing input.
+  window.addEventListener('pageshow', () => requestAnimationFrame(refreshResults));
 });
