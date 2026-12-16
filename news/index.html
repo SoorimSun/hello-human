@@ -43,23 +43,33 @@
   <section class="news-list-section wrap" aria-labelledby="news-list-heading">
     <div class="news-list-heading">
       <h2 id="news-list-heading">발행한 뉴스</h2>
-      <span>총 <span data-news-total>98</span>편</span>
+      <span>총 <span data-news-total>99</span>편</span>
     </div>
     <div class="news-tabs" role="tablist" aria-label="뉴스 종류" hidden>
       <button class="news-tab" type="button" role="tab" id="all-news" aria-controls="news-feed" aria-selected="true" data-news-filter="all">
-        전체 최신순 <span class="news-tab-count" data-news-count="all">98</span>
+        전체 최신순 <span class="news-tab-count" data-news-count="all">99</span>
       </button>
       <button class="news-tab" type="button" role="tab" id="briefs" aria-controls="news-feed" aria-selected="false" tabindex="-1" data-news-filter="briefs">
         속보·단신 <span class="news-tab-count" data-news-count="briefs">20</span>
       </button>
       <button class="news-tab" type="button" role="tab" id="regular-news" aria-controls="news-feed" aria-selected="false" tabindex="-1" data-news-filter="regular-news">
-        일반뉴스 <span class="news-tab-count" data-news-count="regular-news">78</span>
+        일반뉴스 <span class="news-tab-count" data-news-count="regular-news">79</span>
       </button>
     </div>
     <p class="news-sort-note">최신 발행순 · 같은 날짜에는 속보·단신을 먼저 보여드립니다.</p>
     <div id="news-feed">
       <!-- Add each article once, newest first; tabs filter this shared catalogue. -->
       <ol class="news-issues">
+        <li data-news-kind="regular-news">
+          <a class="news-issue" href="2026-12-16-shared-context.html">
+            <span class="news-issue-main">
+              <span class="news-issue-meta"><span class="news-kind news-kind-regular-news">일반뉴스 79</span> <time datetime="2026-12-16">2026. 12. 16</time> · Noodles / Gemini / Nemotron / Mendix / Harbor / OpenAI</span>
+              <strong style="text-wrap: balance; font-size: clamp(19px, 5.9vw, 29px)"><span style="display: inline-block; max-width: 100%">코드보다 먼저 공유해야 할 것,</span> <span style="display: inline-block; max-width: 100%">AI와 함께 일하는</span> <span style="display: inline-block; max-width: 100%">조직의 의사결정</span></strong>
+              <span style="text-wrap: balance; font-size: clamp(14px, 4.5vw, 17px)"><span style="display: inline-block; max-width: 100%">GitHub Noodles의 협업 환경,</span> <span style="display: inline-block; max-width: 100%">Google·NVIDIA의 디시전 모델,</span> <span style="display: inline-block; max-width: 100%">Siemens의 Headless Development,</span> <span style="display: inline-block; max-width: 100%">Google의 에이전트 실행 평가,</span> <span style="display: inline-block; max-width: 100%">OpenAI의 기업 AI 활용 격차</span></span>
+            </span>
+            <span class="news-issue-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
         <li data-news-kind="regular-news">
           <a class="news-issue" href="2026-12-15-computer-use-api.html">
             <span class="news-issue-main">
