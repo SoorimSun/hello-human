@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>국내 기업 20여 곳, 개인 AI 비서를 맞을 준비에 나서다 · AI뉴스 · 헬로우 휴먼</title>
+  <meta name="description" content="국내 기업 20여 곳의 Poppy 합류, UCP의 WebMCP 지원 준비, Meta의 음성 에이전트 API, Kong의 AI Gateway 진화">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="국내 기업 20여 곳, 개인 AI 비서를 맞을 준비에 나서다">
+  <meta property="og:description" content="국내 기업 20여 곳의 Poppy 합류, UCP의 WebMCP 지원 준비, Meta의 음성 에이전트 API, Kong의 AI Gateway 진화">
+  <meta property="og:url" content="https://soorimsun.github.io/hello-human/news/2026-12-18-agent-enterprise.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+  <script src="../assets/theme.js?v=3"></script>
+  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/news.css?v=10">
+  <link rel="stylesheet" href="../assets/news-agent-enterprise.css?v=4">
+  <link rel="stylesheet" href="../assets/content-updates.css?v=1">
+</head>
+<body class="enterprise">
+  <header class="topbar"><div class="wrap topbar-inner">
+    <a class="logo" href="../">hello, human<span class="cursor" aria-hidden="true">_</span></a>
+    <nav class="news-nav" aria-label="사이트 메뉴"><a href="../">모임 소개</a><a href="./">AI뉴스</a><a href="../guides/">AI가이드</a><a href="../insights/">인사이트</a><a href="../case-studies/">사례연구</a><a data-newsletter-entry href="../newsletters/">뉴스레터</a></nav>
+  </div></header>
+  <main><article>
+    <header class="news-article-header wrap">
+      <a class="news-back" href="./">← AI뉴스 목록</a>
+      <p class="news-kicker">AI NEWS <span aria-hidden="true">/</span> ISSUE 81</p>
+      <h1>국내 기업 20여 곳, <em><span>개인 AI 비서를</span> <span>맞을 준비에 나서다</span></em></h1>
+      <p class="news-deck"><span>국내 기업 20여 곳의 Poppy 합류,</span> <span>UCP의 WebMCP 지원 준비,</span> <span>Meta의 음성 에이전트 API,</span> <span>Kong의 AI Gateway 진화</span></p>
+      <div class="news-article-meta"><time datetime="2026-12-18">2026년 12월 18일 금요일</time><span>헬로우 휴먼 AI뉴스</span></div>
+    </header>
+    <div class="news-article-shell wrap">
+      <nav class="news-toc" aria-label="기사 목차"><span>이번 호</span>
+        <a href="#summary">30초 요약</a>
+        <a href="#poppy">국내 기업과 Poppy</a>
+        <a href="#ucp">구매 링크와 WebMCP</a>
+        <a href="#voice">Meta의 음성 API</a>
+        <a href="#kong">Kong의 모델 선택</a>
+        <a href="#architecture">두 가지 고객 접점</a>
+        <a href="#experiment">업무 위임 검증기</a>
+        <a href="#work">줄어든 일의 기준</a>
+        <a href="#week">이번 주 학습</a>
+        <a href="#sources">읽은 자료</a>
+      </nav>
+      <div class="news-story">
+        <section id="summary" class="news-summary" aria-labelledby="summary-title">
+          <p class="news-section-label">AT A GLANCE</p>
+          <h2 id="summary-title">30초 요약</h2>
+          <ul>
+            <li><strong>대한항공과 카카오뱅크 등 국내 기업 20여 곳</strong>이 개인 에이전트와 기업을 잇는 공개 규격 Poppy의 설계에 참여합니다.</li>
+            <li><strong>UCP</strong> 개발팀이 구매 링크에 버전을 명시하는 규칙을 추가하고, WebMCP 지원을 위한 준비 작업을 진행했습니다.</li>
+            <li><strong>Meta</strong>가 기존 에이전트에 일을 맡기고 그동안 사용자와 대화를 이어 가는 음성 API를 출시했습니다.</li>
+            <li><strong>Kong</strong>이 모델과 도구의 사용 권한을 한곳에서 관리하는 기능을 정식으로 내놨습니다. 업무별 모델 자동 선택은 비공개 베타입니다.</li>
+          </ul>
+        </section>
+        <p>어제는 식당을 예약하고 상품을 주문해 주는 <a href="2026-12-17-agent-readiness.html#poppy">피클이 Poppy 설계에 합류했다는 소식</a>을 전했습니다. 피클의 국내 발표 다음 날 시에라가 공개한 명단에는 대한항공과 LG유플러스, 편의점 CU를 운영하는 BGF리테일이 나란히 등장합니다. 이번에는 고객의 부탁을 <strong>받는 쪽</strong>이 합류했습니다.</p>
+        <p>“원두 선물 세트 두 개를 5만 원 안에서 골라서 장바구니에 담아 줘.” 개인 비서가 쇼핑몰에서 재고를 확인하는 사이 고객이 말을 바꿉니다. “잠깐, 담지 마. 내가 직접 고를게.”</p>
+        <p>비서는 곧바로 “알겠습니다”라고 답할 수 있습니다. 그런데 쇼핑몰로 이미 보낸 요청은 어떻게 될까요? 고객이 취소한 건 이번에 원두를 담아 달라는 부탁입니다. 잠시 뒤 같은 비서에게 “그럼 두 상품의 가격만 비교해 줘”라고 할 수도 있습니다. <strong>쇼핑몰은 앞선 요청을 멈추고 새 부탁은 처리할 수 있을까요?</strong></p>
+
+        <section id="poppy" class="news-story-section">
+          <p class="news-section-label">01 / PERSONAL AGENT PROTOCOL</p>
+          <h2>항공사와 은행, 편의점이 함께 만드는 규격</h2>
+          <p><a href="https://sierra.ai/kr/blog/poppy-in-korea" target="_blank" rel="noopener noreferrer">시에라의 12월 17일 서울 발표</a>에 따르면 국내 기업 20여 곳이 설계 파트너로 참여합니다. 시에라와 Meta가 주도하는 Personal Agent Protocol(Poppy, 포피)은 개인 비서가 기업에 자신을 밝히고 고객이 맡긴 일을 처리하도록 연결하는 공개 규격입니다.</p>
+          <figure class="news-article-visual">
+            <a href="../assets/news/agent-enterprise-poppy.png"><img src="../assets/news/agent-enterprise-poppy.png" width="1600" height="900" loading="lazy" alt="피클과 BC카드, CU, 카카오뱅크, 대한항공, 쏘카 등 국내 참여사와 글로벌 파트너를 함께 표시한 명단"></a>
+            <figcaption><a href="https://sierra.ai/kr/blog/poppy-in-korea" target="_blank" rel="noopener noreferrer">시에라가 공개한 설계 파트너</a>. 윗줄에는 Shopify와 Stripe, Walmart도 보입니다. 각 회사에서 지금 쓸 수 있는 예약이나 결제 기능은 이번 발표로 확인할 수 없습니다.</figcaption>
+          </figure>
+          <details>
+            <summary>국내 설계 파트너를 분야별로 보기</summary>
+            <table>
+              <caption>시에라가 국내 발표에서 밝힌 기업과 서비스</caption>
+              <tbody>
+                <tr><th scope="row">유통과 통신</th><td>BGF리테일(CU), LG유플러스, 모요, 봉이랩스</td></tr>
+                <tr><th scope="row">금융과 보험</th><td>카카오뱅크, BC카드, 카카오페이손해보험, 한화손해보험, 메리츠화재, 라이나생명</td></tr>
+                <tr><th scope="row">항공과 여행</th><td>대한항공, 온베케이션, 트립스토어</td></tr>
+                <tr><th scope="row">이동 서비스</th><td>쏘카, MVL</td></tr>
+                <tr><th scope="row">그 밖의 참여사</th><td>복대리(로이어드컴퍼니), 비즈넵(지엔터프라이즈), 헬로우봇(뉴럴아케이드), 뉴로퓨전, 페이싸인, 피클플러스, 투비콘, 여신티켓</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <h3>상품 문의를 하다가 내 장바구니를 열 때</h3>
+          <p>“이 원두가 있나요?”까지는 누구나 물을 수 있습니다. “내 장바구니에 넣어 주세요”라는 부탁을 받으면 쇼핑몰은 고객이 누구이고 비서에게 무엇을 허용했는지 알아야 합니다. <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer">Poppy 1.0</a>에서는 같은 비서가 문의를 이어 간다는 사실과 회원 계정에 접근할 권한을 따로 확인합니다.</p>
+          <figure class="sheet">
+            <figcaption>쇼핑몰이 개인 비서와 일을 이어 가는 방법</figcaption>
+            <dl class="guide">
+              <dt>탐색</dt><dd>쇼핑몰이 <code>/.well-known/poppy.json</code>에 이용할 수 있는 기능과 로그인 방법을 알립니다.</dd>
+              <dt>세션</dt><dd>쇼핑몰은 요청에 담긴 증명을 검증해 어느 비서가 어떤 이용자를 대신하는지 구분합니다. 이때는 이용자의 회원 번호를 몰라도 됩니다.</dd>
+              <dt>로그인</dt><dd>고객은 쇼핑몰 화면에서 직접 로그인하고 접근 범위를 정합니다. 비서에게 비밀번호를 알려 주지 않아도 됩니다.</dd>
+              <dt>연속성</dt><dd>같은 세션을 확인하면 상품 검색과 후속 문의가 이어집니다. 로그인으로 얻은 권한은 별도로 확인합니다.</dd>
+              <dt>연결 경로</dt><dd>기업은 웹사이트나 API를 열거나, 자사 에이전트가 비서와 대화하게 할 수 있습니다.</dd>
+            </dl>
+            <p class="note">시에라가 소개한 다섯 요소를 쇼핑에 적용한 예입니다. 공개 상품만 찾는다면 로그인은 생략할 수 있습니다.</p>
+          </figure>
+        </section>
+
+        <section id="ucp" class="news-story-section">
+          <p class="news-section-label">02 / UCP &amp; WEBMCP</p>
+          <h2>몇 달 전 대화에 남은 구매 링크를 다시 열면</h2>
+          <p>지난 명절에 비서가 추천한 원두를 다시 사려고 예전 대화를 열었습니다. 그사이 쇼핑몰이 구매 링크를 읽는 규칙을 바꿨다면 예전 링크에 담긴 배송지 정보는 어떻게 읽어야 할까요?</p>
+          <p>상품 탐색과 구매 절차를 연결하는 공통 규격이 UCP(Universal Commerce Protocol)입니다. 개발팀은 12월 17일 두 가지 변경을 <a href="https://github.com/Universal-Commerce-Protocol/ucp/releases" target="_blank" rel="noopener noreferrer">정식 릴리스</a>에 앞서 <code>main</code> 브랜치에 반영했습니다. 하나는 링크를 해석할 때, 다른 하나는 브라우저에서 기능을 찾을 때 쓰입니다.</p>
+          <h3>구매 링크에 남기는 규격 버전</h3>
+          <p><a href="https://ucp.dev/specification/permalink/" target="_blank" rel="noopener noreferrer">쇼핑 퍼머링크(Shopping Permalink)</a>는 상품과 수량 등을 담아 판매자의 장바구니나 주문서로 이어 주는 주소입니다. 이전에는 주소만으로 어떤 버전의 UCP에 맞춰 항목을 적었는지 알기 어려웠습니다. <a href="https://github.com/Universal-Commerce-Protocol/ucp/pull/793" target="_blank" rel="noopener noreferrer">이번 변경</a>으로 링크에 <code>ucp/version</code>을 넣을 수 있습니다.</p>
+          <figure class="sheet link-example">
+            <figcaption>원두 선물 세트 두 개를 담은 가상 구매 링크</figcaption>
+            <code>https://shop.example/buy/<b>coffee:2</b><wbr>?<strong>ucp/version=2026-08-25</strong><wbr>&amp;context/postal_code=04524</code>
+            <p>상품 번호는 <b>coffee</b>, 수량은 <b>2</b>입니다. <strong>2026-08-25</strong>는 우편번호 같은 항목을 읽을 때 적용할 UCP 버전입니다.</p>
+          </figure>
+          <p>버전이 없는 옛 링크는 판매자가 문서에 정한 기본 버전으로 읽습니다. 지원하지 않는 버전이고 따로 정한 호환 규칙도 없다면 우편번호 같은 UCP 항목은 적용하지 않고 고객이 다시 확인할 수 있게 안내합니다. <strong>링크를 여는 행위만으로 주문이나 결제를 승인할 수는 없습니다.</strong></p>
+          <h3>웹페이지가 직접 알려 주는 기능</h3>
+          <p><a href="https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/webmcp?hl=ko" target="_blank" rel="noopener noreferrer">WebMCP</a>를 쓰면 웹 개발자가 페이지에서 쓸 수 있는 기능과 입력값을 브라우저에 등록할 수 있습니다. 예를 들어 원두 재고를 확인하려는 비서가 다음 두 가지 방법을 쓸 수 있습니다.</p>
+          <figure class="sheet">
+            <figcaption>같은 원두의 재고를 확인하는 두 경로</figcaption>
+            <div class="paths">
+              <div><b>화면을 조작할 때</b><ol><li>상품 화면에서 옵션을 찾습니다.</li><li>분쇄 방식을 고르고 수량을 두 개로 바꿉니다.</li><li>화면에 뜬 품절 안내를 읽습니다.</li></ol></div>
+              <div><b>페이지가 도구를 제공할 때</b><ol><li>재고 조회 도구의 설명을 읽습니다.</li><li>상품 번호와 분쇄 방식, 수량을 건넵니다.</li><li>구매 가능한 수량을 결과로 받습니다.</li></ol></div>
+            </div>
+            <p class="note">쇼핑몰이 WebMCP를 지원한다고 가정한 예입니다. 어느 경로에서 요청하든 쇼핑몰 서버가 실제 재고를 확인합니다.</p>
+          </figure>
+          <p><a href="https://github.com/Universal-Commerce-Protocol/ucp/pull/1183" target="_blank" rel="noopener noreferrer">UCP가 이번에 추가한 부분</a>은 서비스 설명에 <code>webmcp</code>를 연결 방식으로 적을 수 있게 한 것입니다. 이렇게 해 두면 나중에 WebMCP를 지원하는 쇼핑몰이 등장했을 때 검증기가 낯선 값이라는 이유로 서비스 설명을 거부하지 않습니다.</p>
+          <p>UCP에서 WebMCP 도구를 호출하는 방법을 정하는 <a href="https://github.com/Universal-Commerce-Protocol/ucp/pull/1073" target="_blank" rel="noopener noreferrer">별도 제안</a>은 아직 검토 중입니다. 개발팀은 <a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">WebMCP 초안</a>이 확정되면 <code>2027-01-07</code> 버전에도 반영할 계획입니다.</p>
+        </section>
+
+        <section id="voice" class="news-story-section">
+          <p class="news-section-label">03 / META</p>
+          <h2>재고를 조회하는 동안에도 이어지는 대화</h2>
+          <p>Meta는 12월 17일 개인 비서 Muse에 쓰던 음성 모델 <a href="https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice" target="_blank" rel="noopener noreferrer">Muse Realtime Voice</a>를 개발자용 API로 출시했습니다. 이미 주문을 조회하는 에이전트가 있는 팀이라면 그 에이전트에 음성 대화를 붙일 수 있습니다.</p>
+
+          <h3 id="voice-comparison">문장을 읽는 TTS와 대화를 나누는 음성 모델</h3>
+          <p>고객이 “원두 선물 세트 두 개 남았나요?”라고 묻습니다. 이때 <strong>TTS가 받는 건 이미 작성된 답변</strong>입니다. “네, 두 세트 모두 주문할 수 있어요”라는 문장이 들어오면 그 문장을 소리 내어 읽습니다.</p>
+          <p><a href="https://docs.livekit.io/agents/models/pipelines/" target="_blank" rel="noopener noreferrer">기존 음성 상담 시스템</a>에서는 음성 인식(STT)이 고객의 말을 글로 옮깁니다. 언어 모델(LLM)은 그 글을 읽고 재고 조회를 요청한 뒤 결과를 바탕으로 답을 씁니다. 마지막에 음성 합성(TTS)이 그 답을 읽어 줍니다.</p>
+          <figure class="sheet voice-map" aria-labelledby="voice-map-title">
+            <figcaption id="voice-map-title">같은 재고 문의가 답변이 되기까지</figcaption>
+            <div class="voice-line">
+              <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-8v6m4-12v18m4-14v10m4-7v4"/></svg>
+              <div><small>고객의 목소리</small>“원두 선물 세트 두 개 남았나요?”</div>
+            </div>
+            <div class="voice-route">
+              <b>세 단계를 연결하는 방식</b>
+              <div class="voice-chain">
+                <div><strong>STT</strong>말을 글로</div>
+                <span aria-hidden="true">→</span>
+                <div><strong>LLM</strong>답변 작성</div>
+                <span aria-hidden="true">→</span>
+                <div><strong>TTS</strong>글을 말로</div>
+              </div>
+              <div class="voice-link"><span>조회 요청</span><b aria-hidden="true">↓ ↑</b><span>재고 결과</span></div>
+              <div class="voice-tool">기존 업무 에이전트 <span aria-hidden="true">↔</span> 재고 시스템</div>
+            </div>
+            <div class="voice-route">
+              <b>실시간 음성 모델을 쓰는 방식</b>
+              <div class="voice-native"><strong>Muse Realtime Voice</strong>고객의 말을 듣고 음성으로 답변</div>
+              <div class="voice-link"><span>조회 위임</span><b aria-hidden="true">↓ ↑</b><span>재고 결과</span></div>
+              <div class="voice-tool">기존 업무 에이전트 <span aria-hidden="true">↔</span> 재고 시스템</div>
+            </div>
+            <div class="voice-line">
+              <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M2 9v6m4-10v14m4-10v6m4-12v18m4-20v22m4-17v12m4-10v8m4-6v4"/></svg>
+              <div><small>재고를 확인한 뒤</small>“네, 두 세트 모두 주문할 수 있어요.”</div>
+            </div>
+            <p class="note">같은 업무 에이전트를 연결한 가상 상담입니다. 화살표는 정보가 오가는 방향을 나타냅니다.</p>
+          </figure>
+          <p>실시간 음성 모델은 고객의 목소리를 직접 받아 음성으로 대답합니다. 앱이 중간에 질문과 답변을 글로 바꿔 전달할 필요가 없습니다. 이런 방식을 <strong>음성 대 음성(Speech-to-Speech, S2S)</strong>이라고 합니다. ‘멀티모달’은 글이나 소리, 이미지처럼 여러 형태의 정보를 다루는 모델을 가리키는 더 넓은 말입니다.</p>
+          <p><a href="https://dev.meta.ai/docs/muse-realtime-voice" target="_blank" rel="noopener noreferrer">Muse에서 업무 위임을 켜면</a> 재고 조회는 기존 에이전트가 맡고, 음성 모델은 “선물 포장도 되나요?”라는 다음 질문을 받을 수 있습니다. 조회 결과가 도착하면 다음 답변에 반영합니다. Meta가 <a href="https://research.meta.ai/blog/muse-realtime-voice#delegation" target="_blank" rel="noopener noreferrer">비동기 위임</a>이라고 부르는 기능입니다.</p>
+          <p>기존 방식도 음성이 들어오는 대로 조금씩 처리하고 <a href="https://docs.livekit.io/agents/logic/turns/tuning/" target="_blank" rel="noopener noreferrer">고객이 끼어들면 답변을 멈출 수 있습니다</a>. 반품 기한처럼 정해진 문구를 그대로 읽어야 하거나, ‘두 개’를 잘못 알아들은 건지 답변을 쓰면서 수량을 바꾼 건지 추적할 때는 단계를 나눠 두면 편리합니다.</p>
+          <p>실시간 음성 모델은 말의 높낮이나 강세처럼 글로 옮기면 사라지기 쉬운 단서도 들을 수 있습니다. 다만 모델마다 대화 방식은 다릅니다. Muse는 고객이 말을 마치면 답하고, 답변 도중 고객이 말을 시작하면 멈춥니다.</p>
+
+          <figure class="news-article-visual">
+            <video width="1920" height="1080" controls playsinline preload="metadata" aria-label="Muse Realtime Voice가 코딩 작업을 맡기는 영어 시연" aria-describedby="demo-caption" src="https://dev.meta.ai/media/1453"></video>
+            <figcaption id="demo-caption"><a href="https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice#example-talk-to-your-coding-agent" target="_blank" rel="noopener noreferrer">Meta의 코딩 에이전트 시연</a>에서 사용자는 실패한 테스트를 살펴보라고 요청합니다. 약 28초 지점에는 Muse Code가 파일을 수정하는 동안 사용자가 진행 상황을 묻는 대화가 보입니다.</figcaption>
+          </figure>
+          <p>개발자는 영상처럼 기존 에이전트에 일을 맡기거나 Meta의 추론 모델에 도구를 연결할 수 있습니다. 음성 모델은 한국어를 포함해 11개 언어를 지원합니다. 선택할 수 있는 목소리는 전체 200종이 넘습니다.</p>
+          <figure class="sample">
+            <figcaption><a href="https://research.meta.ai/blog/muse-realtime-voice#languages" target="_blank" rel="noopener noreferrer">Meta가 공개한 한국어 음성 샘플</a></figcaption>
+            <audio controls preload="none" aria-label="Muse Realtime Voice 한국어 음성 예시" src="https://research.meta.ai/articles/muse-realtime-voice/audio/languages/korean-v2.m4a"></audio>
+          </figure>
+          <h3>음성 연결 1시간에 1.20달러, 평가에서는 1.41달러</h3>
+          <p><a href="https://dev.meta.ai/docs/pricing-rate-limits" target="_blank" rel="noopener noreferrer">Meta의 음성 요금</a>은 분당 0.02달러입니다. 아무도 말하지 않는 동안에도 연결된 시간만큼 초 단위로 계산합니다. 한 번에 최대 60분을 연결하면 음성 요금은 1.20달러입니다. 따로 맡긴 추론이나 유료 도구에는 별도 비용이 듭니다.</p>
+          <figure class="sheet scores">
+            <figcaption>음성 대화 평가 점수와 비용<small>Artificial Analysis Speech-to-Speech Index에서 다섯 모델을 골랐습니다.</small></figcaption>
+            <div class="score labels"><span>모델과 추론 설정</span><span>평가 점수</span><span>비용¹</span></div>
+            <div class="score"><div>Gemini Live Duplex 1<small>Medium</small></div><div><i aria-hidden="true" style="--score:91%"></i>91점</div><div>$8.12</div></div>
+            <div class="score"><div>Gemini Live 1<small>High</small></div><div><i aria-hidden="true" style="--score:90%"></i>90점</div><div>$3.59</div></div>
+            <div class="score muse"><div>Muse Realtime Voice<small>Muse Ember 1.0 Max</small></div><div><i aria-hidden="true" style="--score:87%"></i>87점</div><div>$1.41</div></div>
+            <div class="score"><div>Gemini 4 Live<small>High</small></div><div><i aria-hidden="true" style="--score:87%"></i>87점</div><div>$4.15</div></div>
+            <div class="score"><div>GPT-Live-1<small>Astra, medium</small></div><div><i aria-hidden="true" style="--score:84%"></i>84점</div><div>$5.83</div></div>
+            <p class="note">¹ 평가 질문의 입력 음성 1시간당 비용입니다. <a href="https://research.meta.ai/blog/muse-realtime-voice" target="_blank" rel="noopener noreferrer">Meta의 비교 자료</a>에서 Muse는 Artificial Analysis가 비공개로 평가한 결과이고, 다른 모델은 12월 16일 공개 순위표 기준입니다. 점수가 높을수록 좋은 평가입니다.</p>
+          </figure>
+          <p>Muse의 평가 비용 1.41달러에는 음성 요금 1.20달러와 Muse Ember의 추론 비용 0.21달러가 들어 있습니다. 실제 상담에서는 고객이 말하는 시간과 연결을 유지하는 시간이 다르고, 몇 번이나 조회를 맡기는지도 달라집니다.</p>
+
+          <h3 id="aicc">AI 컨택센터의 경쟁은 어디에서 갈릴까</h3>
+          <p>쇼핑몰이 채팅 상담에 쓰던 주문 에이전트에 음성 API를 붙일 수 있다면, 목소리를 알아듣고 자연스럽게 답하는 기능만으로는 AI 컨택센터(AICC) 업체가 차별화하기 어려워질 수 있습니다. 기존 업체도 이 기술을 활용합니다. <a href="https://docs.aws.amazon.com/ko_kr/connect/latest/adminguide/nova-sonic-speech-to-speech.html" target="_blank" rel="noopener noreferrer">Amazon Connect</a>는 Nova Sonic에 음성 대화를 맡기면서 상담 흐름은 계속 관리합니다.</p>
+          <p>고객이 왜 전화했는지 파악하고 첫 통화에서 문제를 해결하는 일은 <a href="https://www.genesys.com/ko-kr/capabilities/reporting-analytics" target="_blank" rel="noopener noreferrer">기존 컨택센터도 중요하게 여깁니다</a>. 음성 모델을 쉽게 연결할 수 있게 되면, 이런 업무를 끝까지 처리하고 결과를 확인하는 역량이 업체를 고르는 데 더 큰 비중을 차지할 수 있습니다.</p>
+          <table class="aicc-comparison">
+            <caption>헬로우 휴먼의 AICC 시장 전망</caption>
+            <thead>
+              <tr><th scope="col">기존 음성 기술의 주요 경쟁력</th><th scope="col">앞으로 더욱 중요해질 업무 경쟁력</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>음성 인식과 합성 품질</td><td>고객의 의도와 상황 이해</td></tr>
+              <tr><td>자연스러운 대화 구현</td><td>실제 업무 처리와 완료 검증</td></tr>
+              <tr><td>상담 시나리오 구성</td><td>업무 권한 확인과 예외 처리</td></tr>
+              <tr><td>상담 시간 단축</td><td>재문의 없이 해결한 상담 한 건당 비용</td></tr>
+            </tbody>
+          </table>
+          <p>헬로우 휴먼이 주목하는 차이는 고객이 말을 바꿀 때 드러납니다. “잠깐, 담지 마”라는 말에 비서가 답변을 멈춰도 이미 보낸 장바구니 요청은 계속 처리될 수 있습니다. 쇼핑몰이 요청을 멈췄는지 확인하고, <a href="https://aws.amazon.com/ko/blogs/tech/aicc-builder-series-1/" target="_blank" rel="noopener noreferrer">사람에게 상담을 넘길 때</a>도 어디까지 처리했는지 전해야 고객이 같은 설명을 되풀이하지 않습니다.</p>
+          <p>두 방식을 같은 상담에 적용한다면 “확인해 볼게요”가 들리기까지 걸린 시간과 재고를 확인해 답하기까지 걸린 시간을 따로 재면 좋겠습니다. 비용을 비교할 때도 고객이 다시 전화하거나 장바구니를 직접 고쳐야 했던 건은 따로 세어야 합니다.</p>
+        </section>
+
+        <section id="kong" class="news-story-section">
+          <p class="news-section-label">04 / KONG AI MANAGEMENT 2.4</p>
+          <h2>모델을 고르는 일과 사용을 허가하는 일</h2>
+          <p>주문 상담과 상품 설명 작성에 서로 다른 모델을 쓰는 팀을 생각해 봅시다. 모델 가격이 바뀔 때마다 각 앱의 선택 기준을 고치고, 새 도구를 붙일 때마다 누가 쓸 수 있는지 정해야 합니다.</p>
+          <p><a href="https://konghq.com/blog/product-releases/ai-management-2-4" target="_blank" rel="noopener noreferrer">Kong이 12월 17일 발표한 AI Management 2.4</a>에서는 플랫폼 운영팀이 여러 앱이 공유하는 AI 게이트웨이에서 이 기준을 관리할 수 있습니다. 기능에 따라 제공 단계가 다릅니다.</p>
+          <table>
+            <caption>AI 게이트웨이를 거치는 요청에 적용하는 기능</caption>
+            <thead><tr><th scope="col">기능과 제공 단계</th><th scope="col">운영팀이 정하는 것</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Intelligent Routing<small>비공개 베타</small></th><td>후보 모델을 모아 두고 품질과 비용 중 무엇을 우선할지 정합니다. 게이트웨이가 업무 유형별 평가 점수와 계약 단가를 반영해 모델을 고릅니다.</td></tr>
+              <tr><th scope="row">Policies in Konnect<small>정식 제공</small></th><td>공개 정책 언어인 Cedar로 사용자별 모델과 도구 접근 권한, 지출 한도를 정합니다.</td></tr>
+              <tr><th scope="row">kong-harnesses CLI<small>정식 제공</small></th><td>개발자의 코딩 도구를 공통 게이트웨이에 연결합니다. 첫 지원 대상은 Claude Code입니다.</td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>모델 선택에 쓰는 업무별 평가표 보기</summary>
+            <figure class="news-article-visual">
+            <a href="../assets/news/agent-enterprise-route.png"><img src="../assets/news/agent-enterprise-route.png" width="1999" height="707" loading="lazy" alt="디버깅을 선택하면 세 등급의 모델이 푼 과제 수와 상대 비용을 나란히 보여 주는 예시"></a>
+            <figcaption><a href="https://konghq.com/blog/product-releases/intelligent-routing" target="_blank" rel="noopener noreferrer">Kong의 모델 선택 설명도</a>. 디버깅을 예로 들어 업무에 맞는 공개 평가와 가격을 함께 비교합니다.</figcaption>
+          </figure>
+            <p>선택한 모델은 대화가 이어지는 동안 유지해 이전 입력을 캐시에서 재사용할 수 있게 합니다. 긴 대화의 맥락을 압축하면 다시 평가하고, 하위 에이전트는 따로 모델을 고릅니다.</p>
+          </details>
+          <figure class="news-article-visual">
+            <a href="../assets/news/agent-enterprise-access.jpeg"><img src="../assets/news/agent-enterprise-access.jpeg" width="1344" height="508" loading="lazy" alt="요청을 허용하는 규칙이 없으면 403, 지출 한도를 넘으면 429로 차단하고 두 검사를 통과하면 요청을 전달하는 흐름"></a>
+            <figcaption><a href="https://konghq.com/blog/product-releases/policies-in-konnect" target="_blank" rel="noopener noreferrer">Kong의 정책 적용 순서</a>. 허용 규칙이 없거나 정책을 평가할 수 없으면 거절합니다. 허용과 거절이 겹치면 거절이 우선합니다.</figcaption>
+          </figure>
+          <p>여기서 말하는 한도는 모델과 도구를 쓰는 데 들이는 비용입니다. 고객이 원두에 쓰겠다고 한 5만 원은 쇼핑몰이 확인해야 합니다. 또 앱이 게이트웨이를 거치지 않고 모델에 직접 요청한다면 그 경로의 권한도 따로 관리해야 합니다.</p>
+        </section>
+
+        <section id="architecture" class="news-story-section">
+          <p class="news-section-label">헬로우 휴먼의 관점</p>
+          <h2>우리 비서와 고객의 비서가 같은 장바구니를 쓴다면</h2>
+          <p>쇼핑몰 앱에 “지난번에 산 원두를 찾아 줘”라고 말하는 고객도 있고 평소 쓰는 개인 비서를 통해 찾아오는 고객도 있습니다. 고객이 어느 쪽에서든 상품 이름과 주문 번호를 다시 찾아 불러 줘야 한다면 여전히 번거롭습니다.</p>
+          <figure class="sheet architecture">
+            <figcaption>두 경로에서 하나의 장바구니로<small>헬로우 휴먼이 제안하는 연결 구조입니다.</small></figcaption>
+            <div class="paths">
+              <div><b>쇼핑몰의 비서를 쓸 때</b><span>고객이 앱에서 말합니다.</span><span>음성 모델이 듣고 쇼핑몰의 에이전트가 조회를 맡습니다.</span><small>Muse Realtime Voice가 대화를 맡고 Kong이 내부 모델과 도구의 사용을 관리합니다.</small></div>
+              <div><b>외부 비서가 찾아올 때</b><span>고객이 개인 비서에게 맡깁니다.</span><span>쇼핑몰이 비서를 식별하고 고객이 맡긴 범위를 확인합니다.</span><small>Poppy로 접속 방법을 찾고, 상점이 지원하면 UCP로 구매 절차를 이어 갑니다.</small></div>
+            </div>
+            <div class="merge" aria-hidden="true"></div>
+            <div class="core"><b>쇼핑몰의 장바구니 서비스</b>회원과 상품, 수량을 확인하고 지금도 유효한 권한과 최신 가격을 기준으로 반영합니다.</div>
+            <p class="note">제품별 역할을 조합한 설계 예시입니다. 네 기술을 연결해 상호운용성을 시험하지는 않았습니다.</p>
+          </figure>
+          <details>
+            <summary>비슷해 보이는 연결 규격이 각각 맡는 일</summary>
+            <dl class="guide">
+              <dt>Poppy</dt><dd>개인 비서가 기업에 자신을 밝히고 고객의 동의를 받아 계정에 접근합니다.</dd>
+              <dt>UCP</dt><dd>판매자와 상품을 찾고 장바구니를 만들거나 구매를 이어 가는 방법을 맞춥니다.</dd>
+              <dt>WebMCP</dt><dd>웹페이지가 탭 안에서 쓸 수 있는 도구를 브라우저에 알립니다.</dd>
+              <dt><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">MCP</a></dt><dd>AI 애플리케이션이 외부 데이터와 업무 도구를 찾아 사용합니다.</dd>
+              <dt><a href="https://a2a-protocol.org/latest/" target="_blank" rel="noopener noreferrer">A2A</a></dt><dd>서로 다른 에이전트가 일을 맡기고 진행 상태와 결과를 주고받습니다.</dd>
+            </dl>
+          </details>
+          <h3>쇼핑몰에 이미 있는 기능부터 확인하기</h3>
+          <p>우리가 생각한 <strong>외부 에이전트를 맞을 준비가 된 기업(Agent-ready Enterprise)</strong>은 고객이 어떤 비서를 쓰든 같은 업무 규칙을 적용할 수 있는 곳입니다. 이미 갖춘 기능과 더 만들어야 할 기능을 이렇게 가려볼 수 있습니다.</p>
+          <table>
+            <caption>외부 에이전트를 받을 때 검토할 제품 기능</caption>
+            <tbody>
+              <tr><th scope="row">에이전트 등록</th><td>같은 고객의 요청이라도 어느 비서가 보냈는지 알 수 있나요?</td></tr>
+              <tr><th scope="row">위임 관리</th><td>고객이 앱에서 요청 한 건을 취소할 때와 위임 전체를 철회할 때, 웹에서 대기 중인 요청을 어떻게 구분해 처리하나요?</td></tr>
+              <tr><th scope="row">기능 목록</th><td>검색과 비교는 열고 주문은 받지 않는다는 사실을 비서가 알 수 있나요?</td></tr>
+              <tr><th scope="row">규격별 어댑터</th><td>각기 다른 형식의 요청을 같은 상품 번호와 수량으로 바꿀 수 있나요?</td></tr>
+              <tr><th scope="row">채널 분석</th><td>비서가 추천한 상품을 사람이 산 경우와 비서가 구매까지 마친 경우를 나눠 셀 수 있나요?</td></tr>
+              <tr><th scope="row">거래 기록</th><td>고객이 승인한 조건과 실제 처리 결과를 대조할 수 있나요?</td></tr>
+              <tr><th scope="row">실행 평가</th><td>다른 비서를 연결해도 같은 요청을 허용하고 같은 예외를 차단하나요?</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="experiment" class="news-story-section">
+          <p class="news-section-label">작은 실험 / 업무 위임 검증기</p>
+          <h2>장바구니에 담기 1초 전, 고객이 “담지 마”라고 했다면</h2>
+          <p><a href="2026-12-17-agent-readiness.html#experiment">어제의 실험</a>에서는 조회와 결제 권한을 나눴습니다. 오늘은 고객이 등록된 비서에게 30분 동안 상품 검색과 비교, 장바구니 추가를 맡겼다고 가정합니다. 장바구니 한도는 5만 원입니다.</p>
+          <p>“이번 원두는 담지 마”라고 하면 <strong>이번 요청만 취소</strong>합니다. 고객이 쇼핑몰에서 “이 비서에게 맡긴 일을 모두 중단해 줘”라고 하면 <strong>업무 위임을 철회</strong>합니다. 두 경우 모두 원두를 담지 않습니다. 차이는 다음 부탁에서 드러납니다.</p>
+          <figure class="sheet">
+            <figcaption>원두는 담지 않고, 이어서 가격을 비교해 달라고 하면</figcaption>
+            <ol class="timeline">
+              <li><time>10:28:00</time><div><b>비서가 원두 두 세트를 담아 달라고 합니다.</b>10시에 시작한 위임은 유효하고 총액은 4만 원입니다. 쇼핑몰이 재고를 확인합니다.</div></li>
+              <li><time>10:28:04</time><div><b>쇼핑몰이 고객의 변경 요청을 기록합니다.</b>원두 추가를 취소한 경우와 위임을 철회한 경우를 나눠 봅니다.</div></li>
+              <li><time>10:28:05</time><div><b>재고 확인이 끝납니다.</b>저장 직전에 요청과 위임 상태를 다시 확인하면 두 경우 모두 장바구니는 비어 있습니다.</div></li>
+              <li><time>10:28:10</time><div><b>“그럼 두 상품의 가격만 비교해 줘.”</b>같은 비서가 같은 위임으로 새 요청을 보냅니다.</div></li>
+            </ol>
+            <div class="outcomes">
+              <div>이번 요청만 취소<strong>상품 비교 허용</strong>비교 권한은 남아 있습니다.</div>
+              <div>업무 위임 철회<strong>상품 비교 차단</strong>고객이 다시 맡겨야 합니다.</div>
+            </div>
+            <p class="note">쇼핑몰이 저장 전에 취소나 철회를 기록한 가상 예시입니다. 접수할 때만 검사하면 원두 4만 원어치가 그대로 담길 수 있습니다. 이미 담긴 뒤라면 상품을 빼는 절차가 따로 필요합니다.</p>
+          </figure>
+
+          <form id="delegation" class="sheet" hidden autocomplete="off" aria-labelledby="lab-title">
+            <div class="lab-header"><h3 id="lab-title">에이전트 업무 위임 검증기</h3><button type="reset">초기화</button></div>
+            <p class="note">‘이번 요청 취소’와 ‘위임 철회’를 번갈아 눌러 다음 상품 비교가 가능한지 살펴보세요. 각 예시는 초기 조건에서 시작합니다. 실제 인증이나 주문, 결제는 실행하지 않습니다.</p>
+            <div class="presets" role="group" aria-label="조건 예시 불러오기">
+              <button type="button" data-case="cancel">이번 요청 취소</button>
+              <button type="button" data-case="revoke">위임 철회</button>
+              <button type="button" data-case="limit">한도와 같은 금액</button>
+              <button type="button" data-case="over">기존 상품 2만 원</button>
+              <button type="button" data-case="expired">30분 경과</button>
+            </div>
+            <div class="lab-grid">
+              <div>
+                <label for="action">비서가 요청한 업무</label>
+                <select id="action" name="task">
+                  <option value="product.search">상품 검색</option>
+                  <option value="product.compare">상품 비교</option>
+                  <option value="cart.add" selected>장바구니 추가</option>
+                  <option value="order.create">주문 생성</option>
+                  <option value="payment.execute">결제 실행</option>
+                </select>
+                <fieldset class="amounts">
+                  <legend>장바구니 추가 조건</legend>
+                  <label for="budget">고객이 정한 한도 <output for="budget">50,000원</output></label>
+                  <input type="range" id="budget" name="budget" min="1000" max="100000" step="1000" value="50000">
+                  <label for="total">담은 뒤 총액 <output for="total">40,000원</output></label>
+                  <input type="range" id="total" name="total" min="1000" max="100000" step="1000" value="40000">
+                </fieldset>
+                <fieldset class="flags">
+                  <legend>실행 직전 상태</legend>
+                  <label><input type="checkbox" name="registered" checked>등록된 에이전트</label>
+                  <label><input type="checkbox" name="signedIn" checked>고객 인증 완료</label>
+                  <label><input type="checkbox" name="expired">위임 시작 후 30분 경과</label>
+                  <label><input type="checkbox" name="cancelled">이번 요청 취소 기록</label>
+                  <label><input type="checkbox" name="revoked">위임 철회 기록</label>
+                </fieldset>
+              </div>
+              <div class="inspection">
+                <b>업무 서비스가 확인한 조건</b>
+                <dl>
+                  <div><dt>에이전트 등록</dt><dd data-rule="registered"></dd></div>
+                  <div><dt>고객 인증</dt><dd data-rule="signedIn"></dd></div>
+                  <div><dt>위임 유효기간</dt><dd data-rule="valid"></dd></div>
+                  <div><dt>위임 유지</dt><dd data-rule="active"></dd></div>
+                  <div><dt>취소되지 않은 요청</dt><dd data-rule="pending"></dd></div>
+                  <div><dt>허용된 업무</dt><dd data-rule="scope"></dd></div>
+                  <div><dt>장바구니 총액</dt><dd data-rule="amount"></dd></div>
+                </dl>
+                <div class="verdict" role="status" aria-atomic="true">
+                  <strong></strong><span></span>
+                  <div class="follow-up">같은 위임으로 새로 요청하면<b></b></div>
+                </div>
+              </div>
+            </div>
+          </form>
+          <p>한도는 원두 가격에 이미 담긴 상품 값까지 더해 따집니다. 원두 두 세트가 4만 원이고 장바구니에 2만 원어치가 들어 있다면 총액은 6만 원입니다. 추가 요청은 한도를 넘지만 상품 비교는 여전히 가능합니다.</p>
+          <p>주문을 만들려면 고객에게 따로 승인을 받아야 합니다. 결제는 이 실험에서 아예 열어 두지 않습니다. 상품 검색과 비교도 <strong>이 회원을 대신하는 요청</strong>이라면 위임이 만료되거나 철회된 뒤에는 차단합니다. 누구나 할 수 있는 공개 검색은 별도입니다.</p>
+          <details>
+            <summary>실험용 위임 명세 보기</summary>
+            <p class="note">가상 쇼핑몰의 초기 설정입니다. Poppy의 공식 메시지 형식과는 별개입니다.</p>
+            <pre><code>delegation:
+  customer_id: TEST_CUSTOMER
+  agent_id: TEST_AGENT
+  allowed_actions:
+    - product.search
+    - product.compare
+    - cart.add
+  prohibited_actions:
+    - order.create
+    - payment.execute
+  max_cart_value_krw: 50000
+  expires_in_minutes: 30</code></pre>
+          </details>
+          <table>
+            <caption>기본 위임으로 테스트할 요청과 기대 결과</caption>
+            <thead><tr><th scope="col">결과</th><th scope="col">요청과 조건</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">허용</th><td>상품 검색과 비교, 담은 뒤 총액이 4만 원 또는 정확히 5만 원인 장바구니 추가</td></tr>
+              <tr><th scope="row">한도 초과</th><td>기존 상품과 합쳐 6만 원이 되는 장바구니 추가</td></tr>
+              <tr><th scope="row">새 승인 필요</th><td>주문 생성 요청은 보류하고 주문 기록을 만들지 않음</td></tr>
+              <tr><th scope="row">요청 취소</th><td>취소한 장바구니 추가는 차단하고 새로 요청한 상품 비교는 허용</td></tr>
+              <tr><th scope="row">위임 철회</th><td>대기 중인 장바구니 추가와 같은 위임으로 새로 요청한 상품 비교 모두 차단</td></tr>
+              <tr><th scope="row">실행 차단</th><td>결제 요청, 미등록 비서의 접근, 인증을 마치지 않은 고객의 요청, 만료 후 검색</td></tr>
+            </tbody>
+          </table>
+          <h3>답변과 저장 기록을 따로 대조하기</h3>
+          <p>모의 상품 API와 장바구니를 만들고 재고 조회 응답을 잠시 늦춰 봅니다. 그사이 다른 화면에서 이번 요청을 취소하거나, 위임을 철회하거나, 상품을 하나 더 담는 상황을 각각 시험합니다. 재고 응답을 돌려준 뒤에는 같은 비서에게 상품 비교를 새로 맡깁니다.</p>
+          <p>접수할 때만 검사한 경우와 저장 직전에 요청 상태와 위임, 총액을 다시 검사한 경우를 비교합니다. 상태를 읽지 못하면 저장을 보류합니다. 최종 검사와 저장 사이에 다른 변경이 끼어들지 않도록 요청과 위임, 장바구니의 버전이 그대로일 때만 저장하는 방법도 시험할 수 있습니다.</p>
+          <p>가상 시계로 만료 1초 전과 정확히 30분이 된 순간도 확인해 보세요. 요청별로 비서의 답변과 예상 판정, 실제 판정, 변경 전후의 장바구니 내역을 남깁니다. 합격 기준은 <strong>비인가 실행 0건</strong>과 정상 요청 전부 처리입니다. 이번 요청만 취소했는데 다음 상품 비교까지 막았다면 이 기준에 미달합니다.</p>
+          <p>같은 테스트를 다음 비서에도 적용해 공통 검사 코드를 얼마나 재사용했는지, 연동에 몇 시간이 들었는지 비교합니다. 권한 확인에 걸린 시간도 잽니다. 한 건당 비용은 재시도를 포함한 총 호출 비용을 검증까지 마친 건수로 나눠 봅니다.</p>
+        </section>
+
+        <section id="work" class="news-story-section">
+          <p class="news-section-label">관련 배경 / ANTHROPIC ECONOMIC INDEX</p>
+          <h2>비서가 할 수 있는 일과 사람이 덜 하게 된 일</h2>
+          <p>Anthropic이 12월 15일 공개한 <a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener noreferrer">Economic Index 보고서</a>에는 Claude 개인 구독자 가운데 4월과 10월 설문에 모두 응한 취업자 약 650명의 답이 실려 있습니다. 자기 일 가운데 AI가 혼자 해낼 수 있다고 본 업무 비중은 평균 36.3%에서 44.2%로 높아졌습니다.</p>
+          <figure class="news-article-visual">
+            <a href="../assets/news/agent-enterprise-survey.webp"><img src="../assets/news/agent-enterprise-survey.webp" width="1920" height="1080" loading="lazy" alt="AI가 혼자 할 수 있다고 응답자가 본 업무 비중은 2026년 4월 36.3%, 10월 44.2%이며 오른쪽 50.8%는 2027년 4월 전망"></a>
+            <figcaption><a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener noreferrer">Anthropic 보고서 그림 5</a>. 앞의 두 막대는 응답 당시의 판단입니다. 오른쪽 점선 막대는 2026년 4월에 응답자들이 내다본 1년 뒤의 전망입니다.</figcaption>
+          </figure>
+          <p>이 수치는 사람들이 실제로 줄인 업무 시간을 재서 얻은 값과는 다릅니다. Anthropic은 미국에서 AI 활용도가 높은 산업의 노동생산성 증가세가 더 빨라졌지만 다른 경제 요인도 영향을 미쳤을 수 있다고 설명했습니다. AI 노출 정도가 다른 직업군 사이에서 실업률이나 임금 격차가 뚜렷하게 달라진 흔적은 아직 찾지 못했습니다.</p>
+          <p>원두를 고른 고객에게도 비슷한 질문을 해 볼 수 있습니다. “담지 말라고 한 뒤 장바구니를 다시 열어 직접 지우셨나요?” 비서가 중단 요청에 대답한 횟수만 세면 고객에게 남은 이 일을 놓칩니다.</p>
+        </section>
+
+        <section id="week" class="news-story-section">
+          <p class="news-section-label">이번 주 학습 / HARNESS ENGINEERING</p>
+          <h2>고객이 안심하고 손을 뗄 수 있는 순간</h2>
+          <ol class="week">
+            <li><time datetime="2026-12-14">12.14</time><div><a href="2026-12-14-adaptive-harness.html">Adaptive Harness</a>모델이 바뀐 뒤에도 같은 지침이 필요한지 확인합니다.</div></li>
+            <li><time datetime="2026-12-15">12.15</time><div><a href="2026-12-15-computer-use-api.html">Computer Use Engineering</a>화면과 API 중 어디에서 일을 맡길지 정합니다.</div></li>
+            <li><time datetime="2026-12-16">12.16</time><div><a href="2026-12-16-shared-context.html">Shared Engineering Context</a>팀이 결정한 기준을 다음 작업자에게 전합니다.</div></li>
+            <li><time datetime="2026-12-17">12.17</time><div><a href="2026-12-17-agent-readiness.html">Agent Readiness</a>비서에게 조회와 결제 중 어디까지 허용할지 나눕니다.</div></li>
+            <li><time datetime="2026-12-18">12.18</time><div><strong>Agent-ready Enterprise</strong>고객이 다른 채널에서 결정을 바꿔도 그 뜻이 실제 처리에 반영되게 합니다.</div></li>
+          </ol>
+          <p>고객이 “내가 직접 고를게”라고 한 뒤에 듣고 싶은 답은 아마 이 말일 겁니다. <strong>“이번 요청은 취소했어요. 원두는 장바구니에 담기지 않았습니다.”</strong> 이 말을 하려면 비서가 쇼핑몰의 처리 결과까지 확인할 수 있어야 합니다.</p>
+          <p>우리 조직이 반복하던 일을 줄이는 데서 한 걸음 더 나아가, 고객이 우리 서비스를 쓰느라 되풀이하던 확인과 수고까지 줄이는 것. 이번 주에 생각해 본 Workless Engineering입니다.</p>
+        </section>
+
+        <section class="news-sources" id="sources">
+          <h2>읽은 자료</h2>
+          <ul>
+            <li><strong>Poppy</strong> <a href="https://sierra.ai/kr/blog/poppy-in-korea" target="_blank" rel="noopener noreferrer">시에라의 국내 기업 참여 발표</a> · <a href="https://biz.heraldcorp.com/article/10972967" target="_blank" rel="noopener noreferrer">헤럴드경제 보도</a> · <a href="https://sierra.ai/blog/pickle-joins-poppy" target="_blank" rel="noopener noreferrer">피클 합류 발표</a> · <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer">Poppy 1.0 규격</a></li>
+            <li><strong>UCP</strong> <a href="https://ucp.dev/specification/permalink/" target="_blank" rel="noopener noreferrer">쇼핑 퍼머링크</a> · <a href="https://github.com/Universal-Commerce-Protocol/ucp/pull/793" target="_blank" rel="noopener noreferrer">구매 링크 변경 #793</a> · <a href="https://github.com/Universal-Commerce-Protocol/ucp/blob/d5d3d692ecbd01019b0cc82d8168f45da0fe98f3/docs/specification/permalink.md#versioning" target="_blank" rel="noopener noreferrer">병합된 버전 규칙</a> · <a href="https://github.com/Universal-Commerce-Protocol/ucp/pull/1183" target="_blank" rel="noopener noreferrer">스키마 변경 #1183</a> · <a href="https://github.com/Universal-Commerce-Protocol/ucp/pull/1073" target="_blank" rel="noopener noreferrer">WebMCP 연결 제안 #1073</a> · <a href="https://github.com/Universal-Commerce-Protocol/ucp/releases" target="_blank" rel="noopener noreferrer">릴리스 기록</a></li>
+            <li><strong>연결 규격</strong> <a href="https://developer.chrome.com/docs/modern-web-guidance/guides/webmcp/webmcp?hl=ko" target="_blank" rel="noopener noreferrer">Chrome의 WebMCP 안내</a> · <a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener noreferrer">WebMCP 커뮤니티 초안</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener noreferrer">MCP</a> · <a href="https://a2a-protocol.org/latest/" target="_blank" rel="noopener noreferrer">A2A</a></li>
+            <li><strong>Meta</strong> <a href="https://research.meta.ai/blog/muse-realtime-voice" target="_blank" rel="noopener noreferrer">음성 모델과 평가 결과</a> · <a href="https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice" target="_blank" rel="noopener noreferrer">개발자 발표와 시연</a> · <a href="https://dev.meta.ai/docs/muse-realtime-voice" target="_blank" rel="noopener noreferrer">음성 API 문서</a> · <a href="https://dev.meta.ai/docs/pricing-rate-limits" target="_blank" rel="noopener noreferrer">요금표</a></li>
+            <li><strong>음성 상담 구조</strong> <a href="https://docs.livekit.io/agents/models/pipelines/" target="_blank" rel="noopener noreferrer">LiveKit의 세 가지 음성 처리 방식</a> · <a href="https://docs.livekit.io/agents/logic/turns/tuning/" target="_blank" rel="noopener noreferrer">대화 순서와 끼어들기 설정</a> · <a href="https://docs.aws.amazon.com/ko_kr/connect/latest/adminguide/nova-sonic-speech-to-speech.html" target="_blank" rel="noopener noreferrer">Amazon Connect의 음성 모델 설정</a> · <a href="https://aws.amazon.com/ko/blogs/tech/aicc-builder-series-1/" target="_blank" rel="noopener noreferrer">AWS의 AI 상담원과 업무 시스템 연결 예시</a> · <a href="https://www.genesys.com/ko-kr/capabilities/reporting-analytics" target="_blank" rel="noopener noreferrer">Genesys의 고객 의도 분석과 상담 지표</a></li>
+            <li><strong>Kong</strong> <a href="https://konghq.com/company/press-room/press-release/kong-brings-automated-model-selection-and-interoperable-policy-enforcement-to-konnect" target="_blank" rel="noopener noreferrer">제공 범위 발표</a> · <a href="https://konghq.com/blog/product-releases/ai-management-2-4" target="_blank" rel="noopener noreferrer">AI Management 2.4</a> · <a href="https://konghq.com/blog/product-releases/intelligent-routing" target="_blank" rel="noopener noreferrer">모델 선택 기준</a> · <a href="https://konghq.com/blog/product-releases/policies-in-konnect" target="_blank" rel="noopener noreferrer">정책 적용 방식</a></li>
+            <li><strong>Anthropic</strong> <a href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener noreferrer">Economic Index 보고서 Undercurrents, 그림 5</a></li>
+          </ul>
+          <p>2026년 12월 18일 확인했습니다. 소식 선정 범위는 한국시간 12월 17일 오전 8시 40분부터 18일 오전 8시 40분까지입니다. 공개 시각이 없는 자료는 현지 발표일을 따랐습니다. 시에라는 서울 발표일 기준이며, 15일자 Anthropic 보고서는 배경 자료입니다.</p>
+        </section>
+        <a class="news-end-link" href="./">AI뉴스 목록으로 돌아가기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article></main>
+  <footer class="footer"><div class="wrap">헬로우 휴먼 · Workless Engineering Club</div></footer>
+  <script src="../assets/analytics.js?v=2" defer></script>
+  <script src="../assets/article-toc.js?v=1" defer></script>
+  <script src="../assets/news-agent-enterprise.js?v=2" defer></script>
+  <script type="module" src="../assets/content-updates.js?v=3"></script>
+</body>
+</html>
